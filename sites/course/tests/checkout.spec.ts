@@ -78,6 +78,9 @@ test.describe('Course checkout: each product loads the right ThriveCart form', {
       for (const msg of new Set(errors.pageErrors)) {
         await findings.report(Issues.checkoutJsError, { actual: msg.slice(0, 200) });
       }
+      for (const msg of new Set(errors.pageErrorNoise)) {
+        await findings.report(Issues.jsNoise, { title: `Uncaught JS error (third-party) on checkout: ${msg.slice(0, 120)}`, actual: msg.slice(0, 200) });
+      }
     });
   }
 });

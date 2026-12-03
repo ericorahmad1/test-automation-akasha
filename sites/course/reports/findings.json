@@ -1,0 +1,638 @@
+{
+  "meta": {
+    "site": "course",
+    "siteLabel": "course.akashayogaacademy.com",
+    "generatedAt": "2026-12-03T08:57:39.861Z",
+    "startedAt": "2026-12-03T08:53:12.489Z",
+    "status": "failed",
+    "durationMin": 4.46,
+    "tests": {
+      "total": 108,
+      "passed": 106,
+      "failed": 2,
+      "skipped": 0
+    }
+  },
+  "issues": [
+    {
+      "id": "AKS-C-001",
+      "severity": "Medium",
+      "category": "Checkout",
+      "title": "Checkout CTA has no product parameter (falls back to 200hr checkout)",
+      "sites": [
+        "course"
+      ],
+      "items": [
+        {
+          "severity": "Medium",
+          "category": "Checkout",
+          "title": "Checkout CTA has no product parameter (falls back to 200hr checkout)",
+          "site": "course",
+          "pageUrl": "https://course.akashayogaacademy.com/",
+          "element": "\"ENROLL NOW\" → /checkout",
+          "expected": "/checkout?product=<product>",
+          "actual": "/checkout",
+          "recommendation": "Add the intended ?product= value so the right course is sold.",
+          "testTitle": "course › Page health › /",
+          "screenshot": "screenshots/AKS-C-001.png"
+        }
+      ]
+    },
+    {
+      "id": "AKS-C-002",
+      "severity": "Medium",
+      "category": "Checkout",
+      "title": "Invalid/missing product silently falls back to the 200hr checkout",
+      "sites": [
+        "course"
+      ],
+      "items": [
+        {
+          "severity": "Medium",
+          "category": "Checkout",
+          "title": "Invalid/missing product silently falls back to the 200hr checkout",
+          "site": "course",
+          "pageUrl": "https://course.akashayogaacademy.com/checkout?product=this-product-does-not-exist",
+          "expected": "Error message or redirect to /courses",
+          "actual": "Shows payable checkout: https://akashayogaacademy.thrivecart.com/200hr-ttc/",
+          "steps": [
+            "Open /checkout?product=this-product-does-not-exist"
+          ],
+          "recommendation": "Validate ?product= and show \"course not found\" (or redirect) instead of defaulting to 200hr: a typo in a CTA/ads link would sell the wrong course.",
+          "testTitle": "course › Course checkout: redirects & negative cases › unknown product does not silently sell the 200hr course",
+          "screenshot": "screenshots/AKS-C-002.png"
+        }
+      ]
+    },
+    {
+      "id": "AKS-C-003",
+      "severity": "Low",
+      "category": "Console error",
+      "title": "Console error: Failed to load resource: the server responded with a status of N ()",
+      "sites": [
+        "course"
+      ],
+      "items": [
+        {
+          "severity": "Low",
+          "category": "Console error",
+          "title": "Console error: Failed to load resource: the server responded with a status of N ()",
+          "site": "course",
+          "pageUrl": "https://course.akashayogaacademy.com/",
+          "expected": "Clean console",
+          "actual": "Failed to load resource: the server responded with a status of N ()",
+          "testTitle": "course › Page health › /"
+        },
+        {
+          "severity": "Low",
+          "category": "Console error",
+          "title": "Console error: Failed to load resource: the server responded with a status of N ()",
+          "site": "course",
+          "pageUrl": "https://course.akashayogaacademy.com/200-hour-course-access-extension",
+          "expected": "Clean console",
+          "actual": "Failed to load resource: the server responded with a status of N ()",
+          "testTitle": "course › Page health › /200-hour-course-access-extension"
+        },
+        {
+          "severity": "Low",
+          "category": "Console error",
+          "title": "Console error: Failed to load resource: the server responded with a status of N ()",
+          "site": "course",
+          "pageUrl": "https://course.akashayogaacademy.com/200h-essential",
+          "expected": "Clean console",
+          "actual": "Failed to load resource: the server responded with a status of N ()",
+          "testTitle": "course › Page health › /200h-essential"
+        },
+        {
+          "severity": "Low",
+          "category": "Console error",
+          "title": "Console error: Failed to load resource: the server responded with a status of N ()",
+          "site": "course",
+          "pageUrl": "https://course.akashayogaacademy.com/300-hour-support-extension-program",
+          "expected": "Clean console",
+          "actual": "Failed to load resource: the server responded with a status of N ()",
+          "testTitle": "course › Page health › /300-hour-support-extension-program"
+        },
+        {
+          "severity": "Low",
+          "category": "Console error",
+          "title": "Console error: Failed to load resource: the server responded with a status of N ()",
+          "site": "course",
+          "pageUrl": "https://course.akashayogaacademy.com/200h-premium",
+          "expected": "Clean console",
+          "actual": "Failed to load resource: the server responded with a status of N ()",
+          "testTitle": "course › Page health › /200h-premium"
+        },
+        {
+          "severity": "Low",
+          "category": "Console error",
+          "title": "Console error: Failed to load resource: the server responded with a status of N ()",
+          "site": "course",
+          "pageUrl": "https://course.akashayogaacademy.com/300-hr-online-current-students-payment-plan",
+          "expected": "Clean console",
+          "actual": "Failed to load resource: the server responded with a status of N ()",
+          "testTitle": "course › Page health › /300-hr-online-current-students-payment-plan"
+        },
+        {
+          "severity": "Low",
+          "category": "Console error",
+          "title": "Console error: Failed to load resource: the server responded with a status of N ()",
+          "site": "course",
+          "pageUrl": "https://course.akashayogaacademy.com/300h-ytt",
+          "expected": "Clean console",
+          "actual": "Failed to load resource: the server responded with a status of N ()",
+          "testTitle": "course › Page health › /300h-ytt"
+        },
+        {
+          "severity": "Low",
+          "category": "Console error",
+          "title": "Console error: Failed to load resource: the server responded with a status of N ()",
+          "site": "course",
+          "pageUrl": "https://course.akashayogaacademy.com/80h-hatha-pranayama",
+          "expected": "Clean console",
+          "actual": "Failed to load resource: the server responded with a status of N ()",
+          "testTitle": "course › Page health › /80h-hatha-pranayama"
+        },
+        {
+          "severity": "Low",
+          "category": "Console error",
+          "title": "Console error: Failed to load resource: the server responded with a status of N ()",
+          "site": "course",
+          "pageUrl": "https://course.akashayogaacademy.com/80h-meditation",
+          "expected": "Clean console",
+          "actual": "Failed to load resource: the server responded with a status of N ()",
+          "testTitle": "course › Page health › /80h-meditation"
+        },
+        {
+          "severity": "Low",
+          "category": "Console error",
+          "title": "Console error: Failed to load resource: the server responded with a status of N ()",
+          "site": "course",
+          "pageUrl": "https://course.akashayogaacademy.com/asana",
+          "expected": "Clean console",
+          "actual": "Failed to load resource: the server responded with a status of N ()",
+          "testTitle": "course › Page health › /asana"
+        },
+        {
+          "severity": "Low",
+          "category": "Console error",
+          "title": "Console error: Failed to load resource: the server responded with a status of N ()",
+          "site": "course",
+          "pageUrl": "https://course.akashayogaacademy.com/80h-yin",
+          "expected": "Clean console",
+          "actual": "Failed to load resource: the server responded with a status of N ()",
+          "testTitle": "course › Page health › /80h-yin"
+        },
+        {
+          "severity": "Low",
+          "category": "Console error",
+          "title": "Console error: Failed to load resource: the server responded with a status of N ()",
+          "site": "course",
+          "pageUrl": "https://course.akashayogaacademy.com/blog",
+          "expected": "Clean console",
+          "actual": "Failed to load resource: the server responded with a status of N ()",
+          "testTitle": "course › Page health › /blog"
+        },
+        {
+          "severity": "Low",
+          "category": "Console error",
+          "title": "Console error: Failed to load resource: the server responded with a status of N ()",
+          "site": "course",
+          "pageUrl": "https://course.akashayogaacademy.com/chakra",
+          "expected": "Clean console",
+          "actual": "Failed to load resource: the server responded with a status of N ()",
+          "testTitle": "course › Page health › /chakra"
+        },
+        {
+          "severity": "Low",
+          "category": "Console error",
+          "title": "Console error: Failed to load resource: the server responded with a status of N ()",
+          "site": "course",
+          "pageUrl": "https://course.akashayogaacademy.com/contact",
+          "expected": "Clean console",
+          "actual": "Failed to load resource: the server responded with a status of N ()",
+          "testTitle": "course › Page health › /contact"
+        },
+        {
+          "severity": "Low",
+          "category": "Console error",
+          "title": "Console error: Failed to load resource: the server responded with a status of N ()",
+          "site": "course",
+          "pageUrl": "https://course.akashayogaacademy.com/feminine-wisdom",
+          "expected": "Clean console",
+          "actual": "Failed to load resource: the server responded with a status of N ()",
+          "testTitle": "course › Page health › /feminine-wisdom"
+        },
+        {
+          "severity": "Low",
+          "category": "Console error",
+          "title": "Console error: Failed to load resource: the server responded with a status of N ()",
+          "site": "course",
+          "pageUrl": "https://course.akashayogaacademy.com/kundalini-india",
+          "expected": "Clean console",
+          "actual": "Failed to load resource: the server responded with a status of N ()",
+          "testTitle": "course › Page health › /kundalini-india"
+        },
+        {
+          "severity": "Low",
+          "category": "Console error",
+          "title": "Console error: Failed to load resource: the server responded with a status of N ()",
+          "site": "course",
+          "pageUrl": "https://course.akashayogaacademy.com/spiritual-coaching",
+          "expected": "Clean console",
+          "actual": "Failed to load resource: the server responded with a status of N ()",
+          "testTitle": "course › Page health › /spiritual-coaching"
+        },
+        {
+          "severity": "Low",
+          "category": "Console error",
+          "title": "Console error: Failed to load resource: the server responded with a status of N ()",
+          "site": "course",
+          "pageUrl": "https://course.akashayogaacademy.com/support-extension-program-200hr",
+          "expected": "Clean console",
+          "actual": "Failed to load resource: the server responded with a status of N ()",
+          "testTitle": "course › Page health › /support-extension-program-200hr"
+        },
+        {
+          "severity": "Low",
+          "category": "Console error",
+          "title": "Console error: Failed to load resource: the server responded with a status of N ()",
+          "site": "course",
+          "pageUrl": "https://course.akashayogaacademy.com/yoga-life-coach",
+          "expected": "Clean console",
+          "actual": "Failed to load resource: the server responded with a status of N ()",
+          "testTitle": "course › Page health › /yoga-life-coach"
+        }
+      ]
+    },
+    {
+      "id": "AKS-C-004",
+      "severity": "Info",
+      "category": "JavaScript error",
+      "title": "Uncaught JS error (third-party) on checkout: Cannot read properties of undefined (reading 'product')",
+      "sites": [
+        "course"
+      ],
+      "items": [
+        {
+          "severity": "Info",
+          "category": "JavaScript error",
+          "title": "Uncaught JS error (third-party) on checkout: Cannot read properties of undefined (reading 'product')",
+          "site": "course",
+          "pageUrl": "https://course.akashayogaacademy.com/checkout?product=premium",
+          "expected": "No uncaught exceptions",
+          "actual": "Cannot read properties of undefined (reading 'product')",
+          "recommendation": "Not caused by this site. Report it to the vendor; remove the entry in KNOWN_THIRD_PARTY_PAGE_ERRORS once fixed.",
+          "testTitle": "course › Course checkout: each product loads the right ThriveCart form › checkout?product=premium"
+        },
+        {
+          "severity": "Info",
+          "category": "JavaScript error",
+          "title": "Uncaught JS error (third-party) on checkout: Cannot read properties of undefined (reading 'product')",
+          "site": "course",
+          "pageUrl": "https://course.akashayogaacademy.com/checkout?product=80h-yin",
+          "expected": "No uncaught exceptions",
+          "actual": "Cannot read properties of undefined (reading 'product')",
+          "recommendation": "Not caused by this site. Report it to the vendor; remove the entry in KNOWN_THIRD_PARTY_PAGE_ERRORS once fixed.",
+          "testTitle": "course › Course checkout: each product loads the right ThriveCart form › checkout?product=80h-yin"
+        },
+        {
+          "severity": "Info",
+          "category": "JavaScript error",
+          "title": "Uncaught JS error (third-party) on checkout: Cannot read properties of undefined (reading 'product')",
+          "site": "course",
+          "pageUrl": "https://course.akashayogaacademy.com/checkout?product=essential",
+          "expected": "No uncaught exceptions",
+          "actual": "Cannot read properties of undefined (reading 'product')",
+          "recommendation": "Not caused by this site. Report it to the vendor; remove the entry in KNOWN_THIRD_PARTY_PAGE_ERRORS once fixed.",
+          "testTitle": "course › Course checkout: each product loads the right ThriveCart form › checkout?product=essential"
+        },
+        {
+          "severity": "Info",
+          "category": "JavaScript error",
+          "title": "Uncaught JS error (third-party) on checkout: Cannot read properties of undefined (reading 'product')",
+          "site": "course",
+          "pageUrl": "https://course.akashayogaacademy.com/checkout?product=80h-hatha-pranayama",
+          "expected": "No uncaught exceptions",
+          "actual": "Cannot read properties of undefined (reading 'product')",
+          "recommendation": "Not caused by this site. Report it to the vendor; remove the entry in KNOWN_THIRD_PARTY_PAGE_ERRORS once fixed.",
+          "testTitle": "course › Course checkout: each product loads the right ThriveCart form › checkout?product=80h-hatha-pranayama"
+        },
+        {
+          "severity": "Info",
+          "category": "JavaScript error",
+          "title": "Uncaught JS error (third-party) on checkout: Cannot read properties of undefined (reading 'product')",
+          "site": "course",
+          "pageUrl": "https://course.akashayogaacademy.com/checkout?product=300h-ytt",
+          "expected": "No uncaught exceptions",
+          "actual": "Cannot read properties of undefined (reading 'product')",
+          "recommendation": "Not caused by this site. Report it to the vendor; remove the entry in KNOWN_THIRD_PARTY_PAGE_ERRORS once fixed.",
+          "testTitle": "course › Course checkout: each product loads the right ThriveCart form › checkout?product=300h-ytt"
+        },
+        {
+          "severity": "Info",
+          "category": "JavaScript error",
+          "title": "Uncaught JS error (third-party) on checkout: Cannot read properties of undefined (reading 'product')",
+          "site": "course",
+          "pageUrl": "https://course.akashayogaacademy.com/checkout?product=80h-meditation",
+          "expected": "No uncaught exceptions",
+          "actual": "Cannot read properties of undefined (reading 'product')",
+          "recommendation": "Not caused by this site. Report it to the vendor; remove the entry in KNOWN_THIRD_PARTY_PAGE_ERRORS once fixed.",
+          "testTitle": "course › Course checkout: each product loads the right ThriveCart form › checkout?product=80h-meditation"
+        },
+        {
+          "severity": "Info",
+          "category": "JavaScript error",
+          "title": "Uncaught JS error (third-party) on checkout: Cannot read properties of undefined (reading 'product')",
+          "site": "course",
+          "pageUrl": "https://course.akashayogaacademy.com/checkout?product=kundalini-india",
+          "expected": "No uncaught exceptions",
+          "actual": "Cannot read properties of undefined (reading 'product')",
+          "recommendation": "Not caused by this site. Report it to the vendor; remove the entry in KNOWN_THIRD_PARTY_PAGE_ERRORS once fixed.",
+          "testTitle": "course › Course checkout: each product loads the right ThriveCart form › checkout?product=kundalini-india"
+        },
+        {
+          "severity": "Info",
+          "category": "JavaScript error",
+          "title": "Uncaught JS error (third-party) on checkout: Cannot read properties of undefined (reading 'product')",
+          "site": "course",
+          "pageUrl": "https://course.akashayogaacademy.com/checkout?product=feminine-wisdom",
+          "expected": "No uncaught exceptions",
+          "actual": "Cannot read properties of undefined (reading 'product')",
+          "recommendation": "Not caused by this site. Report it to the vendor; remove the entry in KNOWN_THIRD_PARTY_PAGE_ERRORS once fixed.",
+          "testTitle": "course › Course checkout: each product loads the right ThriveCart form › checkout?product=feminine-wisdom"
+        }
+      ]
+    },
+    {
+      "id": "AKS-C-005",
+      "severity": "Info",
+      "category": "JavaScript error",
+      "title": "Uncaught JS error (third-party): Cannot read properties of undefined (reading 'product')",
+      "sites": [
+        "course"
+      ],
+      "items": [
+        {
+          "severity": "Info",
+          "category": "JavaScript error",
+          "title": "Uncaught JS error (third-party): Cannot read properties of undefined (reading 'product')",
+          "site": "course",
+          "pageUrl": "https://course.akashayogaacademy.com/200h-premium",
+          "expected": "No uncaught exceptions",
+          "actual": "Cannot read properties of undefined (reading 'product')",
+          "recommendation": "Not caused by this site. Report it to the vendor; remove the entry in KNOWN_THIRD_PARTY_PAGE_ERRORS once fixed.",
+          "testTitle": "course › Page health › /200h-premium"
+        },
+        {
+          "severity": "Info",
+          "category": "JavaScript error",
+          "title": "Uncaught JS error (third-party): Cannot read properties of undefined (reading 'product')",
+          "site": "course",
+          "pageUrl": "https://course.akashayogaacademy.com/feminine-wisdom",
+          "expected": "No uncaught exceptions",
+          "actual": "Cannot read properties of undefined (reading 'product')",
+          "recommendation": "Not caused by this site. Report it to the vendor; remove the entry in KNOWN_THIRD_PARTY_PAGE_ERRORS once fixed.",
+          "testTitle": "course › Page health › /feminine-wisdom"
+        },
+        {
+          "severity": "Info",
+          "category": "JavaScript error",
+          "title": "Uncaught JS error (third-party): Cannot read properties of undefined (reading 'product')",
+          "site": "course",
+          "pageUrl": "https://course.akashayogaacademy.com/kundalini-india",
+          "expected": "No uncaught exceptions",
+          "actual": "Cannot read properties of undefined (reading 'product')",
+          "recommendation": "Not caused by this site. Report it to the vendor; remove the entry in KNOWN_THIRD_PARTY_PAGE_ERRORS once fixed.",
+          "testTitle": "course › Page health › /kundalini-india"
+        }
+      ]
+    },
+    {
+      "id": "AKS-C-006",
+      "severity": "Info",
+      "category": "Console error",
+      "title": "Console error: [Report Only] Refused to load the script 'https://editor-cdn.thrivecart.com/…' because it violates the following Content Security Policy directive: \"script-src ",
+      "sites": [
+        "course"
+      ],
+      "items": [
+        {
+          "severity": "Info",
+          "category": "Console error",
+          "title": "Console error: [Report Only] Refused to load the script 'https://editor-cdn.thrivecart.com/…' because it violates the following Content Security Policy directive: \"script-src ",
+          "site": "course",
+          "pageUrl": "https://course.akashayogaacademy.com/200h-premium",
+          "expected": "Clean console",
+          "actual": "[Report Only] Refused to load the script 'https://editor-cdn.thrivecart.com/…' because it violates the following Content Security Policy directive: \"script-src ",
+          "testTitle": "course › Page health › /200h-premium"
+        },
+        {
+          "severity": "Info",
+          "category": "Console error",
+          "title": "Console error: [Report Only] Refused to load the script 'https://editor-cdn.thrivecart.com/…' because it violates the following Content Security Policy directive: \"script-src ",
+          "site": "course",
+          "pageUrl": "https://course.akashayogaacademy.com/feminine-wisdom",
+          "expected": "Clean console",
+          "actual": "[Report Only] Refused to load the script 'https://editor-cdn.thrivecart.com/…' because it violates the following Content Security Policy directive: \"script-src ",
+          "testTitle": "course › Page health › /feminine-wisdom"
+        },
+        {
+          "severity": "Info",
+          "category": "Console error",
+          "title": "Console error: [Report Only] Refused to load the script 'https://editor-cdn.thrivecart.com/…' because it violates the following Content Security Policy directive: \"script-src ",
+          "site": "course",
+          "pageUrl": "https://course.akashayogaacademy.com/kundalini-india",
+          "expected": "Clean console",
+          "actual": "[Report Only] Refused to load the script 'https://editor-cdn.thrivecart.com/…' because it violates the following Content Security Policy directive: \"script-src ",
+          "testTitle": "course › Page health › /kundalini-india"
+        }
+      ]
+    },
+    {
+      "id": "AKS-C-007",
+      "severity": "Info",
+      "category": "Console error",
+      "title": "Console error: [Report Only] Refused to load the script 'https://cdn.convertri.com/…' because it violates the following Content Security Policy directive: \"script-src 'self' '",
+      "sites": [
+        "course"
+      ],
+      "items": [
+        {
+          "severity": "Info",
+          "category": "Console error",
+          "title": "Console error: [Report Only] Refused to load the script 'https://cdn.convertri.com/…' because it violates the following Content Security Policy directive: \"script-src 'self' '",
+          "site": "course",
+          "pageUrl": "https://course.akashayogaacademy.com/200h-premium",
+          "expected": "Clean console",
+          "actual": "[Report Only] Refused to load the script 'https://cdn.convertri.com/…' because it violates the following Content Security Policy directive: \"script-src 'self' '",
+          "testTitle": "course › Page health › /200h-premium"
+        },
+        {
+          "severity": "Info",
+          "category": "Console error",
+          "title": "Console error: [Report Only] Refused to load the script 'https://cdn.convertri.com/…' because it violates the following Content Security Policy directive: \"script-src 'self' '",
+          "site": "course",
+          "pageUrl": "https://course.akashayogaacademy.com/feminine-wisdom",
+          "expected": "Clean console",
+          "actual": "[Report Only] Refused to load the script 'https://cdn.convertri.com/…' because it violates the following Content Security Policy directive: \"script-src 'self' '",
+          "testTitle": "course › Page health › /feminine-wisdom"
+        },
+        {
+          "severity": "Info",
+          "category": "Console error",
+          "title": "Console error: [Report Only] Refused to load the script 'https://cdn.convertri.com/…' because it violates the following Content Security Policy directive: \"script-src 'self' '",
+          "site": "course",
+          "pageUrl": "https://course.akashayogaacademy.com/kundalini-india",
+          "expected": "Clean console",
+          "actual": "[Report Only] Refused to load the script 'https://cdn.convertri.com/…' because it violates the following Content Security Policy directive: \"script-src 'self' '",
+          "testTitle": "course › Page health › /kundalini-india"
+        }
+      ]
+    },
+    {
+      "id": "AKS-C-008",
+      "severity": "Info",
+      "category": "Console error",
+      "title": "Console error: [Report Only] Refused to load the font 'https://cdn.convertri.com/…' because it violates the following Content Security Policy directive: \"font-src 'self' https",
+      "sites": [
+        "course"
+      ],
+      "items": [
+        {
+          "severity": "Info",
+          "category": "Console error",
+          "title": "Console error: [Report Only] Refused to load the font 'https://cdn.convertri.com/…' because it violates the following Content Security Policy directive: \"font-src 'self' https",
+          "site": "course",
+          "pageUrl": "https://course.akashayogaacademy.com/200h-premium",
+          "expected": "Clean console",
+          "actual": "[Report Only] Refused to load the font 'https://cdn.convertri.com/…' because it violates the following Content Security Policy directive: \"font-src 'self' https",
+          "testTitle": "course › Page health › /200h-premium"
+        },
+        {
+          "severity": "Info",
+          "category": "Console error",
+          "title": "Console error: [Report Only] Refused to load the font 'https://cdn.convertri.com/…' because it violates the following Content Security Policy directive: \"font-src 'self' https",
+          "site": "course",
+          "pageUrl": "https://course.akashayogaacademy.com/feminine-wisdom",
+          "expected": "Clean console",
+          "actual": "[Report Only] Refused to load the font 'https://cdn.convertri.com/…' because it violates the following Content Security Policy directive: \"font-src 'self' https",
+          "testTitle": "course › Page health › /feminine-wisdom"
+        },
+        {
+          "severity": "Info",
+          "category": "Console error",
+          "title": "Console error: [Report Only] Refused to load the font 'https://cdn.convertri.com/…' because it violates the following Content Security Policy directive: \"font-src 'self' https",
+          "site": "course",
+          "pageUrl": "https://course.akashayogaacademy.com/kundalini-india",
+          "expected": "Clean console",
+          "actual": "[Report Only] Refused to load the font 'https://cdn.convertri.com/…' because it violates the following Content Security Policy directive: \"font-src 'self' https",
+          "testTitle": "course › Page health › /kundalini-india"
+        }
+      ]
+    },
+    {
+      "id": "AKS-C-009",
+      "severity": "Info",
+      "category": "Console error",
+      "title": "Console error: [Report Only] Refused to load the stylesheet 'https://fonts.googleapis.com/…' because it violates the following Content Security Policy directive: \"style-src 's",
+      "sites": [
+        "course"
+      ],
+      "items": [
+        {
+          "severity": "Info",
+          "category": "Console error",
+          "title": "Console error: [Report Only] Refused to load the stylesheet 'https://fonts.googleapis.com/…' because it violates the following Content Security Policy directive: \"style-src 's",
+          "site": "course",
+          "pageUrl": "https://course.akashayogaacademy.com/200h-premium",
+          "expected": "Clean console",
+          "actual": "[Report Only] Refused to load the stylesheet 'https://fonts.googleapis.com/…' because it violates the following Content Security Policy directive: \"style-src 's",
+          "testTitle": "course › Page health › /200h-premium"
+        },
+        {
+          "severity": "Info",
+          "category": "Console error",
+          "title": "Console error: [Report Only] Refused to load the stylesheet 'https://fonts.googleapis.com/…' because it violates the following Content Security Policy directive: \"style-src 's",
+          "site": "course",
+          "pageUrl": "https://course.akashayogaacademy.com/feminine-wisdom",
+          "expected": "Clean console",
+          "actual": "[Report Only] Refused to load the stylesheet 'https://fonts.googleapis.com/…' because it violates the following Content Security Policy directive: \"style-src 's",
+          "testTitle": "course › Page health › /feminine-wisdom"
+        },
+        {
+          "severity": "Info",
+          "category": "Console error",
+          "title": "Console error: [Report Only] Refused to load the stylesheet 'https://fonts.googleapis.com/…' because it violates the following Content Security Policy directive: \"style-src 's",
+          "site": "course",
+          "pageUrl": "https://course.akashayogaacademy.com/kundalini-india",
+          "expected": "Clean console",
+          "actual": "[Report Only] Refused to load the stylesheet 'https://fonts.googleapis.com/…' because it violates the following Content Security Policy directive: \"style-src 's",
+          "testTitle": "course › Page health › /kundalini-india"
+        }
+      ]
+    },
+    {
+      "id": "AKS-C-010",
+      "severity": "Info",
+      "category": "Console error",
+      "title": "Console error: [Report Only] Refused to evaluate a string as JavaScript because 'unsafe-eval' is not an allowed source of script in the following Content Security Policy direc",
+      "sites": [
+        "course"
+      ],
+      "items": [
+        {
+          "severity": "Info",
+          "category": "Console error",
+          "title": "Console error: [Report Only] Refused to evaluate a string as JavaScript because 'unsafe-eval' is not an allowed source of script in the following Content Security Policy direc",
+          "site": "course",
+          "pageUrl": "https://course.akashayogaacademy.com/200h-premium",
+          "expected": "Clean console",
+          "actual": "[Report Only] Refused to evaluate a string as JavaScript because 'unsafe-eval' is not an allowed source of script in the following Content Security Policy direc",
+          "testTitle": "course › Page health › /200h-premium"
+        },
+        {
+          "severity": "Info",
+          "category": "Console error",
+          "title": "Console error: [Report Only] Refused to evaluate a string as JavaScript because 'unsafe-eval' is not an allowed source of script in the following Content Security Policy direc",
+          "site": "course",
+          "pageUrl": "https://course.akashayogaacademy.com/feminine-wisdom",
+          "expected": "Clean console",
+          "actual": "[Report Only] Refused to evaluate a string as JavaScript because 'unsafe-eval' is not an allowed source of script in the following Content Security Policy direc",
+          "testTitle": "course › Page health › /feminine-wisdom"
+        },
+        {
+          "severity": "Info",
+          "category": "Console error",
+          "title": "Console error: [Report Only] Refused to evaluate a string as JavaScript because 'unsafe-eval' is not an allowed source of script in the following Content Security Policy direc",
+          "site": "course",
+          "pageUrl": "https://course.akashayogaacademy.com/kundalini-india",
+          "expected": "Clean console",
+          "actual": "[Report Only] Refused to evaluate a string as JavaScript because 'unsafe-eval' is not an allowed source of script in the following Content Security Policy direc",
+          "testTitle": "course › Page health › /kundalini-india"
+        }
+      ]
+    },
+    {
+      "id": "AKS-C-011",
+      "severity": "Info",
+      "category": "Console error",
+      "title": "Console error: [Report Only] Refused to connect to 'https://pagead2.googlesyndication.com/…' because it violates the following Content Security Policy directive: \"connect-src ",
+      "sites": [
+        "course"
+      ],
+      "items": [
+        {
+          "severity": "Info",
+          "category": "Console error",
+          "title": "Console error: [Report Only] Refused to connect to 'https://pagead2.googlesyndication.com/…' because it violates the following Content Security Policy directive: \"connect-src ",
+          "site": "course",
+          "pageUrl": "https://course.akashayogaacademy.com/feminine-wisdom",
+          "expected": "Clean console",
+          "actual": "[Report Only] Refused to connect to 'https://pagead2.googlesyndication.com/…' because it violates the following Content Security Policy directive: \"connect-src ",
+          "testTitle": "course › Page health › /feminine-wisdom"
+        }
+      ]
+    }
+  ]
+}

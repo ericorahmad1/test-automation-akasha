@@ -220,6 +220,9 @@ async function checkErrors(findings: Findings, errors: CollectedErrors, url: str
   for (const msg of new Set(errors.pageErrors.map(normalizeMessage))) {
     await findings.report(Issues.jsError, { title: `Uncaught JS error: ${msg}`, actual: msg });
   }
+  for (const msg of new Set(errors.pageErrorNoise.map(normalizeMessage))) {
+    await findings.report(Issues.jsNoise, { title: `Uncaught JS error (third-party): ${msg}`, actual: msg });
+  }
   for (const msg of new Set(errors.consoleErrors.map(normalizeMessage))) {
     await findings.report(isKnownNoise(msg) ? Issues.consoleNoise : Issues.consoleError, { title: `Console error: ${msg}`, actual: msg });
   }

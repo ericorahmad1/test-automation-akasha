@@ -71,6 +71,11 @@ export const Issues = {
 
   /** Title is overridden per message: "Uncaught JS error: …" */
   jsError: { severity: 'Low', category: 'JavaScript error', title: 'Uncaught JS error', expected: 'No uncaught exceptions' },
+  /** Known third-party script error that does not break the page (core/config.ts KNOWN_THIRD_PARTY_PAGE_ERRORS). */
+  jsNoise: {
+    severity: 'Info', category: 'JavaScript error', title: 'Uncaught JS error from a known third-party script', expected: 'No uncaught exceptions',
+    recommendation: 'Not caused by this site. Report it to the vendor; remove the entry in KNOWN_THIRD_PARTY_PAGE_ERRORS once fixed.',
+  },
   /** Title is overridden per message: "Console error: …" */
   consoleError: { severity: 'Low', category: 'Console error', title: 'Console error', expected: 'Clean console' },
   consoleNoise: { severity: 'Info', category: 'Console error', title: 'Console error', expected: 'Clean console' },

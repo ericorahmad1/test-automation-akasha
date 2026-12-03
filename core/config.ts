@@ -64,3 +64,13 @@ export const KNOWN_THIRD_PARTY_NOISE: RegExp[] = [
   /\[Report Only\]/i, // CSP report-only, not blocking
   /Mixpanel library has already been downloaded/i,
 ];
+
+/**
+ * Uncaught JS errors thrown by a third-party script that does not break the page → reported as Info only.
+ * Both the message AND the stack must match, so the same message from the site's own code is still a finding.
+ */
+export const KNOWN_THIRD_PARTY_PAGE_ERRORS: { message: RegExp; stack: RegExp }[] = [
+  // ThriveCart embed script (page.bundle.js v2026-11-18) on every course checkout; the form and "Pay" still work
+  // (smoke run 3 Dec 2026, was AKS-C-001). Remove once ThriveCart fixes it.
+  { message: /reading 'product'/, stack: /editor-cdn\.thrivecart\.com\/page-grid\// },
+];

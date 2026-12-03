@@ -29,6 +29,7 @@ Aturan tempat file: **folder menentukan website**. File di `sites/course/tests/`
 | Pola URL halaman enroll www baru | `sites/www/config.ts` → `WIX_ENROLL_PAGE` | tambahkan `|early-bird` ke regex |
 | Teks tombol CTA baru (kedua site) | `core/config.ts` → `CTA_TEXT` | tambahkan `|reserve my spot` |
 | Console error pihak ketiga yang diterima | `core/config.ts` → `KNOWN_THIRD_PARTY_NOISE` | `/Elfsight.*quota/i` |
+| JS error (uncaught) dari script pihak ketiga yang tidak merusak halaman → Info | `core/config.ts` → `KNOWN_THIRD_PARTY_PAGE_ERRORS` (pesan **dan** stack harus cocok) | `{ message: /reading 'product'/, stack: /editor-cdn\.thrivecart\.com/ }` |
 | Severity sebuah temuan | `core/findings/issues.ts` | ubah `severity: 'High'` → `'Medium'` |
 
 Setelah mengubah data, jalankan `npm run check`, lalu jalankan test yang terkait (lihat bagian "Menjalankan & men-debug").

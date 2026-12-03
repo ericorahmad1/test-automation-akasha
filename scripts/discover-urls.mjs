@@ -81,4 +81,6 @@ for (const key of requested.length ? requested : ALL) {
     for (const u of removed) console.log(`   - ${u}`);
   }
 }
-process.exit(failed ? 1 : 0);
+// exitCode instead of process.exit(): exiting while fetch sockets are still closing
+// crashes Node 24 on Windows (libuv "UV_HANDLE_CLOSING" assertion).
+process.exitCode = failed ? 1 : 0;
