@@ -1,0 +1,10 @@
+{
+  "key": "www",
+  "label": "www.akashayogaacademy.com",
+  "platform": "Wix + Wix Stores checkout",
+  "baseURL": "https://www.akashayogaacademy.com",
+  "sitemap": "https://www.akashayogaacademy.com/sitemap.xml",
+  "extraUrls": ["https://www.akashayogaacademy.com/"],
+  "issuePrefix": "AKS-W",
+  "use": { "testIdAttribute": "data-hook" }
+}

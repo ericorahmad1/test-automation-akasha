@@ -1,0 +1,10 @@
+{
+  "key": "course",
+  "label": "course.akashayogaacademy.com",
+  "platform": "Next.js on Vercel + ThriveCart checkout (Stripe)",
+  "baseURL": "https://course.akashayogaacademy.com",
+  "sitemap": "https://course.akashayogaacademy.com/sitemap.xml",
+  "extraUrls": ["https://course.akashayogaacademy.com/"],
+  "issuePrefix": "AKS-C",
+  "use": {}
+}

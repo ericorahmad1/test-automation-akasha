@@ -1,4 +1,11 @@
 node_modules/
+# generated per run (traces, videos, HTML developer report): large, recreated every run
+sites/*/test-results/
+sites/*/reports/playwright-html/
 test-results/
-reports/playwright-html/
+playwright-report/
+docs/archive/*/playwright-html/
+docs/archive/*/test-results/
+# one-run-at-a-time locks
 .qa-run.lock
+sites/*/.qa-run.lock

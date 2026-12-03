@@ -1,15 +1,21 @@
 import { defineConfig, devices } from '@playwright/test';
-import { SITES } from './src/config/sites';
+import { isSiteKey, SITE_KEYS, SITES, type SiteKey } from './core/config';
 
 /**
- * One project per website. The project name is the site key used everywhere else:
- *   npx playwright test --project=course
- *   npx playwright test --project=main --grep @checkout
+ * One project per website; the project name is the site key (course / www) used everywhere else.
+ * Each site keeps its own tests, data, test-results and reports under sites/<site>/.
+ *
+ * SITE=<key> limits the run to one site AND puts Playwright's HTML report in that site's folder.
+ * `npm run test:course` / `npm run test:www` (scripts/run-sites.mjs) set it for you.
  * https://playwright.dev/docs/test-projects
  */
+const only = process.env.SITE;
+if (only && !isSiteKey(only)) throw new Error(`SITE="${only}" is not a site. Use one of: ${SITE_KEYS.join(', ')}`);
+const siteKeys: SiteKey[] = only ? [only as SiteKey] : SITE_KEYS;
+
 export default defineConfig({
-  testDir: './tests',
-  globalSetup: './src/global-setup.ts', // blocks a second run while one is active
+  testDir: './sites',
+  globalSetup: './core/global-setup.ts', // blocks a second run of the same site while one is active
   fullyParallel: true,
   forbidOnly: !!process.env.CI, // a forgotten test.only must not silently skip the rest in CI
   workers: Number(process.env.WORKERS || 4), // keep it polite to production
@@ -18,8 +24,8 @@ export default defineConfig({
   expect: { timeout: 15_000 },
   reporter: [
     ['list'],
-    ['html', { outputFolder: 'reports/playwright-html', open: 'never' }],
-    ['./src/findings/reporter.ts'],
+    ['html', { outputFolder: only ? `sites/${only}/reports/playwright-html` : 'playwright-report', open: 'never' }],
+    ['./core/findings/reporter.ts'],
   ],
   use: {
     ...devices['Desktop Chrome'],
@@ -31,19 +37,14 @@ export default defineConfig({
     screenshot: 'only-on-failure',
     trace: 'retain-on-failure',
   },
-  outputDir: 'test-results',
+  // Also where --last-failed keeps its list, so each site remembers its own failures.
+  outputDir: only ? `sites/${only}/test-results` : 'test-results',
 
-  projects: [
-    {
-      name: 'course',
-      testDir: './tests/course',
-      use: { baseURL: SITES.course.baseURL },
-    },
-    {
-      name: 'main',
-      testDir: './tests/main',
-      // Wix marks its elements with data-hook="…", so page.getByTestId('add-to-cart') works.
-      use: { baseURL: SITES.main.baseURL, testIdAttribute: 'data-hook' },
-    },
-  ],
+  projects: siteKeys.map((key) => ({
+    name: key,
+    testDir: `./sites/${key}/tests`,
+    outputDir: `./sites/${key}/test-results`,
+    // site.json "use": e.g. www sets testIdAttribute "data-hook", so getByTestId('add-to-cart') reads Wix's data-hook.
+    use: { baseURL: SITES[key].baseURL, ...SITES[key].use },
+  })),
 });

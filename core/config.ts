@@ -1,0 +1,66 @@
+/**
+ * Shared configuration: the site registry and rules that apply to BOTH websites.
+ *
+ * Site-specific knowledge lives next to each site:
+ *   sites/<site>/site.json   domain, sitemap, report ID prefix, Playwright `use` options
+ *                            (also read by scripts/discover-urls.mjs, so there is one source of truth)
+ *   sites/<site>/config.ts   products, checkout slugs, page patterns…
+ */
+import { resolve } from 'node:path';
+import courseSite from '../sites/course/site.json';
+import wwwSite from '../sites/www/site.json';
+
+export interface SiteInfo {
+  key: string;
+  label: string;
+  platform: string;
+  baseURL: string;
+  sitemap: string;
+  extraUrls: string[];
+  /** Prefix of issue IDs in this site's findings report, e.g. AKS-C-001. */
+  issuePrefix: string;
+  /** Extra Playwright `use` options for this site's project. */
+  use: Record<string, unknown>;
+}
+
+/** One Playwright project per site (see playwright.config.ts). The project name is the SiteKey. */
+export const SITES = { course: courseSite, www: wwwSite } satisfies Record<string, SiteInfo>;
+export type SiteKey = keyof typeof SITES;
+export const SITE_KEYS = Object.keys(SITES) as SiteKey[];
+export const isSiteKey = (name: string): name is SiteKey => name in SITES;
+
+/** Absolute path to a site's folder (data, reports, test-results live in there). */
+export const siteDir = (site: SiteKey, ...parts: string[]) => resolve(__dirname, '..', 'sites', site, ...parts);
+
+/** Hosts that belong to Akasha (links to these are always checked). */
+export const FIRST_PARTY_HOSTS = [
+  'course.akashayogaacademy.com',
+  'www.akashayogaacademy.com',
+  'akashayogaacademy.com',
+  'checkout.akashayogaacademy.com',
+  'online.akashayogaacademy.com',
+  'akashayogaacademy.thrivecart.com',
+];
+
+/** Third-party hosts that are part of the purchase/booking flow (also checked). */
+export const FLOW_HOSTS = ['calendly.com'];
+
+/* ------------------------------------------------------------------ */
+/* Buttons & noise (both sites)                                        */
+/* ------------------------------------------------------------------ */
+
+/** Text that identifies a "call to action" element. */
+export const CTA_TEXT =
+  /enrol|book (my|a|your)|book now|buy|checkout|check out|apply|join|register|reserve|sign ?up|add to cart|pay |pay$|get started|start now|claim|secure (my|your)|upgrade|purchase|order now|get access/i;
+
+/** CTA text that means "this button sells something". */
+export const PURCHASE_CTA_TEXT = /enrol|buy|checkout|add to cart|pay/i;
+
+/** Elements that are never treated as CTAs (cookie banners, chat widgets…). */
+export const CTA_IGNORE = /no thanks|sounds good|accept|reject|cookie|settings|close|menu|skip to/i;
+
+/** Console messages that are known third-party noise → reported as Info only. */
+export const KNOWN_THIRD_PARTY_NOISE: RegExp[] = [
+  /\[Report Only\]/i, // CSP report-only, not blocking
+  /Mixpanel library has already been downloaded/i,
+];

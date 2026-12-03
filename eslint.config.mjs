@@ -4,7 +4,7 @@ import playwright from 'eslint-plugin-playwright';
 import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
-  { ignores: ['node_modules/', 'reports/', 'test-results/', 'data/'] },
+  { ignores: ['node_modules/', 'docs/', 'playwright-report/', 'test-results/', 'sites/*/reports/', 'sites/*/test-results/', 'sites/*/data/'] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {
@@ -18,10 +18,10 @@ export default tseslint.config(
   },
   {
     ...playwright.configs['flat/recommended'],
-    files: ['tests/**/*.ts', 'src/**/*.ts'],
+    files: ['sites/**/*.ts', 'core/**/*.ts'],
     rules: {
       ...playwright.configs['flat/recommended'].rules,
-      // Our tests record findings and continue (see src/findings/findings.ts), so they branch on
+      // Our tests record findings and continue (see core/findings/findings.ts), so they branch on
       // results on purpose instead of failing at the first problem.
       'playwright/no-conditional-in-test': 'off',
       'playwright/no-conditional-expect': 'off',
