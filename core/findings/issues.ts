@@ -69,6 +69,21 @@ export const Issues = {
   checkoutLinkUnknownProduct: { severity: 'High', category: 'Checkout', title: 'Checkout CTA uses an unknown product' },
   checkoutLinkWrongProduct: { severity: 'High', category: 'Checkout', title: 'Checkout CTA on a course page sells a different course' },
 
+  /* ---------------- Wix → Next.js migration ---------------- */
+  legacyUrlBroken: {
+    severity: 'High', category: 'Migration', title: 'Old Wix URL is broken (HTTP error)',
+    expected: 'Redirect to a working page', recommendation: 'Add a 301 redirect: old links in Google, emails and videos now fail.',
+  },
+  legacyUrlRedirectChanged: {
+    severity: 'Medium', category: 'Migration', title: 'Old Wix URL no longer lands on its agreed page',
+    recommendation: 'Restore the 301 redirect, or update sites/course/data/legacy-wix-redirects.json if the change is intended.',
+  },
+  legacyAssetHost: {
+    severity: 'Low', category: 'Migration', title: 'Page still loads images/videos from the old Wix CDN',
+    expected: 'All media served from the new site (or its own CDN)',
+    recommendation: 'Move the media off static.wixstatic.com before the Wix plan is cancelled, or these images/videos disappear.',
+  },
+
   /** Title is overridden per message: "Uncaught JS error: …" */
   jsError: { severity: 'Low', category: 'JavaScript error', title: 'Uncaught JS error', expected: 'No uncaught exceptions' },
   /** Known third-party script error that does not break the page (core/config.ts KNOWN_THIRD_PARTY_PAGE_ERRORS). */

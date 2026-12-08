@@ -1,5 +1,5 @@
 import { defineConfig, devices } from '@playwright/test';
-import { isSiteKey, SITE_KEYS, SITES, type SiteKey } from './core/config';
+import { ACTIVE_SITE_KEYS, isSiteKey, SITE_KEYS, SITES, type SiteKey } from './core/config';
 
 /**
  * One project per website; the project name is the site key (course / www) used everywhere else.
@@ -11,7 +11,8 @@ import { isSiteKey, SITE_KEYS, SITES, type SiteKey } from './core/config';
  */
 const only = process.env.SITE;
 if (only && !isSiteKey(only)) throw new Error(`SITE="${only}" is not a site. Use one of: ${SITE_KEYS.join(', ')}`);
-const siteKeys: SiteKey[] = only ? [only as SiteKey] : SITE_KEYS;
+// Without SITE, legacy sites (www = the old Wix site) are left out: they only run with SITE=<key>.
+const siteKeys: SiteKey[] = only ? [only as SiteKey] : ACTIVE_SITE_KEYS;
 
 export default defineConfig({
   testDir: './sites',

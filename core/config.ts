@@ -21,12 +21,16 @@ export interface SiteInfo {
   issuePrefix: string;
   /** Extra Playwright `use` options for this site's project. */
   use: Record<string, unknown>;
+  /** Retired site kept as a reference: only run / discovered when named explicitly (SITE=www, `discover www`). */
+  legacy?: boolean;
 }
 
 /** One Playwright project per site (see playwright.config.ts). The project name is the SiteKey. */
 export const SITES = { course: courseSite, www: wwwSite } satisfies Record<string, SiteInfo>;
 export type SiteKey = keyof typeof SITES;
 export const SITE_KEYS = Object.keys(SITES) as SiteKey[];
+/** Sites that run by default (legacy sites only run when named explicitly). */
+export const ACTIVE_SITE_KEYS = SITE_KEYS.filter((k) => !(SITES[k] as SiteInfo).legacy);
 export const isSiteKey = (name: string): name is SiteKey => name in SITES;
 
 /** Absolute path to a site's folder (data, reports, test-results live in there). */

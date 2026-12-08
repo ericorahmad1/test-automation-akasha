@@ -1,11 +1,13 @@
-# course.akashayogaacademy.com
+# www.akashayogaacademy.com (Next.js) · folder name `course`
 
-Next.js on Vercel. Checkout = `/checkout?product=<key>`, which embeds a **ThriveCart** iframe with Stripe card fields.
+Next.js on Vercel. Since the **Dec 2026 migration** this app serves **www.akashayogaacademy.com**; course.akashayogaacademy.com
+is the same app with canonical → www, so `site.json` points at www. The folder keeps the name `course` (and `AKS-C-` IDs). Checkout = `/checkout?product=<key>`, which embeds a **ThriveCart** iframe with Stripe card fields.
 Some newer pages (course access / support extensions, 300h payment plans) link **directly** to ThriveCart
 (`checkout.akashayogaacademy.com/<slug>/`, `akashayogaacademy.thrivecart.com/<slug>/`).
 
 ```bash
-npm run test:course                                   # discover + full run (~108 tests)
+npm run test:course                                   # discover + full run (~370 tests)
+npm run test:migration                                # the 262 old Wix URLs → data/legacy-wix-redirects.json
 npm run test:course -- --grep @checkout               # checkout flows only
 npm run test:course -- --grep "checkout?product=premium"   # one test
 npm run test:course -- --merge --last-failed          # re-run failures, merge into the report

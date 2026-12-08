@@ -2,7 +2,7 @@
  * Reads a site's sitemap (following sitemap indexes) and writes sites/<site>/data/urls.json,
  * which the tests use to create one test per page. Prints what changed since the last discovery.
  *
- *   node scripts/discover-urls.mjs            # every site
+ *   node scripts/discover-urls.mjs            # every active site (legacy sites only when named)
  *   node scripts/discover-urls.mjs www        # one site
  *
  * Domains and sitemaps come from sites/<site>/site.json (the same file the tests read).
@@ -37,7 +37,9 @@ async function readSitemap(url, seen = new Set()) {
 }
 
 let failed = false;
-for (const key of requested.length ? requested : ALL) {
+// Legacy sites ("legacy": true in site.json) keep their URL list frozen unless named explicitly.
+const isLegacy = (key) => JSON.parse(readFileSync(`sites/${key}/site.json`, 'utf8')).legacy === true;
+for (const key of requested.length ? requested : ALL.filter((k) => !isLegacy(k))) {
   const dir = `sites/${key}`;
   const lock = `${dir}/.qa-run.lock`;
   // Never overwrite the URL list while a test run of this site is using it (see core/global-setup.ts)

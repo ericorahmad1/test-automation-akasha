@@ -15,6 +15,8 @@ Cara menambah: tambahkan satu baris ke tabel site yang sesuai dengan ID berikutn
 | MT-C-03 | Checkout di iPhone Safari | P1 | iPhone asli | Buka `/checkout?product=premium` di Safari, scroll form, tap field | Form bisa diisi, keyboard tidak menutupi tombol Pay, Apple Pay (jika diaktifkan) muncul | Sebagian (Chromium HP) | 2.5.2, 1.4.11 |
 | MT-C-04 | Navigasi keyboard sampai tombol Pay | P2 | Desktop | Dari halaman course tekan Tab berulang sampai checkout | Fokus selalu terlihat, Enroll dan Pay bisa dicapai tanpa mouse | Tidak | 2.3.5 |
 | MT-C-05 | Halaman extension baru: tiap tombol membuka produk ThriveCart yang sesuai | P1 | — | Buka `/200-hour-course-access-extension`, `/support-extension-program-200hr`, `/300-hour-support-extension-program`, `/300-hr-online-current-students-payment-plan`; klik setiap tombol | Nama & durasi produk di ThriveCart sesuai teks tombol | Rencana (GUIDE T3) | 1.3.7 |
+| MT-C-06 💳 | Pembelian nyata enrollment course dengan kupon 100% | P1 | Kupon 100% dari pemilik toko, email uji | 1. Buka halaman course 2. Klik Enroll 3. Isi data uji 4. Masukkan kupon 100% 5. Selesaikan order | Order 0 USD berhasil, halaman thank-you tampil, email notifikasi diterima | Tidak | 1.5.1, 1.5.2 |
+| MT-C-07 | Tampilan mobile: semua link dan layout | P1 | HP asli atau DevTools 390 px | Buka setiap halaman di menu & footer, klik semua link | Layout sesuai di layar HP, semua link menuju halaman yang benar | Sebagian (navigasi desktop) | 2.5 |
 
 ## www.akashayogaacademy.com
 
@@ -31,4 +33,6 @@ Cara menambah: tambahkan satu baris ke tabel site yang sesuai dengan ID berikutn
 | Tanggal | ID | Tester | Perangkat / browser | Status (Pass/Fail/Blocked) | Catatan / link temuan | Bukti |
 |---|---|---|---|---|---|---|
 | 2026-12-03 | MT-W-02 | Claude (Playwright, klik sungguhan) | Chromium desktop 1366 | Pass | Membuka apps.wix.com Fit by Wix di tab baru (2/2 percobaan). Versi HP belum dicek. | [review 3 Des](../reviews/2026-12-03-sitemap-and-findings-review/README.md) |
+| s.d. 2026-12-07 | MT-C-06 | Erico | — | Pass | 3 order enrollment nyata dengan kupon 100%, semua berhasil sesuai harapan, email notifikasi diterima. Order 0 USD perlu dibatalkan/ditandai test di ThriveCart. | — |
+| s.d. 2026-12-07 | MT-C-07 | Erico | HP | Pass | Semua link dicoba, tampilan sudah sesuai. | — |
 | | | | | | | |

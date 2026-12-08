@@ -1,14 +1,19 @@
-# www.akashayogaacademy.com
+# www.akashayogaacademy.com: old Wix site (LEGACY)
+
+> **Retired in Dec 2026**: www now runs on the Next.js app tested by [`sites/course`](../course/README.md).
+> This folder (tests + `reports/`) is kept as the **pre-migration reference**. It is `"legacy": true` in `site.json`,
+> so `npm test` and `npm run discover` skip it. `npm run test:www-legacy` would run these Wix tests against the new site
+> and overwrite the reference reports: don't.
 
 Wix site with **Wix Stores**: product page → Add to Cart → side cart → `/checkout-1`.
 Wix marks elements with `data-hook="…"`; this site's Playwright project maps `getByTestId()` to it (`site.json` → `use.testIdAttribute`).
 
 ```bash
-npm run test:www                                       # discover + full run (~323 tests, 1–2 h)
-npm run test:www -- --grep @checkout                   # store + enroll pages only
-npm run test:www -- --grep "product 80-hour"           # one product
-npm run test:www -- --merge --last-failed              # re-run failures, merge into the report
-WORKERS=2 npm run test:www                             # if Wix starts rate-limiting (HTTP 429 / timeouts)
+npm run test:www-legacy                                       # discover + full run (~323 tests, 1–2 h)
+npm run test:www-legacy -- --grep @checkout                   # store + enroll pages only
+npm run test:www-legacy -- --grep "product 80-hour"           # one product
+npm run test:www-legacy -- --merge --last-failed              # re-run failures, merge into the report
+WORKERS=2 npm run test:www-legacy                             # if Wix starts rate-limiting (HTTP 429 / timeouts)
 npm run report:www                                     # Playwright HTML report (traces)
 ```
 

@@ -14,6 +14,9 @@ import type { APIRequestContext, Page } from '@playwright/test';
 import { COURSE_CHECKOUT_PRODUCTS } from '../../sites/course/config';
 import { PURCHASE_CTA_TEXT, type SiteKey } from '../config';
 import { test } from '../fixtures';
+
+/** Hosts serving the Next.js /checkout?product= page (www since the Wix → Next.js migration, Dec 2026). */
+const CHECKOUT_HOSTS = ['course.akashayogaacademy.com', 'www.akashayogaacademy.com'];
 import type { Findings } from '../findings/findings';
 import { Issues } from '../findings/issues';
 import type { SitePage } from '../pages/site-page';
@@ -30,9 +33,13 @@ const NOT_FOUND_TEXT = /page (you are looking for )?(does not exist|not found|is
 export interface PageHealthOptions {
   /** Page path → the only `?product=` its checkout links may use (course site: COURSE_PAGE_PRODUCT). */
   pageProduct?: Record<string, string>;
+  /** Page path → other products its pricing table may also sell (course site: COURSE_PAGE_ALSO_SELLS). */
+  pageAlsoSells?: Record<string, string[]>;
+  /** Media hosts the site should no longer depend on (course site: the old Wix CDN). Reported as Low. */
+  legacyAssetHosts?: string[];
 }
 
-export function definePageHealthTests(site: SiteKey, { pageProduct = {} }: PageHealthOptions = {}) {
+export function definePageHealthTests(site: SiteKey, { pageProduct = {}, pageAlsoSells = {}, legacyAssetHosts = [] }: PageHealthOptions = {}) {
   test.describe('Page health', { tag: '@health' }, () => {
     test.describe.configure({ timeout: 240_000 });
 
@@ -44,9 +51,10 @@ export function definePageHealthTests(site: SiteKey, { pageProduct = {} }: PageH
         if (!loaded) return;
 
         await test.step('images render', () => checkImages(page, findings));
+        if (legacyAssetHosts.length) await test.step('no media from the old platform', () => checkLegacyAssets(page, findings, legacyAssetHosts));
 
         const clickables = await scanClickables(page);
-        await test.step('links work', () => checkLinks({ page, request, findings, clickables, pageProduct, url }));
+        await test.step('links work', () => checkLinks({ page, request, findings, clickables, pageProduct, pageAlsoSells, url }));
         await test.step('CTA buttons respond', () => checkCtas(sitePage, findings, clickables, url));
         await test.step('no JS / console / network errors', () => checkErrors(findings, errors, url));
       });
@@ -103,10 +111,35 @@ interface LinkCheckContext {
   findings: Findings;
   clickables: Clickable[];
   pageProduct: Record<string, string>;
+  pageAlsoSells: Record<string, string[]>;
   url: string;
 }
 
-async function checkLinks({ page, request, findings, clickables, pageProduct, url }: LinkCheckContext) {
+/** Images, videos and other resources this page still loads from hosts of the old platform. */
+async function checkLegacyAssets(page: Page, findings: Findings, hosts: string[]) {
+  const urls = await page.evaluate((hosts) => {
+    const fromDom = [...document.querySelectorAll<HTMLImageElement | HTMLVideoElement | HTMLSourceElement>('img, video, source')]
+      .flatMap((el) => [el.getAttribute('src'), (el as HTMLImageElement).currentSrc, el.getAttribute('poster'), el.getAttribute('srcset')]);
+    const loaded = performance.getEntriesByType('resource').map((e) => e.name);
+    const found = new Set<string>();
+    for (const value of [...fromDom, ...loaded]) {
+      for (const m of (value ?? '').matchAll(/https?:\/\/[^\s,"']+/g)) {
+        try {
+          const u = new URL(m[0]);
+          if (hosts.includes(u.hostname)) found.add(u.origin + u.pathname);
+        } catch { /* not a URL */ }
+      }
+    }
+    return [...found];
+  }, hosts);
+  if (!urls.length) return;
+  await findings.report(Issues.legacyAssetHost, {
+    actual: `${urls.length} file(s) from ${[...new Set(urls.map((u) => new URL(u).hostname))].join(', ')}`,
+    element: urls.slice(0, 3).join(' | '),
+  });
+}
+
+async function checkLinks({ page, request, findings, clickables, pageProduct, pageAlsoSells, url }: LinkCheckContext) {
   const done = new Set<string>(); // each anchor / checkout link / URL is checked once per page
   const current = new URL(page.url());
   const currentPath = pathOf(current.href);
@@ -133,9 +166,9 @@ async function checkLinks({ page, request, findings, clickables, pageProduct, ur
     }
 
     // b. Course checkout links must name a valid product: the one this page sells
-    if (target.hostname === 'course.akashayogaacademy.com' && target.pathname === '/checkout' && !done.has('checkout:' + link.href)) {
+    if (CHECKOUT_HOSTS.includes(target.hostname) && target.pathname === '/checkout' && !done.has('checkout:' + link.href)) {
       done.add('checkout:' + link.href);
-      await checkCheckoutLink(findings, target, element, pageProduct[currentPath]);
+      await checkCheckoutLink(findings, target, element, pageProduct[currentPath], pageAlsoSells[currentPath] ?? []);
     }
 
     // c. A purchase button that just goes to the homepage is a dead end in the funnel
@@ -158,7 +191,7 @@ async function checkLinks({ page, request, findings, clickables, pageProduct, ur
   }
 }
 
-async function checkCheckoutLink(findings: Findings, target: URL, element: string, pageProduct: string | undefined) {
+async function checkCheckoutLink(findings: Findings, target: URL, element: string, pageProduct: string | undefined, alsoSells: string[]) {
   const product = target.searchParams.get('product');
   if (!product) {
     await findings.report(Issues.checkoutLinkWithoutProduct, { element, actual: target.pathname + target.search });
@@ -167,7 +200,7 @@ async function checkCheckoutLink(findings: Findings, target: URL, element: strin
       element, expected: `One of: ${Object.keys(COURSE_CHECKOUT_PRODUCTS).join(', ')}`, actual: product,
     });
   }
-  if (pageProduct && product && product !== pageProduct) {
+  if (pageProduct && product && product !== pageProduct && !alsoSells.includes(product)) {
     await findings.report(Issues.checkoutLinkWrongProduct, { element, expected: `product=${pageProduct}`, actual: `product=${product}` });
   }
 }

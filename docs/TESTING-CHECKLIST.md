@@ -1,6 +1,8 @@
 # Checklist Software Testing: Akasha Yoga Academy
 
 Checklist lengkap untuk **course.akashayogaacademy.com** (Next.js + ThriveCart) dan **www.akashayogaacademy.com** (Wix + Wix Stores).
+
+> **Update 7 Des 2026: migrasi Wix → Next.js sudah live.** www sekarang adalah app Next.js yang sama dengan course. Kolom "course" di bawah ini berlaku untuk www baru. Kolom "www" adalah status site Wix lama, disimpan sebagai referensi. Cakupan khusus migrasi ada di **bagian 1.9**.
 Isinya mencakup fungsional, non-fungsional, dan visual. Pakai bagian 0 **sebelum** mengimplementasikan testing berikutnya. Bagian 1–3 memetakan apa yang **sudah otomatis** dan apa yang belum.
 
 **Legenda status** (per 3 Des 2026, versi test suite saat ini):
@@ -137,6 +139,22 @@ Kolom **Prio**: P1 = memengaruhi penjualan atau risiko hukum · P2 = kualitas/SE
 | 1.8.1 | Harga & tanggal kursus yang sama identik di www, course, dan checkout | P1 | Skenario data-driven (tabel kursus → harga) | ⬜ |
 | 1.8.2 | Link silang www ↔ course tidak rusak | P1 | page-health | ✅ |
 | 1.8.3 | Nama produk konsisten (Wix Store vs ThriveCart) | P2 | Skenario data | ⬜ |
+
+### 1.9 Migrasi Wix → Next.js (Des 2026)
+
+| # | Item cek | Prio | Cara / tool | Status |
+|---|---|---|---|---|
+| 1.9.1 | www dilayani app baru (Vercel), apex dan http redirect ke `https://www` | P1 | curl (cek 7 Des) | ✅ manual |
+| 1.9.2 | Semua halaman sitemap baru HTTP 200, tanpa soft 404, gambar dan link berfungsi | P1 | page-health | ✅ |
+| 1.9.3 | Semua 262 URL lama Wix tetap berfungsi dan mendarat di halaman yang disepakati | P1 | `legacy-redirects.spec.ts` + `data/legacy-wix-redirects.json` | ✅ |
+| 1.9.4 | Redirect ke checkout memakai `?product=` yang valid | P1 | `legacy-redirects.spec.ts` | ✅ |
+| 1.9.5 | Tidak ada gambar/video yang masih bergantung pada CDN Wix (`static.wixstatic.com`) | P1 | page-health (Low) | ✅ terdeteksi, belum beres |
+| 1.9.6 | course.akashayogaacademy.com punya canonical ke www (tidak dianggap duplikat oleh Google) | P2 | curl (cek 7 Des) | ✅ manual |
+| 1.9.7 | Pembelian nyata setelah migrasi (kupon 100%) + email notifikasi | P1 | Manual MT-C-06 | ✅ Pass (Erico) |
+| 1.9.8 | Tampilan mobile semua halaman/link setelah migrasi | P1 | Manual MT-C-07 | ✅ Pass (Erico) |
+| 1.9.9 | Otomasi Zapier → n8n (email, CRM, LMS enrollment) setelah order | P1 | Manual / cek log n8n | 🟡 email notifikasi terbukti jalan (MT-C-06) |
+| 1.9.10 | Form lead (kontak, brochure) terkirim ke tujuan baru | P1 | Manual (tidak boleh otomatis di production) | ⬜ |
+| 1.9.11 | Search Console: sitemap baru di-submit, coverage dan 404 dipantau 2–4 minggu | P2 | Google Search Console | ⬜ |
 
 ---
 
