@@ -1,0 +1,11 @@
+{
+  "key": "www",
+  "label": "www.akashayogaacademy.com (Wix, before the Dec 2026 migration)",
+  "platform": "Wix + Wix Stores checkout (LEGACY: replaced by Next.js in Dec 2026; reports kept as the pre-migration reference)",
+  "legacy": true,
+  "baseURL": "https://www.akashayogaacademy.com",
+  "sitemap": "https://www.akashayogaacademy.com/sitemap.xml",
+  "extraUrls": ["https://www.akashayogaacademy.com/"],
+  "issuePrefix": "AKS-W",
+  "use": { "testIdAttribute": "data-hook" }
+}

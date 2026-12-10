@@ -1,0 +1,1581 @@
+{
+  "scannedAt": "2026-12-03T05:57:32.013Z",
+  "baseline": {
+    "generatedAt": "2026-11-12T07:34:21.247Z"
+  },
+  "discover": {
+    "generatedAt": "2026-12-03T05:50:54.391Z"
+  },
+  "sites": {
+    "course": {
+      "children": [],
+      "counts": {
+        "baseline": 79,
+        "discover": 83,
+        "liveRead1": 83,
+        "liveRead2": 83
+      },
+      "read1EqualsRead2": true,
+      "discoverEqualsLive": true,
+      "orderOnlyChanges": 77,
+      "added": [
+        {
+          "url": "https://course.akashayogaacademy.com/200-hour-course-access-extension",
+          "lastmod": null,
+          "sitemap": "https://course.akashayogaacademy.com/sitemap.xml"
+        },
+        {
+          "url": "https://course.akashayogaacademy.com/300-hour-support-extension-program",
+          "lastmod": null,
+          "sitemap": "https://course.akashayogaacademy.com/sitemap.xml"
+        },
+        {
+          "url": "https://course.akashayogaacademy.com/300-hr-online-current-students-payment-plan",
+          "lastmod": null,
+          "sitemap": "https://course.akashayogaacademy.com/sitemap.xml"
+        },
+        {
+          "url": "https://course.akashayogaacademy.com/ambassador-program",
+          "lastmod": null,
+          "sitemap": "https://course.akashayogaacademy.com/sitemap.xml"
+        },
+        {
+          "url": "https://course.akashayogaacademy.com/support-extension-program-200hr",
+          "lastmod": null,
+          "sitemap": "https://course.akashayogaacademy.com/sitemap.xml"
+        },
+        {
+          "url": "https://course.akashayogaacademy.com/ytt-sampleclasses",
+          "lastmod": null,
+          "sitemap": "https://course.akashayogaacademy.com/sitemap.xml"
+        }
+      ],
+      "removed": [
+        {
+          "url": "https://course.akashayogaacademy.com/15th-anniversary",
+          "inRawRead1": false,
+          "inRawRead2": false
+        },
+        {
+          "url": "https://course.akashayogaacademy.com/support-extension",
+          "inRawRead1": false,
+          "inRawRead2": false
+        }
+      ],
+      "addedStatus": [
+        {
+          "url": "https://course.akashayogaacademy.com/200-hour-course-access-extension",
+          "finalUrl": "https://course.akashayogaacademy.com/200-hour-course-access-extension",
+          "finalStatus": 200,
+          "redirects": 0,
+          "chain": [
+            {
+              "url": "https://course.akashayogaacademy.com/200-hour-course-access-extension",
+              "status": 200
+            }
+          ],
+          "title": "200-Hour Online Yoga Teacher Training Course Access Extension | Akasha Yoga Academy",
+          "canonical": "https://course.akashayogaacademy.com/200-hour-course-access-extension",
+          "robots": null,
+          "notFoundText": false
+        },
+        {
+          "url": "https://course.akashayogaacademy.com/300-hour-support-extension-program",
+          "finalUrl": "https://course.akashayogaacademy.com/300-hour-support-extension-program",
+          "finalStatus": 200,
+          "redirects": 0,
+          "chain": [
+            {
+              "url": "https://course.akashayogaacademy.com/300-hour-support-extension-program",
+              "status": 200
+            }
+          ],
+          "title": "Support Extension Program - 300-Hour Yoga Teacher Training | Akasha Yoga Academy",
+          "canonical": "https://course.akashayogaacademy.com/300-hour-support-extension-program",
+          "robots": null,
+          "notFoundText": false
+        },
+        {
+          "url": "https://course.akashayogaacademy.com/300-hr-online-current-students-payment-plan",
+          "finalUrl": "https://course.akashayogaacademy.com/300-hr-online-current-students-payment-plan",
+          "finalStatus": 200,
+          "redirects": 0,
+          "chain": [
+            {
+              "url": "https://course.akashayogaacademy.com/300-hr-online-current-students-payment-plan",
+              "status": 200
+            }
+          ],
+          "title": "300-Hour Yoga Teacher Training Online - payment plan | Akasha Yoga Academy",
+          "canonical": "https://course.akashayogaacademy.com/300-hr-online-current-students-payment-plan",
+          "robots": null,
+          "notFoundText": false
+        },
+        {
+          "url": "https://course.akashayogaacademy.com/ambassador-program",
+          "finalUrl": "https://course.akashayogaacademy.com/ambassador-program",
+          "finalStatus": 200,
+          "redirects": 0,
+          "chain": [
+            {
+              "url": "https://course.akashayogaacademy.com/ambassador-program",
+              "status": 200
+            }
+          ],
+          "title": "Akasha&#x27;s Ambassador Program | Akasha Yoga Academy",
+          "canonical": "https://course.akashayogaacademy.com/ambassador-program",
+          "robots": null,
+          "notFoundText": false
+        },
+        {
+          "url": "https://course.akashayogaacademy.com/support-extension-program-200hr",
+          "finalUrl": "https://course.akashayogaacademy.com/support-extension-program-200hr",
+          "finalStatus": 200,
+          "redirects": 0,
+          "chain": [
+            {
+              "url": "https://course.akashayogaacademy.com/support-extension-program-200hr",
+              "status": 200
+            }
+          ],
+          "title": "Support Extension Program - 200-Hour Yoga Teacher Training | Akasha Yoga Academy",
+          "canonical": "https://course.akashayogaacademy.com/support-extension-program-200hr",
+          "robots": null,
+          "notFoundText": false
+        },
+        {
+          "url": "https://course.akashayogaacademy.com/ytt-sampleclasses",
+          "finalUrl": "https://course.akashayogaacademy.com/ytt-sampleclasses",
+          "finalStatus": 200,
+          "redirects": 0,
+          "chain": [
+            {
+              "url": "https://course.akashayogaacademy.com/ytt-sampleclasses",
+              "status": 200
+            }
+          ],
+          "title": "200-Hour Yoga Teacher Training Experience Classes",
+          "canonical": "https://course.akashayogaacademy.com/ytt-sampleclasses",
+          "robots": null,
+          "notFoundText": false
+        }
+      ],
+      "removedStatus": [
+        {
+          "url": "https://course.akashayogaacademy.com/15th-anniversary",
+          "finalUrl": "https://course.akashayogaacademy.com/",
+          "finalStatus": 200,
+          "redirects": 1,
+          "chain": [
+            {
+              "url": "https://course.akashayogaacademy.com/15th-anniversary",
+              "status": 301
+            },
+            {
+              "url": "https://course.akashayogaacademy.com/",
+              "status": 200
+            }
+          ],
+          "title": "Online Yoga Teacher Training | Cyber Monday | Akasha Yoga Academy",
+          "canonical": "https://course.akashayogaacademy.com/",
+          "robots": "index, follow",
+          "notFoundText": false
+        },
+        {
+          "url": "https://course.akashayogaacademy.com/support-extension",
+          "finalUrl": "https://course.akashayogaacademy.com/support-extension",
+          "finalStatus": 200,
+          "redirects": 0,
+          "chain": [
+            {
+              "url": "https://course.akashayogaacademy.com/support-extension",
+              "status": 200
+            }
+          ],
+          "title": "Extensions | Akasha Yoga Academy",
+          "canonical": "https://course.akashayogaacademy.com/support-extension",
+          "robots": "noindex, follow",
+          "notFoundText": false
+        }
+      ]
+    },
+    "main": {
+      "children": [
+        {
+          "sitemap": "https://www.akashayogaacademy.com/store-products-sitemap.xml",
+          "lastmod": "2026-11-18",
+          "urls": 46
+        },
+        {
+          "sitemap": "https://www.akashayogaacademy.com/store-categories-sitemap.xml",
+          "lastmod": "2026-10-28",
+          "urls": 1
+        },
+        {
+          "sitemap": "https://www.akashayogaacademy.com/online-programs-sitemap.xml",
+          "lastmod": "2025-02-17",
+          "urls": 1
+        },
+        {
+          "sitemap": "https://www.akashayogaacademy.com/blog-posts-sitemap.xml",
+          "lastmod": "2020-10-02",
+          "urls": 12
+        },
+        {
+          "sitemap": "https://www.akashayogaacademy.com/blog-categories-sitemap.xml",
+          "lastmod": "2026-12-01",
+          "urls": 3
+        },
+        {
+          "sitemap": "https://www.akashayogaacademy.com/dynamic-chakras_p_ba1d0ebf_733b_448a_b755_06c85425c344_0_5000-sitemap.xml",
+          "lastmod": "2021-02-05",
+          "urls": 7
+        },
+        {
+          "sitemap": "https://www.akashayogaacademy.com/dynamic-asana_p_1580619f_68c9_45f5_84ba_40d197529115_0_5000-sitemap.xml",
+          "lastmod": "2020-03-13",
+          "urls": 24
+        },
+        {
+          "sitemap": "https://www.akashayogaacademy.com/pages-sitemap.xml",
+          "lastmod": "2026-11-20",
+          "urls": 169
+        }
+      ],
+      "counts": {
+        "baseline": 270,
+        "discover": 262,
+        "liveRead1": 262,
+        "liveRead2": 262
+      },
+      "read1EqualsRead2": true,
+      "discoverEqualsLive": true,
+      "orderOnlyChanges": 262,
+      "added": [],
+      "removed": [
+        {
+          "url": "https://www.akashayogaacademy.com/product-page/copy-of-200-hour-yoga-teacher-training-essential-payment-plan",
+          "inRawRead1": false,
+          "inRawRead2": false
+        },
+        {
+          "url": "https://www.akashayogaacademy.com/product-page/200-hour-yoga-ttc-essential-6-month-payment-plan",
+          "inRawRead1": false,
+          "inRawRead2": false
+        },
+        {
+          "url": "https://www.akashayogaacademy.com/product-page/200-hour-yoga-teacher-training-essential",
+          "inRawRead1": false,
+          "inRawRead2": false
+        },
+        {
+          "url": "https://www.akashayogaacademy.com/product-page/india-pilgrimage-meditation-teacher-training-course",
+          "inRawRead1": false,
+          "inRawRead2": false
+        },
+        {
+          "url": "https://www.akashayogaacademy.com/payment-request-page",
+          "inRawRead1": false,
+          "inRawRead2": false
+        },
+        {
+          "url": "https://www.akashayogaacademy.com/ytt-sample-classes-2",
+          "inRawRead1": false,
+          "inRawRead2": false
+        },
+        {
+          "url": "https://www.akashayogaacademy.com/doorways-into-stillness",
+          "inRawRead1": false,
+          "inRawRead2": false
+        },
+        {
+          "url": "https://www.akashayogaacademy.com/indian-retreat-enroll-now",
+          "inRawRead1": false,
+          "inRawRead2": false
+        }
+      ],
+      "addedStatus": [],
+      "removedStatus": [
+        {
+          "url": "https://www.akashayogaacademy.com/product-page/copy-of-200-hour-yoga-teacher-training-essential-payment-plan",
+          "finalUrl": "https://www.akashayogaacademy.com/product-page/copy-of-200-hour-yoga-teacher-training-essential-payment-plan",
+          "finalStatus": 404,
+          "redirects": 0,
+          "chain": [
+            {
+              "url": "https://www.akashayogaacademy.com/product-page/copy-of-200-hour-yoga-teacher-training-essential-payment-plan",
+              "status": 404
+            }
+          ],
+          "title": "Product Page|Akasha Yoga Academy",
+          "canonical": "https://www.akashayogaacademy.com/product-page/copy-of-200-hour-yoga-teacher-training-essential-payment-plan",
+          "robots": null,
+          "notFoundText": false
+        },
+        {
+          "url": "https://www.akashayogaacademy.com/product-page/200-hour-yoga-ttc-essential-6-month-payment-plan",
+          "finalUrl": "https://www.akashayogaacademy.com/product-page/200-hour-yoga-ttc-essential-6-month-payment-plan",
+          "finalStatus": 404,
+          "redirects": 0,
+          "chain": [
+            {
+              "url": "https://www.akashayogaacademy.com/product-page/200-hour-yoga-ttc-essential-6-month-payment-plan",
+              "status": 404
+            }
+          ],
+          "title": "Product Page|Akasha Yoga Academy",
+          "canonical": "https://www.akashayogaacademy.com/product-page/200-hour-yoga-ttc-essential-6-month-payment-plan",
+          "robots": null,
+          "notFoundText": false
+        },
+        {
+          "url": "https://www.akashayogaacademy.com/product-page/200-hour-yoga-teacher-training-essential",
+          "finalUrl": "https://www.akashayogaacademy.com/product-page/200-hour-yoga-teacher-training-essential",
+          "finalStatus": 404,
+          "redirects": 0,
+          "chain": [
+            {
+              "url": "https://www.akashayogaacademy.com/product-page/200-hour-yoga-teacher-training-essential",
+              "status": 404
+            }
+          ],
+          "title": "Product Page|Akasha Yoga Academy",
+          "canonical": "https://www.akashayogaacademy.com/product-page/200-hour-yoga-teacher-training-essential",
+          "robots": null,
+          "notFoundText": false
+        },
+        {
+          "url": "https://www.akashayogaacademy.com/product-page/india-pilgrimage-meditation-teacher-training-course",
+          "finalUrl": "https://www.akashayogaacademy.com/product-page/india-pilgrimage-meditation-teacher-training-course",
+          "finalStatus": 404,
+          "redirects": 0,
+          "chain": [
+            {
+              "url": "https://www.akashayogaacademy.com/product-page/india-pilgrimage-meditation-teacher-training-course",
+              "status": 404
+            }
+          ],
+          "title": "Product Page|Akasha Yoga Academy",
+          "canonical": "https://www.akashayogaacademy.com/product-page/india-pilgrimage-meditation-teacher-training-course",
+          "robots": null,
+          "notFoundText": false
+        },
+        {
+          "url": "https://www.akashayogaacademy.com/payment-request-page",
+          "finalUrl": "https://www.akashayogaacademy.com/payment-request-page",
+          "finalStatus": 200,
+          "redirects": 0,
+          "chain": [
+            {
+              "url": "https://www.akashayogaacademy.com/payment-request-page",
+              "status": 200
+            }
+          ],
+          "title": "Payment Request Page|Akasha Yoga Academy",
+          "canonical": "https://www.akashayogaacademy.com/payment-request-page",
+          "robots": "noindex",
+          "notFoundText": false
+        },
+        {
+          "url": "https://www.akashayogaacademy.com/ytt-sample-classes-2",
+          "finalUrl": "https://www.akashayogaacademy.com/ytt-sample-classes-2",
+          "finalStatus": 200,
+          "redirects": 0,
+          "chain": [
+            {
+              "url": "https://www.akashayogaacademy.com/ytt-sample-classes-2",
+              "status": 200
+            }
+          ],
+          "title": "200-Hour Yoga Teacher Training Experience Classes",
+          "canonical": "https://www.akashayogaacademy.com/ytt-sample-classes-2",
+          "robots": "noindex",
+          "notFoundText": false
+        },
+        {
+          "url": "https://www.akashayogaacademy.com/doorways-into-stillness",
+          "finalUrl": "https://www.akashayogaacademy.com/doorways-into-stillness",
+          "finalStatus": 200,
+          "redirects": 0,
+          "chain": [
+            {
+              "url": "https://www.akashayogaacademy.com/doorways-into-stillness",
+              "status": 200
+            }
+          ],
+          "title": "Doorways Into Stillness|Akasha Yoga Academy",
+          "canonical": "https://www.akashayogaacademy.com/doorways-into-stillness",
+          "robots": "noindex",
+          "notFoundText": false
+        },
+        {
+          "url": "https://www.akashayogaacademy.com/indian-retreat-enroll-now",
+          "finalUrl": "https://www.akashayogaacademy.com/indian-retreat-enroll-now",
+          "finalStatus": 200,
+          "redirects": 0,
+          "chain": [
+            {
+              "url": "https://www.akashayogaacademy.com/indian-retreat-enroll-now",
+              "status": 200
+            }
+          ],
+          "title": "Akasha Yoga India Pilgrimage",
+          "canonical": "https://www.akashayogaacademy.com/indian-retreat-enroll-now",
+          "robots": "noindex",
+          "notFoundText": false
+        }
+      ]
+    }
+  },
+  "crawl": {
+    "note": "course pages: first scan (concurrency 5, no rate limit). www pages: slow re-crawl (1 request at a time, 700 ms apart, retry on 429).",
+    "pages": 345,
+    "failed": [],
+    "inbound": {
+      "https://course.akashayogaacademy.com/15th-anniversary": [],
+      "https://course.akashayogaacademy.com/support-extension": [
+        "https://course.akashayogaacademy.com/200-hour-course-access-extension",
+        "https://course.akashayogaacademy.com/300-hour-support-extension-program",
+        "https://course.akashayogaacademy.com/support-extension-program-200hr"
+      ],
+      "https://www.akashayogaacademy.com/product-page/copy-of-200-hour-yoga-teacher-training-essential-payment-plan": [],
+      "https://www.akashayogaacademy.com/product-page/200-hour-yoga-ttc-essential-6-month-payment-plan": [],
+      "https://www.akashayogaacademy.com/product-page/200-hour-yoga-teacher-training-essential": [],
+      "https://www.akashayogaacademy.com/product-page/india-pilgrimage-meditation-teacher-training-course": [],
+      "https://www.akashayogaacademy.com/payment-request-page": [],
+      "https://www.akashayogaacademy.com/ytt-sample-classes-2": [],
+      "https://www.akashayogaacademy.com/doorways-into-stillness": [
+        "https://www.akashayogaacademy.com/detach-the-art-of-letting-go",
+        "https://www.akashayogaacademy.com/pranayama-to-center-the-art-of-letting-go",
+        "https://www.akashayogaacademy.com/stretch-and-relaxation-the-art-of-letting-go",
+        "https://www.akashayogaacademy.com/meditation-shitali-the-art-of-letting-go",
+        "https://www.akashayogaacademy.com/welcome-the-art-of-letting-go"
+      ],
+      "https://www.akashayogaacademy.com/indian-retreat-enroll-now": [
+        "https://www.akashayogaacademy.com/indian-retreat",
+        "https://www.akashayogaacademy.com/india-faq"
+      ],
+      "https://course.akashayogaacademy.com/200-hour-course-access-extension": [],
+      "https://course.akashayogaacademy.com/300-hour-support-extension-program": [],
+      "https://course.akashayogaacademy.com/300-hr-online-current-students-payment-plan": [
+        "https://course.akashayogaacademy.com/300h-ytt"
+      ],
+      "https://course.akashayogaacademy.com/ambassador-program": [],
+      "https://course.akashayogaacademy.com/support-extension-program-200hr": [],
+      "https://course.akashayogaacademy.com/ytt-sampleclasses": []
+    },
+    "productAndCheckoutLinks": [
+      {
+        "url": "https://www.akashayogaacademy.com/product-page/3-month-payment-plan-200-hour-online-yoga-teacher-training",
+        "status": 200,
+        "finalUrl": "https://www.akashayogaacademy.com/product-page/3-month-payment-plan-200-hour-online-yoga-teacher-training",
+        "inSitemap": true,
+        "linkedFrom": [
+          "https://www.akashayogaacademy.com/product-page/3-month-payment-plan-200-hour-online-yoga-teacher-training"
+        ]
+      },
+      {
+        "url": "https://www.akashayogaacademy.com/product-page/300-hour-meditation-ttc",
+        "status": 200,
+        "finalUrl": "https://www.akashayogaacademy.com/product-page/300-hour-meditation-ttc",
+        "inSitemap": true,
+        "linkedFrom": [
+          "https://www.akashayogaacademy.com/product-page/300-hour-meditation-ttc"
+        ]
+      },
+      {
+        "url": "https://www.akashayogaacademy.com/product-page/one-on-one-coaching-individual-session",
+        "status": 200,
+        "finalUrl": "https://www.akashayogaacademy.com/product-page/one-on-one-coaching-individual-session",
+        "inSitemap": true,
+        "linkedFrom": [
+          "https://www.akashayogaacademy.com/product-page/one-on-one-coaching-individual-session",
+          "https://www.akashayogaacademy.com/category/all-products"
+        ]
+      },
+      {
+        "url": "https://www.akashayogaacademy.com/product-page/support-extension-300-hour-1-month",
+        "status": 200,
+        "finalUrl": "https://www.akashayogaacademy.com/product-page/support-extension-300-hour-1-month",
+        "inSitemap": true,
+        "linkedFrom": [
+          "https://www.akashayogaacademy.com/product-page/support-extension-300-hour-1-month",
+          "https://www.akashayogaacademy.com/category/all-products"
+        ]
+      },
+      {
+        "url": "https://www.akashayogaacademy.com/product-page/80-hour-yin-yoga-ttc-pp",
+        "status": 200,
+        "finalUrl": "https://www.akashayogaacademy.com/product-page/80-hour-yin-yoga-ttc-pp",
+        "inSitemap": true,
+        "linkedFrom": [
+          "https://www.akashayogaacademy.com/product-page/80-hour-yin-yoga-ttc-pp"
+        ]
+      },
+      {
+        "url": "https://www.akashayogaacademy.com/product-page/50-hour-bali-yoga-life-coach-payment-plan",
+        "status": 200,
+        "finalUrl": "https://www.akashayogaacademy.com/product-page/50-hour-bali-yoga-life-coach-payment-plan",
+        "inSitemap": true,
+        "linkedFrom": [
+          "https://www.akashayogaacademy.com/product-page/50-hour-bali-yoga-life-coach-payment-plan",
+          "https://www.akashayogaacademy.com/category/all-products"
+        ]
+      },
+      {
+        "url": "https://www.akashayogaacademy.com/product-page/one-on-one-onsite-coaching-individual-session",
+        "status": 200,
+        "finalUrl": "https://www.akashayogaacademy.com/product-page/one-on-one-onsite-coaching-individual-session",
+        "inSitemap": true,
+        "linkedFrom": [
+          "https://www.akashayogaacademy.com/product-page/one-on-one-onsite-coaching-individual-session",
+          "https://www.akashayogaacademy.com/category/all-products"
+        ]
+      },
+      {
+        "url": "https://www.akashayogaacademy.com/product-page/1-month-course-access",
+        "status": 200,
+        "finalUrl": "https://www.akashayogaacademy.com/product-page/1-month-course-access",
+        "inSitemap": true,
+        "linkedFrom": [
+          "https://www.akashayogaacademy.com/product-page/1-month-course-access"
+        ]
+      },
+      {
+        "url": "https://www.akashayogaacademy.com/product-page/kundalini-awakening-retreat-payment-plan",
+        "status": 200,
+        "finalUrl": "https://www.akashayogaacademy.com/product-page/kundalini-awakening-retreat-payment-plan",
+        "inSitemap": true,
+        "linkedFrom": [
+          "https://www.akashayogaacademy.com/product-page/kundalini-awakening-retreat-payment-plan",
+          "https://www.akashayogaacademy.com/category/all-products"
+        ]
+      },
+      {
+        "url": "https://www.akashayogaacademy.com/product-page/50-hour-uk-yoga-life-coach-payment-plan",
+        "status": 200,
+        "finalUrl": "https://www.akashayogaacademy.com/product-page/50-hour-uk-yoga-life-coach-payment-plan",
+        "inSitemap": true,
+        "linkedFrom": [
+          "https://www.akashayogaacademy.com/product-page/50-hour-uk-yoga-life-coach-payment-plan",
+          "https://www.akashayogaacademy.com/category/all-products"
+        ]
+      },
+      {
+        "url": "https://www.akashayogaacademy.com/product-page/support-extension-200-hour-1-month",
+        "status": 200,
+        "finalUrl": "https://www.akashayogaacademy.com/product-page/support-extension-200-hour-1-month",
+        "inSitemap": true,
+        "linkedFrom": [
+          "https://www.akashayogaacademy.com/product-page/support-extension-200-hour-1-month",
+          "https://www.akashayogaacademy.com/category/all-products"
+        ]
+      },
+      {
+        "url": "https://www.akashayogaacademy.com/product-page/300-hour-advanced-yoga-teacher-training",
+        "status": 200,
+        "finalUrl": "https://www.akashayogaacademy.com/product-page/300-hour-advanced-yoga-teacher-training",
+        "inSitemap": true,
+        "linkedFrom": [
+          "https://www.akashayogaacademy.com/product-page/300-hour-advanced-yoga-teacher-training"
+        ]
+      },
+      {
+        "url": "https://www.akashayogaacademy.com/product-page/200-hour-yoga-tttc-6-month-premium-payment-plan",
+        "status": 200,
+        "finalUrl": "https://www.akashayogaacademy.com/product-page/200-hour-yoga-tttc-6-month-premium-payment-plan",
+        "inSitemap": true,
+        "linkedFrom": [
+          "https://www.akashayogaacademy.com/product-page/200-hour-yoga-tttc-6-month-premium-payment-plan",
+          "https://www.akashayogaacademy.com/category/all-products"
+        ]
+      },
+      {
+        "url": "https://www.akashayogaacademy.com/product-page/support-extension-300-hour-3-month",
+        "status": 200,
+        "finalUrl": "https://www.akashayogaacademy.com/product-page/support-extension-300-hour-3-month",
+        "inSitemap": true,
+        "linkedFrom": [
+          "https://www.akashayogaacademy.com/product-page/support-extension-300-hour-3-month",
+          "https://www.akashayogaacademy.com/category/all-products"
+        ]
+      },
+      {
+        "url": "https://www.akashayogaacademy.com/product-page/200-hour-yoga-teacher-training-premium-1",
+        "status": 200,
+        "finalUrl": "https://www.akashayogaacademy.com/product-page/200-hour-yoga-teacher-training-premium-1",
+        "inSitemap": true,
+        "linkedFrom": [
+          "https://www.akashayogaacademy.com/product-page/200-hour-yoga-teacher-training-premium-1",
+          "https://www.akashayogaacademy.com/category/all-products"
+        ]
+      },
+      {
+        "url": "https://www.akashayogaacademy.com/product-page/50-hour-uk-yoga-life-coach-training-1",
+        "status": 200,
+        "finalUrl": "https://www.akashayogaacademy.com/product-page/50-hour-uk-yoga-life-coach-training-1",
+        "inSitemap": true,
+        "linkedFrom": [
+          "https://www.akashayogaacademy.com/product-page/50-hour-uk-yoga-life-coach-training-1",
+          "https://www.akashayogaacademy.com/category/all-products"
+        ]
+      },
+      {
+        "url": "https://www.akashayogaacademy.com/product-page/support-extension-300-hour-6-month",
+        "status": 200,
+        "finalUrl": "https://www.akashayogaacademy.com/product-page/support-extension-300-hour-6-month",
+        "inSitemap": true,
+        "linkedFrom": [
+          "https://www.akashayogaacademy.com/product-page/support-extension-300-hour-6-month",
+          "https://www.akashayogaacademy.com/category/all-products"
+        ]
+      },
+      {
+        "url": "https://www.akashayogaacademy.com/product-page/200-hour-ttc-premium",
+        "status": 200,
+        "finalUrl": "https://www.akashayogaacademy.com/product-page/200-hour-ttc-premium",
+        "inSitemap": true,
+        "linkedFrom": [
+          "https://www.akashayogaacademy.com/product-page/200-hour-ttc-premium"
+        ]
+      },
+      {
+        "url": "https://www.akashayogaacademy.com/product-page/50-hour-uk-yoga-life-coach-training",
+        "status": 200,
+        "finalUrl": "https://www.akashayogaacademy.com/product-page/50-hour-uk-yoga-life-coach-training",
+        "inSitemap": true,
+        "linkedFrom": [
+          "https://www.akashayogaacademy.com/product-page/50-hour-uk-yoga-life-coach-training",
+          "https://www.akashayogaacademy.com/category/all-products"
+        ]
+      },
+      {
+        "url": "https://www.akashayogaacademy.com/product-page/one-on-one-coaching-spiritual-mentorship-coaching",
+        "status": 200,
+        "finalUrl": "https://www.akashayogaacademy.com/product-page/one-on-one-coaching-spiritual-mentorship-coaching",
+        "inSitemap": true,
+        "linkedFrom": [
+          "https://www.akashayogaacademy.com/product-page/one-on-one-coaching-spiritual-mentorship-coaching",
+          "https://www.akashayogaacademy.com/category/all-products"
+        ]
+      },
+      {
+        "url": "https://www.akashayogaacademy.com/product-page/80-hour-meditation-ttc-1",
+        "status": 200,
+        "finalUrl": "https://www.akashayogaacademy.com/product-page/80-hour-meditation-ttc-1",
+        "inSitemap": true,
+        "linkedFrom": [
+          "https://www.akashayogaacademy.com/product-page/80-hour-meditation-ttc-1"
+        ]
+      },
+      {
+        "url": "https://www.akashayogaacademy.com/product-page/200-hour-ttc-essential",
+        "status": 200,
+        "finalUrl": "https://www.akashayogaacademy.com/product-page/200-hour-ttc-essential",
+        "inSitemap": true,
+        "linkedFrom": [
+          "https://www.akashayogaacademy.com/product-page/200-hour-ttc-essential"
+        ]
+      },
+      {
+        "url": "https://www.akashayogaacademy.com/product-page/6-month-payment-plan-200-hour-online-yoga-teacher-training",
+        "status": 200,
+        "finalUrl": "https://www.akashayogaacademy.com/product-page/6-month-payment-plan-200-hour-online-yoga-teacher-training",
+        "inSitemap": true,
+        "linkedFrom": [
+          "https://www.akashayogaacademy.com/product-page/6-month-payment-plan-200-hour-online-yoga-teacher-training"
+        ]
+      },
+      {
+        "url": "https://www.akashayogaacademy.com/product-page/200-hour-yoga-teacher-training-essential-1",
+        "status": 200,
+        "finalUrl": "https://www.akashayogaacademy.com/product-page/200-hour-yoga-teacher-training-essential-1",
+        "inSitemap": true,
+        "linkedFrom": [
+          "https://www.akashayogaacademy.com/product-page/200-hour-yoga-teacher-training-essential-1"
+        ]
+      },
+      {
+        "url": "https://www.akashayogaacademy.com/product-page/1-time-upgrade",
+        "status": 200,
+        "finalUrl": "https://www.akashayogaacademy.com/product-page/1-time-upgrade",
+        "inSitemap": true,
+        "linkedFrom": [
+          "https://www.akashayogaacademy.com/product-page/1-time-upgrade"
+        ]
+      },
+      {
+        "url": "https://www.akashayogaacademy.com/product-page/kundalini-awakening-retreat-in-india",
+        "status": 200,
+        "finalUrl": "https://www.akashayogaacademy.com/product-page/kundalini-awakening-retreat-in-india",
+        "inSitemap": true,
+        "linkedFrom": [
+          "https://www.akashayogaacademy.com/product-page/kundalini-awakening-retreat-in-india",
+          "https://www.akashayogaacademy.com/category/all-products"
+        ]
+      },
+      {
+        "url": "https://www.akashayogaacademy.com/product-page/80-hour-meditation-ttc",
+        "status": 200,
+        "finalUrl": "https://www.akashayogaacademy.com/product-page/80-hour-meditation-ttc",
+        "inSitemap": true,
+        "linkedFrom": [
+          "https://www.akashayogaacademy.com/product-page/80-hour-meditation-ttc"
+        ]
+      },
+      {
+        "url": "https://www.akashayogaacademy.com/product-page/6-month-course-access",
+        "status": 200,
+        "finalUrl": "https://www.akashayogaacademy.com/product-page/6-month-course-access",
+        "inSitemap": true,
+        "linkedFrom": [
+          "https://www.akashayogaacademy.com/product-page/6-month-course-access"
+        ]
+      },
+      {
+        "url": "https://www.akashayogaacademy.com/product-page/3-month-course-access",
+        "status": 200,
+        "finalUrl": "https://www.akashayogaacademy.com/product-page/3-month-course-access",
+        "inSitemap": true,
+        "linkedFrom": [
+          "https://www.akashayogaacademy.com/product-page/3-month-course-access"
+        ]
+      },
+      {
+        "url": "https://www.akashayogaacademy.com/product-page/300-hour-advanced-yoga-ttc-payment-plan-1-x-80-hour-already-purchased",
+        "status": 200,
+        "finalUrl": "https://www.akashayogaacademy.com/product-page/300-hour-advanced-yoga-ttc-payment-plan-1-x-80-hour-already-purchased",
+        "inSitemap": true,
+        "linkedFrom": [
+          "https://www.akashayogaacademy.com/product-page/300-hour-advanced-yoga-ttc-payment-plan-1-x-80-hour-already-purchased",
+          "https://www.akashayogaacademy.com/category/all-products"
+        ]
+      },
+      {
+        "url": "https://www.akashayogaacademy.com/product-page/80-hour-yin-yoga-ttc",
+        "status": 200,
+        "finalUrl": "https://www.akashayogaacademy.com/product-page/80-hour-yin-yoga-ttc",
+        "inSitemap": true,
+        "linkedFrom": [
+          "https://www.akashayogaacademy.com/product-page/80-hour-yin-yoga-ttc"
+        ]
+      },
+      {
+        "url": "https://www.akashayogaacademy.com/product-page/one-on-one-coaching-bundle-offer",
+        "status": 200,
+        "finalUrl": "https://www.akashayogaacademy.com/product-page/one-on-one-coaching-bundle-offer",
+        "inSitemap": true,
+        "linkedFrom": [
+          "https://www.akashayogaacademy.com/product-page/one-on-one-coaching-bundle-offer",
+          "https://www.akashayogaacademy.com/category/all-products"
+        ]
+      },
+      {
+        "url": "https://www.akashayogaacademy.com/product-page/300-hour-advanced-yoga-ttc-payment-plan-2-x-80-hour-already-purchase",
+        "status": 200,
+        "finalUrl": "https://www.akashayogaacademy.com/product-page/300-hour-advanced-yoga-ttc-payment-plan-2-x-80-hour-already-purchase",
+        "inSitemap": true,
+        "linkedFrom": [
+          "https://www.akashayogaacademy.com/product-page/300-hour-advanced-yoga-ttc-payment-plan-2-x-80-hour-already-purchase",
+          "https://www.akashayogaacademy.com/category/all-products"
+        ]
+      },
+      {
+        "url": "https://www.akashayogaacademy.com/product-page/support-extension-200-hour-6-month",
+        "status": 200,
+        "finalUrl": "https://www.akashayogaacademy.com/product-page/support-extension-200-hour-6-month",
+        "inSitemap": true,
+        "linkedFrom": [
+          "https://www.akashayogaacademy.com/product-page/support-extension-200-hour-6-month",
+          "https://www.akashayogaacademy.com/category/all-products"
+        ]
+      },
+      {
+        "url": "https://www.akashayogaacademy.com/product-page/80-hour-adv-hatha-pranayama-ttc-pp",
+        "status": 200,
+        "finalUrl": "https://www.akashayogaacademy.com/product-page/80-hour-adv-hatha-pranayama-ttc-pp",
+        "inSitemap": true,
+        "linkedFrom": [
+          "https://www.akashayogaacademy.com/product-page/80-hour-adv-hatha-pranayama-ttc-pp"
+        ]
+      },
+      {
+        "url": "https://www.akashayogaacademy.com/product-page/support-extension-200-hour-3-month",
+        "status": 200,
+        "finalUrl": "https://www.akashayogaacademy.com/product-page/support-extension-200-hour-3-month",
+        "inSitemap": true,
+        "linkedFrom": [
+          "https://www.akashayogaacademy.com/product-page/support-extension-200-hour-3-month",
+          "https://www.akashayogaacademy.com/category/all-products"
+        ]
+      },
+      {
+        "url": "https://www.akashayogaacademy.com/product-page/80-hour-adv-hatha-pranayama-ttc",
+        "status": 200,
+        "finalUrl": "https://www.akashayogaacademy.com/product-page/80-hour-adv-hatha-pranayama-ttc",
+        "inSitemap": true,
+        "linkedFrom": [
+          "https://www.akashayogaacademy.com/product-page/80-hour-adv-hatha-pranayama-ttc"
+        ]
+      },
+      {
+        "url": "https://www.akashayogaacademy.com/product-page/upgrade-3-month-payment-plan",
+        "status": 200,
+        "finalUrl": "https://www.akashayogaacademy.com/product-page/upgrade-3-month-payment-plan",
+        "inSitemap": true,
+        "linkedFrom": [
+          "https://www.akashayogaacademy.com/product-page/upgrade-3-month-payment-plan"
+        ]
+      },
+      {
+        "url": "https://www.akashayogaacademy.com/product-page/300-hour-advanced-yoga-teacher-training-2-x-80-hour-already-purchased",
+        "status": 200,
+        "finalUrl": "https://www.akashayogaacademy.com/product-page/300-hour-advanced-yoga-teacher-training-2-x-80-hour-already-purchased",
+        "inSitemap": true,
+        "linkedFrom": [
+          "https://www.akashayogaacademy.com/product-page/300-hour-advanced-yoga-teacher-training-2-x-80-hour-already-purchased",
+          "https://www.akashayogaacademy.com/category/all-products"
+        ]
+      },
+      {
+        "url": "https://www.akashayogaacademy.com/product-page/200-hour-yoga-teacher-training-premium",
+        "status": 200,
+        "finalUrl": "https://www.akashayogaacademy.com/product-page/200-hour-yoga-teacher-training-premium",
+        "inSitemap": true,
+        "linkedFrom": [
+          "https://www.akashayogaacademy.com/product-page/200-hour-yoga-teacher-training-premium"
+        ]
+      },
+      {
+        "url": "https://www.akashayogaacademy.com/product-page/200-hour-yoga-ttc-essential-payment-plan",
+        "status": 200,
+        "finalUrl": "https://www.akashayogaacademy.com/product-page/200-hour-yoga-ttc-essential-payment-plan",
+        "inSitemap": true,
+        "linkedFrom": [
+          "https://www.akashayogaacademy.com/product-page/200-hour-yoga-ttc-essential-payment-plan",
+          "https://www.akashayogaacademy.com/category/all-products"
+        ]
+      },
+      {
+        "url": "https://www.akashayogaacademy.com/product-page/300-hour-advanced-yoga-teacher-training-1-x-80-hour-already-purchased",
+        "status": 200,
+        "finalUrl": "https://www.akashayogaacademy.com/product-page/300-hour-advanced-yoga-teacher-training-1-x-80-hour-already-purchased",
+        "inSitemap": true,
+        "linkedFrom": [
+          "https://www.akashayogaacademy.com/product-page/300-hour-advanced-yoga-teacher-training-1-x-80-hour-already-purchased",
+          "https://www.akashayogaacademy.com/category/all-products"
+        ]
+      },
+      {
+        "url": "https://www.akashayogaacademy.com/product-page/200-hour-online-yoga-teacher-training",
+        "status": 200,
+        "finalUrl": "https://www.akashayogaacademy.com/product-page/200-hour-online-yoga-teacher-training",
+        "inSitemap": true,
+        "linkedFrom": [
+          "https://www.akashayogaacademy.com/product-page/200-hour-online-yoga-teacher-training"
+        ]
+      },
+      {
+        "url": "https://www.akashayogaacademy.com/product-page/6-month-payment-plan-social-200-hour-online-yoga-teacher-training",
+        "status": 200,
+        "finalUrl": "https://www.akashayogaacademy.com/product-page/6-month-payment-plan-social-200-hour-online-yoga-teacher-training",
+        "inSitemap": true,
+        "linkedFrom": [
+          "https://www.akashayogaacademy.com/product-page/6-month-payment-plan-social-200-hour-online-yoga-teacher-training"
+        ]
+      },
+      {
+        "url": "https://www.akashayogaacademy.com/product-page/2-month-payment-plan-200-hour-online-yoga-teacher-training",
+        "status": 200,
+        "finalUrl": "https://www.akashayogaacademy.com/product-page/2-month-payment-plan-200-hour-online-yoga-teacher-training",
+        "inSitemap": true,
+        "linkedFrom": [
+          "https://www.akashayogaacademy.com/product-page/2-month-payment-plan-200-hour-online-yoga-teacher-training"
+        ]
+      },
+      {
+        "url": "https://www.akashayogaacademy.com/product-page/feminine-wisdom",
+        "status": 200,
+        "finalUrl": "https://www.akashayogaacademy.com/product-page/feminine-wisdom",
+        "inSitemap": true,
+        "linkedFrom": [
+          "https://www.akashayogaacademy.com/product-page/feminine-wisdom",
+          "https://www.akashayogaacademy.com/category/all-products"
+        ]
+      },
+      {
+        "url": "https://akashayogaacademy.thrivecart.com/300hr/",
+        "status": 200,
+        "finalUrl": "https://akashayogaacademy.thrivecart.com/300hr/",
+        "inSitemap": false,
+        "linkedFrom": [
+          "https://www.akashayogaacademy.com/300-hr-online-enroll-now"
+        ]
+      },
+      {
+        "url": "https://checkout.akashayogaacademy.com/200hr-ttc",
+        "status": 200,
+        "finalUrl": "https://checkout.akashayogaacademy.com/200hr-ttc",
+        "inSitemap": false,
+        "linkedFrom": [
+          "https://www.akashayogaacademy.com/enroll-now"
+        ]
+      },
+      {
+        "url": "https://akashayogaacademy.thrivecart.com/upgrade-to-premium/",
+        "status": 200,
+        "finalUrl": "https://akashayogaacademy.thrivecart.com/upgrade-to-premium/",
+        "inSitemap": false,
+        "linkedFrom": [
+          "https://www.akashayogaacademy.com/200-hr-online-upgrade-to-premium"
+        ]
+      },
+      {
+        "url": "https://akashayogaacademy.thrivecart.com/200hr-premium/",
+        "status": 200,
+        "finalUrl": "https://akashayogaacademy.thrivecart.com/200hr-premium/",
+        "inSitemap": false,
+        "linkedFrom": [
+          "https://www.akashayogaacademy.com/200-hr-online-ytt/3-month-payment-plan",
+          "https://www.akashayogaacademy.com/200hr-ytt-premium"
+        ]
+      },
+      {
+        "url": "https://akashayogaacademy.thrivecart.com/80hr-yin-ytt/",
+        "status": 200,
+        "finalUrl": "https://akashayogaacademy.thrivecart.com/80hr-yin-ytt/",
+        "inSitemap": false,
+        "linkedFrom": [
+          "https://www.akashayogaacademy.com/80hr-yin-ytt-enroll-now"
+        ]
+      },
+      {
+        "url": "https://akashayogaacademy.thrivecart.com/6-month-course-access/",
+        "status": 200,
+        "finalUrl": "https://akashayogaacademy.thrivecart.com/6-month-course-access/",
+        "inSitemap": false,
+        "linkedFrom": [
+          "https://www.akashayogaacademy.com/200-hour-course-access-extension"
+        ]
+      },
+      {
+        "url": "https://akashayogaacademy.thrivecart.com/3-month-course-access/",
+        "status": 200,
+        "finalUrl": "https://akashayogaacademy.thrivecart.com/3-month-course-access/",
+        "inSitemap": false,
+        "linkedFrom": [
+          "https://www.akashayogaacademy.com/200-hour-course-access-extension"
+        ]
+      },
+      {
+        "url": "https://akashayogaacademy.thrivecart.com/1-month-course-access/",
+        "status": 200,
+        "finalUrl": "https://akashayogaacademy.thrivecart.com/1-month-course-access/",
+        "inSitemap": false,
+        "linkedFrom": [
+          "https://www.akashayogaacademy.com/200-hour-course-access-extension"
+        ]
+      },
+      {
+        "url": "https://akashayogaacademy.thrivecart.com/80hr-hatha/",
+        "status": 200,
+        "finalUrl": "https://akashayogaacademy.thrivecart.com/80hr-hatha/",
+        "inSitemap": false,
+        "linkedFrom": [
+          "https://www.akashayogaacademy.com/80-hr-online-enroll-now-hatha-and-pranayama"
+        ]
+      },
+      {
+        "url": "https://akashayogaacademy.thrivecart.com/80hr-meditation/",
+        "status": 200,
+        "finalUrl": "https://akashayogaacademy.thrivecart.com/80hr-meditation/",
+        "inSitemap": false,
+        "linkedFrom": [
+          "https://www.akashayogaacademy.com/enroll-now-80-hr-online-meditation-teacher-training"
+        ]
+      },
+      {
+        "url": "https://akashayogaacademy.thrivecart.com/support-extension-300-hour-1-month/",
+        "status": 200,
+        "finalUrl": "https://akashayogaacademy.thrivecart.com/support-extension-300-hour-1-month/",
+        "inSitemap": false,
+        "linkedFrom": [
+          "https://www.akashayogaacademy.com/300-hour-support-extension-program"
+        ]
+      },
+      {
+        "url": "https://akashayogaacademy.thrivecart.com/support-extension-300-hour-3-month/",
+        "status": 200,
+        "finalUrl": "https://akashayogaacademy.thrivecart.com/support-extension-300-hour-3-month/",
+        "inSitemap": false,
+        "linkedFrom": [
+          "https://www.akashayogaacademy.com/300-hour-support-extension-program"
+        ]
+      },
+      {
+        "url": "https://akashayogaacademy.thrivecart.com/support-extension-300-hour-6-month/",
+        "status": 200,
+        "finalUrl": "https://akashayogaacademy.thrivecart.com/support-extension-300-hour-6-month/",
+        "inSitemap": false,
+        "linkedFrom": [
+          "https://www.akashayogaacademy.com/300-hour-support-extension-program"
+        ]
+      },
+      {
+        "url": "https://akashayogaacademy.thrivecart.com/support-extension-200-hour-1-month/",
+        "status": 200,
+        "finalUrl": "https://akashayogaacademy.thrivecart.com/support-extension-200-hour-1-month/",
+        "inSitemap": false,
+        "linkedFrom": [
+          "https://www.akashayogaacademy.com/support-extension-program-200hr"
+        ]
+      },
+      {
+        "url": "https://akashayogaacademy.thrivecart.com/support-extension-200-hour-3-month/",
+        "status": 200,
+        "finalUrl": "https://akashayogaacademy.thrivecart.com/support-extension-200-hour-3-month/",
+        "inSitemap": false,
+        "linkedFrom": [
+          "https://www.akashayogaacademy.com/support-extension-program-200hr"
+        ]
+      },
+      {
+        "url": "https://akashayogaacademy.thrivecart.com/support-extension-200-hour-6-month/",
+        "status": 200,
+        "finalUrl": "https://akashayogaacademy.thrivecart.com/support-extension-200-hour-6-month/",
+        "inSitemap": false,
+        "linkedFrom": [
+          "https://www.akashayogaacademy.com/support-extension-program-200hr"
+        ]
+      },
+      {
+        "url": "https://checkout.akashayogaacademy.com/one-on-one-coaching-individual-session/",
+        "status": 200,
+        "finalUrl": "https://checkout.akashayogaacademy.com/one-on-one-coaching-individual-session/",
+        "inSitemap": false,
+        "linkedFrom": [
+          "https://www.akashayogaacademy.com/spiritual-coaching",
+          "https://course.akashayogaacademy.com/spiritual-coaching"
+        ]
+      },
+      {
+        "url": "https://checkout.akashayogaacademy.com/one-on-one-coaching-bundle-offer/",
+        "status": 200,
+        "finalUrl": "https://checkout.akashayogaacademy.com/one-on-one-coaching-bundle-offer/",
+        "inSitemap": false,
+        "linkedFrom": [
+          "https://www.akashayogaacademy.com/spiritual-coaching",
+          "https://course.akashayogaacademy.com/spiritual-coaching"
+        ]
+      },
+      {
+        "url": "https://checkout.akashayogaacademy.com/one-on-one-coaching-spiritual-mentorship-coaching/",
+        "status": 200,
+        "finalUrl": "https://checkout.akashayogaacademy.com/one-on-one-coaching-spiritual-mentorship-coaching/",
+        "inSitemap": false,
+        "linkedFrom": [
+          "https://www.akashayogaacademy.com/spiritual-coaching",
+          "https://course.akashayogaacademy.com/spiritual-coaching"
+        ]
+      },
+      {
+        "url": "https://akashayogaacademy.thrivecart.com/300hr-1x80/",
+        "status": 200,
+        "finalUrl": "https://akashayogaacademy.thrivecart.com/300hr-1x80/",
+        "inSitemap": false,
+        "linkedFrom": [
+          "https://www.akashayogaacademy.com/300-hr-online-current-students-payment-plan",
+          "https://course.akashayogaacademy.com/300-hr-online-current-students-payment-plan"
+        ]
+      },
+      {
+        "url": "https://akashayogaacademy.thrivecart.com/300hr-2x80/",
+        "status": 200,
+        "finalUrl": "https://akashayogaacademy.thrivecart.com/300hr-2x80/",
+        "inSitemap": false,
+        "linkedFrom": [
+          "https://www.akashayogaacademy.com/300-hr-online-current-students-payment-plan",
+          "https://course.akashayogaacademy.com/300-hr-online-current-students-payment-plan"
+        ]
+      },
+      {
+        "url": "https://akashayogaacademy.thrivecart.com/200hr-ttc/",
+        "status": 200,
+        "finalUrl": "https://akashayogaacademy.thrivecart.com/200hr-ttc/",
+        "inSitemap": false,
+        "linkedFrom": [
+          "https://www.akashayogaacademy.com/200hr-ytt-essential"
+        ]
+      },
+      {
+        "url": "https://checkout.akashayogaacademy.com/6-month-course-access/",
+        "status": 200,
+        "finalUrl": "https://checkout.akashayogaacademy.com/6-month-course-access/",
+        "inSitemap": false,
+        "linkedFrom": [
+          "https://course.akashayogaacademy.com/200-hour-course-access-extension"
+        ]
+      },
+      {
+        "url": "https://checkout.akashayogaacademy.com/3-month-course-access/",
+        "status": 200,
+        "finalUrl": "https://checkout.akashayogaacademy.com/3-month-course-access/",
+        "inSitemap": false,
+        "linkedFrom": [
+          "https://course.akashayogaacademy.com/200-hour-course-access-extension"
+        ]
+      },
+      {
+        "url": "https://checkout.akashayogaacademy.com/1-month-course-access/",
+        "status": 200,
+        "finalUrl": "https://checkout.akashayogaacademy.com/1-month-course-access/",
+        "inSitemap": false,
+        "linkedFrom": [
+          "https://course.akashayogaacademy.com/200-hour-course-access-extension"
+        ]
+      },
+      {
+        "url": "https://checkout.akashayogaacademy.com/upgrade-to-premium/",
+        "status": 200,
+        "finalUrl": "https://checkout.akashayogaacademy.com/upgrade-to-premium/",
+        "inSitemap": false,
+        "linkedFrom": [
+          "https://course.akashayogaacademy.com/200-hour-course-access-extension"
+        ]
+      },
+      {
+        "url": "https://checkout.akashayogaacademy.com/support-extension-300-hour-1-month/",
+        "status": 200,
+        "finalUrl": "https://checkout.akashayogaacademy.com/support-extension-300-hour-1-month/",
+        "inSitemap": false,
+        "linkedFrom": [
+          "https://course.akashayogaacademy.com/300-hour-support-extension-program"
+        ]
+      },
+      {
+        "url": "https://checkout.akashayogaacademy.com/support-extension-300-hour-3-month/",
+        "status": 200,
+        "finalUrl": "https://checkout.akashayogaacademy.com/support-extension-300-hour-3-month/",
+        "inSitemap": false,
+        "linkedFrom": [
+          "https://course.akashayogaacademy.com/300-hour-support-extension-program"
+        ]
+      },
+      {
+        "url": "https://checkout.akashayogaacademy.com/support-extension-300-hour-6-month/",
+        "status": 200,
+        "finalUrl": "https://checkout.akashayogaacademy.com/support-extension-300-hour-6-month/",
+        "inSitemap": false,
+        "linkedFrom": [
+          "https://course.akashayogaacademy.com/300-hour-support-extension-program"
+        ]
+      },
+      {
+        "url": "https://checkout.akashayogaacademy.com/support-extension-200-hour-1-month/",
+        "status": 200,
+        "finalUrl": "https://checkout.akashayogaacademy.com/support-extension-200-hour-1-month/",
+        "inSitemap": false,
+        "linkedFrom": [
+          "https://course.akashayogaacademy.com/support-extension-program-200hr"
+        ]
+      },
+      {
+        "url": "https://checkout.akashayogaacademy.com/support-extension-200-hour-3-month/",
+        "status": 200,
+        "finalUrl": "https://checkout.akashayogaacademy.com/support-extension-200-hour-3-month/",
+        "inSitemap": false,
+        "linkedFrom": [
+          "https://course.akashayogaacademy.com/support-extension-program-200hr"
+        ]
+      },
+      {
+        "url": "https://checkout.akashayogaacademy.com/support-extension-200-hour-6-month/",
+        "status": 200,
+        "finalUrl": "https://checkout.akashayogaacademy.com/support-extension-200-hour-6-month/",
+        "inSitemap": false,
+        "linkedFrom": [
+          "https://course.akashayogaacademy.com/support-extension-program-200hr"
+        ]
+      },
+      {
+        "url": "https://checkout.akashayogaacademy.com/online-yoga-life-coach/",
+        "status": 200,
+        "finalUrl": "https://checkout.akashayogaacademy.com/online-yoga-life-coach/",
+        "inSitemap": false,
+        "linkedFrom": [
+          "https://course.akashayogaacademy.com/yoga-life-coach"
+        ]
+      }
+    ]
+  },
+  "findings": {
+    "AKS-001/002": [
+      {
+        "url": "https://www.akashayogaacademy.com/ytt",
+        "status": 200,
+        "finalUrl": "https://www.akashayogaacademy.com/ytt",
+        "enrollCtas": 2,
+        "toHomepage": [
+          "ENROLL NOW → https://www.akashayogaacademy.com/"
+        ],
+        "stillPresent": true
+      },
+      {
+        "url": "https://www.akashayogaacademy.com/online-200-hr-v2",
+        "status": 200,
+        "finalUrl": "https://www.akashayogaacademy.com/online-200-hr-v2",
+        "enrollCtas": 6,
+        "toHomepage": [
+          "ENROLL NOW → https://www.akashayogaacademy.com/",
+          "ENROLL NOW → https://www.akashayogaacademy.com/",
+          "ENROLL NOW → https://www.akashayogaacademy.com/",
+          "ENROLL NOW → https://www.akashayogaacademy.com/",
+          "ENROLL NOW → https://www.akashayogaacademy.com/"
+        ],
+        "stillPresent": true
+      },
+      {
+        "url": "https://www.akashayogaacademy.com/200-hr-ttc-special",
+        "status": 200,
+        "finalUrl": "https://www.akashayogaacademy.com/200-hr-ttc-special",
+        "enrollCtas": 4,
+        "toHomepage": [
+          "ENROLL NOW → https://www.akashayogaacademy.com/"
+        ],
+        "stillPresent": true
+      },
+      {
+        "url": "https://www.akashayogaacademy.com/200-hr-online-enroll-now-special",
+        "status": 200,
+        "finalUrl": "https://www.akashayogaacademy.com/200-hr-online-enroll-now-special",
+        "enrollCtas": 7,
+        "toHomepage": [
+          "ENROLL NOW → https://www.akashayogaacademy.com/",
+          "ENROLL NOW → https://www.akashayogaacademy.com/"
+        ],
+        "stillPresent": true,
+        "anchorOnly": [
+          "ENROLL NOW → https://www.akashayogaacademy.com/200-hr-online-enroll-now-special#en2",
+          "ENROLL NOW → https://www.akashayogaacademy.com/200-hr-online-enroll-now-special#en2",
+          "ENROLL NOW → https://www.akashayogaacademy.com/200-hr-online-enroll-now-special#en2",
+          "ENROLL NOW → https://www.akashayogaacademy.com/200-hr-online-enroll-now-special#en2",
+          "ENROLL NOW → https://www.akashayogaacademy.com/200-hr-online-enroll-now-special#en2"
+        ],
+        "faqMentionsOther": [
+          "Kundalini India",
+          "India Pilgrimage",
+          "Bali Bliss"
+        ]
+      },
+      {
+        "url": "https://www.akashayogaacademy.com/200-hour-online-curriculum",
+        "status": 200,
+        "finalUrl": "https://www.akashayogaacademy.com/200-hour-online-curriculum",
+        "enrollCtas": 3,
+        "toHomepage": [
+          "ENROLL NOW → https://www.akashayogaacademy.com/"
+        ],
+        "stillPresent": true
+      },
+      {
+        "url": "https://www.akashayogaacademy.com/testimonial-online-200-hour",
+        "status": 200,
+        "finalUrl": "https://www.akashayogaacademy.com/testimonial-online-200-hour",
+        "enrollCtas": 2,
+        "toHomepage": [
+          "ENROLL NOW → https://www.akashayogaacademy.com/",
+          "ENROLL NOW → https://www.akashayogaacademy.com/"
+        ],
+        "stillPresent": true
+      },
+      {
+        "url": "https://www.akashayogaacademy.com/dates-and-prices",
+        "status": 200,
+        "finalUrl": "https://www.akashayogaacademy.com/dates-and-prices",
+        "enrollCtas": 5,
+        "toHomepage": [
+          "ENROLL NOW → https://www.akashayogaacademy.com/"
+        ],
+        "stillPresent": true
+      },
+      {
+        "url": "https://www.akashayogaacademy.com/bali-bliss",
+        "status": 200,
+        "finalUrl": "https://www.akashayogaacademy.com/bali-bliss",
+        "enrollCtas": 2,
+        "toHomepage": [
+          "ENROLL NOW → https://www.akashayogaacademy.com/"
+        ],
+        "stillPresent": true
+      },
+      {
+        "url": "https://www.akashayogaacademy.com/bali-retreat-enroll-now",
+        "status": 200,
+        "finalUrl": "https://www.akashayogaacademy.com/bali-retreat-enroll-now",
+        "enrollCtas": 3,
+        "toHomepage": [
+          "ENROLL NOW → https://www.akashayogaacademy.com/"
+        ],
+        "stillPresent": true
+      },
+      {
+        "url": "https://www.akashayogaacademy.com/intro-videos",
+        "status": 200,
+        "finalUrl": "https://www.akashayogaacademy.com/intro-videos",
+        "enrollCtas": 1,
+        "toHomepage": [
+          "ENROLL NOW → https://www.akashayogaacademy.com/"
+        ],
+        "stillPresent": true
+      },
+      {
+        "url": "https://www.akashayogaacademy.com/guided-to-shoulderstand",
+        "status": 200,
+        "finalUrl": "https://www.akashayogaacademy.com/guided-to-shoulderstand",
+        "enrollCtas": 2,
+        "toHomepage": [
+          "Enroll Now → https://www.akashayogaacademy.com/"
+        ],
+        "stillPresent": true
+      },
+      {
+        "url": "https://www.akashayogaacademy.com/warrior-2",
+        "status": 200,
+        "finalUrl": "https://www.akashayogaacademy.com/warrior-2",
+        "enrollCtas": 1,
+        "toHomepage": [
+          "Enroll Now → https://www.akashayogaacademy.com/"
+        ],
+        "stillPresent": true
+      },
+      {
+        "url": "https://www.akashayogaacademy.com/brochure-download",
+        "status": 200,
+        "finalUrl": "https://www.akashayogaacademy.com/brochure-download",
+        "enrollCtas": 3,
+        "toHomepage": [
+          "Enroll Now → https://www.akashayogaacademy.com/",
+          "ENROLL NOW → https://www.akashayogaacademy.com/"
+        ],
+        "stillPresent": true
+      },
+      {
+        "url": "https://www.akashayogaacademy.com/design-your-schedule",
+        "status": 200,
+        "finalUrl": "https://www.akashayogaacademy.com/design-your-schedule",
+        "enrollCtas": 2,
+        "toHomepage": [
+          "Enroll Now → https://www.akashayogaacademy.com/"
+        ],
+        "stillPresent": true
+      },
+      {
+        "url": "https://www.akashayogaacademy.com/giving-back",
+        "status": 200,
+        "finalUrl": "https://www.akashayogaacademy.com/giving-back",
+        "enrollCtas": 1,
+        "toHomepage": [
+          "ENROLL NOW → https://www.akashayogaacademy.com/"
+        ],
+        "stillPresent": true
+      },
+      {
+        "url": "https://www.akashayogaacademy.com/200hr-yoga-teacher-training-online",
+        "status": 200,
+        "finalUrl": "https://www.akashayogaacademy.com/200hr-yoga-teacher-training-online",
+        "enrollCtas": 12,
+        "toHomepage": [
+          "ENROLL NOW → https://course.akashayogaacademy.com/"
+        ],
+        "stillPresent": true
+      },
+      {
+        "url": "https://www.akashayogaacademy.com/200hr-yoga-teacher-training-online-old",
+        "status": 200,
+        "finalUrl": "https://www.akashayogaacademy.com/200hr-yoga-teacher-training-online",
+        "enrollCtas": 12,
+        "toHomepage": [
+          "ENROLL NOW → https://course.akashayogaacademy.com/"
+        ],
+        "stillPresent": true
+      }
+    ],
+    "AKS-003": [
+      {
+        "url": "https://www.akashayogaacademy.com/ytt-meet-the-teachers",
+        "status": 200,
+        "buttons": [
+          {
+            "index": 0,
+            "text": "ENROLL NOW",
+            "result": "</span> from <section id=\"comp-l7kwkp4o\" class=\"comp-l7kwkp4o CeUMmm wixui-column-strip\">…</section> subtree intercepts pointer events"
+          },
+          {
+            "index": 1,
+            "text": "ENROLL NOW",
+            "result": "clickable"
+          }
+        ],
+        "stillPresent": true
+      },
+      {
+        "url": "https://www.akashayogaacademy.com/breath-challenge",
+        "status": 200,
+        "buttons": [
+          {
+            "index": 0,
+            "text": "SIGN UP NOW",
+            "result": "</div> from <section id=\"comp-l9i3sfa6\" class=\"comp-l9i3sfa6 CeUMmm wixui-column-strip\">…</section> subtree intercepts pointer events"
+          },
+          {
+            "index": 1,
+            "text": "SIGN UP NOW",
+            "result": "clickable"
+          }
+        ],
+        "stillPresent": true
+      }
+    ],
+    "AKS-004": {
+      "url": "https://course.akashayogaacademy.com/checkout?product=this-product-does-not-exist",
+      "status": 200,
+      "thrivecartIframe": "https://akashayogaacademy.thrivecart.com/200hr-ttc/?passthrough%5Bvisitorid%5D=nExklPmBylZsO4PAYwt1oLMcDqUb2mu1",
+      "stillPresent": true
+    },
+    "AKS-006": {
+      "url": "https://course.akashayogaacademy.com/",
+      "checkoutLinks": [
+        {
+          "text": "ENROLL NOW",
+          "href": "/checkout"
+        },
+        {
+          "text": "Enroll Now",
+          "href": "/checkout"
+        },
+        {
+          "text": "ENROLL NOW",
+          "href": "/checkout?product=essential"
+        },
+        {
+          "text": "ENROLL NOW",
+          "href": "/checkout?product=essential"
+        }
+      ],
+      "withoutProduct": [
+        {
+          "text": "ENROLL NOW",
+          "href": "/checkout"
+        },
+        {
+          "text": "Enroll Now",
+          "href": "/checkout"
+        }
+      ],
+      "stillPresent": true
+    },
+    "AKS-005": {
+      "url": "https://www.akashayogaacademy.com/challenge-page/33418045-401b-4a21-91fa-b3185daf7a5b",
+      "status": 200,
+      "inSitemap": true,
+      "goToApp": {
+        "href": "https://www.akashayogaacademy.com/_serverless/challenges-web-serverless/redirect-invite-link?programId=33418045-401b-4a21-91fa-b3185daf7a5b",
+        "status": 200,
+        "finalUrl": "https://apps.wix.com/place-invites/invite-lp/fa2cc443-c92a-4ac4-9856-ffe87b39a3b7"
+      },
+      "stillPresent": false,
+      "landing": {
+        "status": 404,
+        "finalUrl": "https://www.akashayogaacademy.com/_serverless/challenges-web-serverless/redirect-invite-link?programId=33418045-401b-4a21-91fa-b3185daf7a5b",
+        "title": "",
+        "text": "Not found"
+      }
+    },
+    "AKS-013/017": [
+      {
+        "url": "https://course.akashayogaacademy.com/15th-anniversary",
+        "finalUrl": "https://course.akashayogaacademy.com/",
+        "finalStatus": 200,
+        "redirects": 1,
+        "chain": [
+          {
+            "url": "https://course.akashayogaacademy.com/15th-anniversary",
+            "status": 301
+          },
+          {
+            "url": "https://course.akashayogaacademy.com/",
+            "status": 200
+          }
+        ],
+        "title": "Online Yoga Teacher Training | Cyber Monday | Akasha Yoga Academy",
+        "canonical": "https://course.akashayogaacademy.com/",
+        "robots": "index, follow",
+        "notFoundText": false,
+        "inSitemap": false
+      },
+      {
+        "url": "https://www.akashayogaacademy.com/calendar-sign-up",
+        "finalUrl": "https://www.akashayogaacademy.com/podcast",
+        "finalStatus": 200,
+        "redirects": 1,
+        "chain": [
+          {
+            "url": "https://www.akashayogaacademy.com/calendar-sign-up",
+            "status": 301
+          },
+          {
+            "url": "https://www.akashayogaacademy.com/podcast",
+            "status": 200
+          }
+        ],
+        "title": "Podcast",
+        "canonical": "https://www.akashayogaacademy.com/podcast",
+        "robots": "index",
+        "notFoundText": false,
+        "inSitemap": true
+      },
+      {
+        "url": "https://www.akashayogaacademy.com/akasha-calendar",
+        "finalUrl": "https://www.akashayogaacademy.com/podcast",
+        "finalStatus": 200,
+        "redirects": 1,
+        "chain": [
+          {
+            "url": "https://www.akashayogaacademy.com/akasha-calendar",
+            "status": 301
+          },
+          {
+            "url": "https://www.akashayogaacademy.com/podcast",
+            "status": 200
+          }
+        ],
+        "title": "Podcast",
+        "canonical": "https://www.akashayogaacademy.com/podcast",
+        "robots": "index",
+        "notFoundText": false,
+        "inSitemap": true
+      },
+      {
+        "url": "https://www.akashayogaacademy.com/200hr-yoga-teacher-training-online-old",
+        "finalUrl": "https://www.akashayogaacademy.com/200hr-yoga-teacher-training-online",
+        "finalStatus": 200,
+        "redirects": 1,
+        "chain": [
+          {
+            "url": "https://www.akashayogaacademy.com/200hr-yoga-teacher-training-online-old",
+            "status": 301
+          },
+          {
+            "url": "https://www.akashayogaacademy.com/200hr-yoga-teacher-training-online",
+            "status": 200
+          }
+        ],
+        "title": "200-Hour Online Yoga Teacher Training | Akasha Yoga Academy",
+        "canonical": "https://www.akashayogaacademy.com/200hr-yoga-teacher-training-online",
+        "robots": null,
+        "notFoundText": false,
+        "inSitemap": true
+      }
+    ]
+  }
+}

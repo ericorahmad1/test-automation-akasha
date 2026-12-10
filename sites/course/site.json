@@ -1,0 +1,10 @@
+{
+  "key": "course",
+  "label": "www.akashayogaacademy.com (Next.js, migrated from Wix)",
+  "platform": "Next.js on Vercel + ThriveCart checkout (Stripe); course.akashayogaacademy.com serves the same app with canonical → www",
+  "baseURL": "https://www.akashayogaacademy.com",
+  "sitemap": "https://www.akashayogaacademy.com/sitemap.xml",
+  "extraUrls": ["https://www.akashayogaacademy.com/"],
+  "issuePrefix": "AKS-C",
+  "use": {}
+}

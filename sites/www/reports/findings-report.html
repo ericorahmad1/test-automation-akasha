@@ -1,0 +1,188 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QA Findings — www.akashayogaacademy.com</title>
+<style>
+:root{--bg:#f7f6f3;--card:#fff;--fg:#1d1d1f;--muted:#6b6b70;--line:#e4e2dc;--crit:#b42318;--high:#d9480f;--med:#b08800;--low:#2f6fb3;--info:#6b7280;--accent:#5fbfa6}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#141416;--card:#1d1d20;--fg:#ececee;--muted:#9a9aa2;--line:#2e2e33;--crit:#f97066;--high:#fb8c4b;--med:#e3c04f;--low:#6aa8ef;--info:#9ca3af}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:22px;margin:0 0 4px}.sub{color:var(--muted);margin:0 0 20px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}.card b{display:block;font-size:24px}.card span{color:var(--muted);font-size:12px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.filters button{border:1px solid var(--line);background:var(--card);color:var(--fg);padding:6px 12px;border-radius:999px;cursor:pointer}
+.filters button.on{background:var(--fg);color:var(--bg)}
+.issue{background:var(--card);border:1px solid var(--line);border-radius:10px;margin-bottom:8px}
+.issue summary{display:flex;gap:10px;align-items:center;padding:10px 14px;cursor:pointer;flex-wrap:wrap}
+.id{font-family:ui-monospace,monospace;color:var(--muted);font-size:12px}.cat{color:var(--muted);font-size:12px}
+.title{flex:1;min-width:200px;font-weight:600}.count{font-size:12px;color:var(--muted)}
+.sev{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;color:#fff;text-transform:uppercase;letter-spacing:.04em}
+.sev-Critical{background:var(--crit)}.sev-High{background:var(--high)}.sev-Medium{background:var(--med)}.sev-Low{background:var(--low)}.sev-Info{background:var(--info)}
+.body{padding:0 14px 14px;border-top:1px solid var(--line)}dl{display:grid;grid-template-columns:110px 1fr;gap:6px 12px}dt{color:var(--muted)}dd{margin:0;word-break:break-word}
+.shot{max-width:100%;border:1px solid var(--line);border-radius:8px;margin:8px 0}
+table{width:100%;border-collapse:collapse;font-size:12px;display:block;overflow-x:auto}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}td{word-break:break-all}
+a{color:var(--low)}code{font-size:12px}
+</style></head><body><main>
+<h1>Laporan Temuan QA — www.akashayogaacademy.com</h1>
+<p class="sub">www.akashayogaacademy.com · run 2026-12-04 04:29 UTC · 14.14 menit</p>
+<div class="cards">
+  <div class="card"><b>69</b><span>Test dijalankan</span></div>
+  <div class="card"><b>65</b><span>Lulus</span></div>
+  <div class="card"><b>4</b><span>Gagal</span></div>
+  <div class="card"><b style="color:var(--crit)">1</b><span>Critical</span></div><div class="card"><b style="color:var(--high)">1</b><span>High</span></div><div class="card"><b style="color:var(--med)">0</b><span>Medium</span></div><div class="card"><b style="color:var(--low)">3</b><span>Low</span></div><div class="card"><b style="color:var(--info)">1</b><span>Info</span></div>
+</div>
+<p class="sub">6 temuan unik dari 22 kejadian. Klik baris untuk detail, langkah reproduksi dan screenshot.</p>
+<div class="filters" id="f">
+  <button class="on" data-f="all">Semua</button><button data-f="Critical">Critical (1)</button><button data-f="High">High (1)</button><button data-f="Medium">Medium (0)</button><button data-f="Low">Low (3)</button><button data-f="Info">Info (1)</button>
+</div>
+
+<details class="issue" data-sev="Critical">
+  <summary>
+    <span class="id">AKS-W-001</span>
+    <span class="sev sev-Critical">Critical</span>
+    <span class="cat">CTA button</span>
+    <span class="title">Enroll page has no working purchase button (cannot buy from this page)</span>
+    <span class="count" title="Halaman terdampak">1 hlm</span>
+  </summary>
+  <div class="body">
+    <dl>
+      <dt>Expected</dt><dd>At least one Enroll button that leads to a product page / checkout</dd>
+      <dt>Actual</dt><dd>Enroll buttons only go to: &quot;ENROLL NOW&quot; → https://www.akashayogaacademy.com/; &quot;ENROLL NOW&quot; → https://www.akashayogaacademy.com/200-hr-online-enroll-now-special#en2; &quot;REGISTER NOW – DECIDE LATER&quot; → https://www.akashayogaacademy.com/200-hr-online-enroll-now-special#en2</dd>
+      <dt>Rekomendasi</dt><dd>Link the plan buttons to the matching product page (or remove the page from the sitemap if the offer has ended).</dd>
+      <dt>Langkah</dt><dd><ol><li>Open https://www.akashayogaacademy.com/200-hr-online-enroll-now-special</li><li>Click any &quot;Enroll Now&quot; button on the plan cards</li><li>You land on the homepage / same page: no checkout</li></ol></dd>
+      <dt>Test</dt><dd><code>www › Wix enroll pages: purchase button reaches a product page or checkout › enroll /200-hr-online-enroll-now-special</code></dd>
+    </dl>
+    <a href="screenshots/AKS-W-001.png" target="_blank"><img class="shot" src="screenshots/AKS-W-001.png" alt="Screenshot AKS-W-001" loading="lazy"></a>
+    <h4>Terjadi di 1 tempat</h4>
+    <table><thead><tr><th>Halaman</th><th>Elemen</th><th>Actual</th></tr></thead><tbody>
+    <tr><td><a href="https://www.akashayogaacademy.com/200-hr-online-enroll-now-special" target="_blank">www.akashayogaacademy.com/200-hr-online-enroll-now-special</a></td><td>&quot;ENROLL NOW&quot; → https://www.akashayogaacademy.com/ | &quot;ENROLL NOW&quot; → https://www.akashayogaacademy.com/200-hr-online-enroll-now-special#en2 | &quot;REGISTER NOW – DECIDE LATER&quot; → https://www.akashayogaacademy.com/200-hr-online-enroll-now-special#en2</td><td>Enroll buttons only go to: &quot;ENROLL NOW&quot; → https://www.akashayogaacademy.com/; &quot;ENROLL NOW&quot; → https://www.akashayogaacademy.com/200-hr-online-enroll-now-special#en2; &quot;REGISTER NOW – DECIDE LATER&quot; → https://www.akashayogaacademy.com/200-hr-online-enroll-now-special#en2</td></tr>
+    </tbody></table>
+  </div>
+</details>
+
+<details class="issue" data-sev="High">
+  <summary>
+    <span class="id">AKS-W-002</span>
+    <span class="sev sev-High">High</span>
+    <span class="cat">CTA button</span>
+    <span class="title">Purchase button links to the homepage instead of a checkout</span>
+    <span class="count" title="Halaman terdampak">3 hlm</span>
+  </summary>
+  <div class="body">
+    <dl>
+      <dt>Expected</dt><dd>Product page / checkout URL</dd>
+      <dt>Actual</dt><dd>https://www.akashayogaacademy.com/</dd>
+      <dt>Rekomendasi</dt><dd>Point the button to the right product page or checkout.</dd>
+      <dt>Langkah</dt><dd><ol><li>Open https://www.akashayogaacademy.com/200-hr-online-enroll-now-special</li><li>Click &quot;ENROLL NOW&quot;</li></ol></dd>
+      <dt>Test</dt><dd><code>www › Page health › /200-hr-online-enroll-now-special</code></dd>
+    </dl>
+    <a href="screenshots/AKS-W-002.png" target="_blank"><img class="shot" src="screenshots/AKS-W-002.png" alt="Screenshot AKS-W-002" loading="lazy"></a>
+    <h4>Terjadi di 3 tempat</h4>
+    <table><thead><tr><th>Halaman</th><th>Elemen</th><th>Actual</th></tr></thead><tbody>
+    <tr><td><a href="https://www.akashayogaacademy.com/200-hr-online-enroll-now-special" target="_blank">www.akashayogaacademy.com/200-hr-online-enroll-now-special</a></td><td>&quot;ENROLL NOW&quot; → https://www.akashayogaacademy.com/</td><td>https://www.akashayogaacademy.com/</td></tr><tr><td><a href="https://www.akashayogaacademy.com/200-hour-online-curriculum" target="_blank">www.akashayogaacademy.com/200-hour-online-curriculum</a></td><td>&quot;ENROLL NOW&quot; → https://www.akashayogaacademy.com/</td><td>https://www.akashayogaacademy.com/</td></tr><tr><td><a href="https://www.akashayogaacademy.com/200-hr-ttc-special" target="_blank">www.akashayogaacademy.com/200-hr-ttc-special</a></td><td>&quot;ENROLL NOW&quot; → https://www.akashayogaacademy.com/</td><td>https://www.akashayogaacademy.com/</td></tr>
+    </tbody></table>
+  </div>
+</details>
+
+<details class="issue" data-sev="Low">
+  <summary>
+    <span class="id">AKS-W-003</span>
+    <span class="sev sev-Low">Low</span>
+    <span class="cat">Console error</span>
+    <span class="title">Console error: Failed to load resource: the server responded with a status of N (Forbidden)</span>
+    <span class="count" title="Halaman terdampak">8 hlm</span>
+  </summary>
+  <div class="body">
+    <dl>
+      <dt>Expected</dt><dd>Clean console</dd>
+      <dt>Actual</dt><dd>Failed to load resource: the server responded with a status of N (Forbidden)</dd>
+      
+      
+      <dt>Test</dt><dd><code>www › Page health › /</code></dd>
+    </dl>
+    
+    <h4>Terjadi di 8 tempat</h4>
+    <table><thead><tr><th>Halaman</th><th>Elemen</th><th>Actual</th></tr></thead><tbody>
+    <tr><td><a href="https://www.akashayogaacademy.com/" target="_blank">www.akashayogaacademy.com/</a></td><td>—</td><td>Failed to load resource: the server responded with a status of N (Forbidden)</td></tr><tr><td><a href="https://www.akashayogaacademy.com/15-year-anniversary" target="_blank">www.akashayogaacademy.com/15-year-anniversary</a></td><td>—</td><td>Failed to load resource: the server responded with a status of N (Forbidden)</td></tr><tr><td><a href="https://www.akashayogaacademy.com/200-hour-course-access-extension" target="_blank">www.akashayogaacademy.com/200-hour-course-access-extension</a></td><td>—</td><td>Failed to load resource: the server responded with a status of N (Forbidden)</td></tr><tr><td><a href="https://www.akashayogaacademy.com/200-hr-online-enroll-now-special" target="_blank">www.akashayogaacademy.com/200-hr-online-enroll-now-special</a></td><td>—</td><td>Failed to load resource: the server responded with a status of N (Forbidden)</td></tr><tr><td><a href="https://www.akashayogaacademy.com/200-hr-online-upgrade-to-premium" target="_blank">www.akashayogaacademy.com/200-hr-online-upgrade-to-premium</a></td><td>—</td><td>Failed to load resource: the server responded with a status of N (Forbidden)</td></tr><tr><td><a href="https://www.akashayogaacademy.com/200-hr-online-ytt/3-month-payment-plan" target="_blank">www.akashayogaacademy.com/200-hr-online-ytt/3-month-payment-plan</a></td><td>—</td><td>Failed to load resource: the server responded with a status of N (Forbidden)</td></tr><tr><td><a href="https://www.akashayogaacademy.com/200-hour-online-curriculum" target="_blank">www.akashayogaacademy.com/200-hour-online-curriculum</a></td><td>—</td><td>Failed to load resource: the server responded with a status of N (Forbidden)</td></tr><tr><td><a href="https://www.akashayogaacademy.com/200-hr-ttc-special" target="_blank">www.akashayogaacademy.com/200-hr-ttc-special</a></td><td>—</td><td>Failed to load resource: the server responded with a status of N (Forbidden)</td></tr>
+    </tbody></table>
+  </div>
+</details>
+
+<details class="issue" data-sev="Low">
+  <summary>
+    <span class="id">AKS-W-004</span>
+    <span class="sev sev-Low">Low</span>
+    <span class="cat">Console error</span>
+    <span class="title">Console error: Failed to load resource: the server responded with a status of N (Not Found)</span>
+    <span class="count" title="Halaman terdampak">8 hlm</span>
+  </summary>
+  <div class="body">
+    <dl>
+      <dt>Expected</dt><dd>Clean console</dd>
+      <dt>Actual</dt><dd>Failed to load resource: the server responded with a status of N (Not Found)</dd>
+      
+      
+      <dt>Test</dt><dd><code>www › Page health › /</code></dd>
+    </dl>
+    
+    <h4>Terjadi di 8 tempat</h4>
+    <table><thead><tr><th>Halaman</th><th>Elemen</th><th>Actual</th></tr></thead><tbody>
+    <tr><td><a href="https://www.akashayogaacademy.com/" target="_blank">www.akashayogaacademy.com/</a></td><td>—</td><td>Failed to load resource: the server responded with a status of N (Not Found)</td></tr><tr><td><a href="https://www.akashayogaacademy.com/15-year-anniversary" target="_blank">www.akashayogaacademy.com/15-year-anniversary</a></td><td>—</td><td>Failed to load resource: the server responded with a status of N (Not Found)</td></tr><tr><td><a href="https://www.akashayogaacademy.com/200-hour-course-access-extension" target="_blank">www.akashayogaacademy.com/200-hour-course-access-extension</a></td><td>—</td><td>Failed to load resource: the server responded with a status of N (Not Found)</td></tr><tr><td><a href="https://www.akashayogaacademy.com/200-hr-online-enroll-now-special" target="_blank">www.akashayogaacademy.com/200-hr-online-enroll-now-special</a></td><td>—</td><td>Failed to load resource: the server responded with a status of N (Not Found)</td></tr><tr><td><a href="https://www.akashayogaacademy.com/200-hr-online-upgrade-to-premium" target="_blank">www.akashayogaacademy.com/200-hr-online-upgrade-to-premium</a></td><td>—</td><td>Failed to load resource: the server responded with a status of N (Not Found)</td></tr><tr><td><a href="https://www.akashayogaacademy.com/200-hr-online-ytt/3-month-payment-plan" target="_blank">www.akashayogaacademy.com/200-hr-online-ytt/3-month-payment-plan</a></td><td>—</td><td>Failed to load resource: the server responded with a status of N (Not Found)</td></tr><tr><td><a href="https://www.akashayogaacademy.com/200-hour-online-curriculum" target="_blank">www.akashayogaacademy.com/200-hour-online-curriculum</a></td><td>—</td><td>Failed to load resource: the server responded with a status of N (Not Found)</td></tr><tr><td><a href="https://www.akashayogaacademy.com/200-hr-ttc-special" target="_blank">www.akashayogaacademy.com/200-hr-ttc-special</a></td><td>—</td><td>Failed to load resource: the server responded with a status of N (Not Found)</td></tr>
+    </tbody></table>
+  </div>
+</details>
+
+<details class="issue" data-sev="Low">
+  <summary>
+    <span class="id">AKS-W-005</span>
+    <span class="sev sev-Low">Low</span>
+    <span class="cat">Console error</span>
+    <span class="title">Console error: eapps.Platform throws: &quot;Widget &quot;…-d91f-4bc7-8dfb-…&quot; can`t be initialized because APP_VIEWS_LIMIT_REACHED&quot; with 
+	 -&gt; JSHandle@node</span>
+    <span class="count" title="Halaman terdampak">1 hlm</span>
+  </summary>
+  <div class="body">
+    <dl>
+      <dt>Expected</dt><dd>Clean console</dd>
+      <dt>Actual</dt><dd>eapps.Platform throws: &quot;Widget &quot;…-d91f-4bc7-8dfb-…&quot; can`t be initialized because APP_VIEWS_LIMIT_REACHED&quot; with 
+	 -&gt; JSHandle@node</dd>
+      
+      
+      <dt>Test</dt><dd><code>www › Page health › /</code></dd>
+    </dl>
+    
+    <h4>Terjadi di 1 tempat</h4>
+    <table><thead><tr><th>Halaman</th><th>Elemen</th><th>Actual</th></tr></thead><tbody>
+    <tr><td><a href="https://www.akashayogaacademy.com/" target="_blank">www.akashayogaacademy.com/</a></td><td>—</td><td>eapps.Platform throws: &quot;Widget &quot;…-d91f-4bc7-8dfb-…&quot; can`t be initialized because APP_VIEWS_LIMIT_REACHED&quot; with 
+	 -&gt; JSHandle@node</td></tr>
+    </tbody></table>
+  </div>
+</details>
+
+<details class="issue" data-sev="Info">
+  <summary>
+    <span class="id">AKS-W-006</span>
+    <span class="sev sev-Info">Info</span>
+    <span class="cat">Navigation</span>
+    <span class="title">Mobile menu toggle could not be identified automatically</span>
+    <span class="count" title="Halaman terdampak">1 hlm</span>
+  </summary>
+  <div class="body">
+    <dl>
+      <dt>Expected</dt><dd>Hamburger button with aria-label</dd>
+      <dt>Actual</dt><dd>No button with aria-label &quot;menu&quot; found</dd>
+      <dt>Rekomendasi</dt><dd>Add aria-label=&quot;Open menu&quot; (also improves accessibility).</dd>
+      
+      <dt>Test</dt><dd><code>www › Navigation › mobile › hamburger menu opens</code></dd>
+    </dl>
+    
+    <h4>Terjadi di 1 tempat</h4>
+    <table><thead><tr><th>Halaman</th><th>Elemen</th><th>Actual</th></tr></thead><tbody>
+    <tr><td><a href="https://www.akashayogaacademy.com/" target="_blank">www.akashayogaacademy.com/</a></td><td>—</td><td>No button with aria-label &quot;menu&quot; found</td></tr>
+    </tbody></table>
+  </div>
+</details>
+</main>
+<script>
+document.getElementById('f').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+document.querySelectorAll('#f button').forEach(x=>x.classList.toggle('on',x===b));const f=b.dataset.f;
+document.querySelectorAll('.issue').forEach(i=>{i.style.display=(f==='all'||i.dataset.sev===f)?'':'none'})});
+</script></body></html>

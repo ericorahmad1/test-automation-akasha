@@ -1,0 +1,332 @@
+{
+  "meta": {
+    "site": "www",
+    "siteLabel": "www.akashayogaacademy.com",
+    "generatedAt": "2026-12-04T04:29:42.077Z",
+    "startedAt": "2026-12-04T04:15:33.643Z",
+    "status": "failed",
+    "durationMin": 14.14,
+    "tests": {
+      "total": 69,
+      "passed": 65,
+      "failed": 4,
+      "skipped": 0
+    }
+  },
+  "issues": [
+    {
+      "id": "AKS-W-001",
+      "severity": "Critical",
+      "category": "CTA button",
+      "title": "Enroll page has no working purchase button (cannot buy from this page)",
+      "sites": [
+        "www"
+      ],
+      "items": [
+        {
+          "severity": "Critical",
+          "category": "CTA button",
+          "title": "Enroll page has no working purchase button (cannot buy from this page)",
+          "site": "www",
+          "pageUrl": "https://www.akashayogaacademy.com/200-hr-online-enroll-now-special",
+          "element": "\"ENROLL NOW\" → https://www.akashayogaacademy.com/ | \"ENROLL NOW\" → https://www.akashayogaacademy.com/200-hr-online-enroll-now-special#en2 | \"REGISTER NOW – DECIDE LATER\" → https://www.akashayogaacademy.com/200-hr-online-enroll-now-special#en2",
+          "expected": "At least one Enroll button that leads to a product page / checkout",
+          "actual": "Enroll buttons only go to: \"ENROLL NOW\" → https://www.akashayogaacademy.com/; \"ENROLL NOW\" → https://www.akashayogaacademy.com/200-hr-online-enroll-now-special#en2; \"REGISTER NOW – DECIDE LATER\" → https://www.akashayogaacademy.com/200-hr-online-enroll-now-special#en2",
+          "steps": [
+            "Open https://www.akashayogaacademy.com/200-hr-online-enroll-now-special",
+            "Click any \"Enroll Now\" button on the plan cards",
+            "You land on the homepage / same page: no checkout"
+          ],
+          "recommendation": "Link the plan buttons to the matching product page (or remove the page from the sitemap if the offer has ended).",
+          "testTitle": "www › Wix enroll pages: purchase button reaches a product page or checkout › enroll /200-hr-online-enroll-now-special",
+          "screenshot": "screenshots/AKS-W-001.png"
+        }
+      ]
+    },
+    {
+      "id": "AKS-W-002",
+      "severity": "High",
+      "category": "CTA button",
+      "title": "Purchase button links to the homepage instead of a checkout",
+      "sites": [
+        "www"
+      ],
+      "items": [
+        {
+          "severity": "High",
+          "category": "CTA button",
+          "title": "Purchase button links to the homepage instead of a checkout",
+          "site": "www",
+          "pageUrl": "https://www.akashayogaacademy.com/200-hr-online-enroll-now-special",
+          "element": "\"ENROLL NOW\" → https://www.akashayogaacademy.com/",
+          "expected": "Product page / checkout URL",
+          "actual": "https://www.akashayogaacademy.com/",
+          "steps": [
+            "Open https://www.akashayogaacademy.com/200-hr-online-enroll-now-special",
+            "Click \"ENROLL NOW\""
+          ],
+          "recommendation": "Point the button to the right product page or checkout.",
+          "testTitle": "www › Page health › /200-hr-online-enroll-now-special",
+          "screenshot": "screenshots/AKS-W-002.png"
+        },
+        {
+          "severity": "High",
+          "category": "CTA button",
+          "title": "Purchase button links to the homepage instead of a checkout",
+          "site": "www",
+          "pageUrl": "https://www.akashayogaacademy.com/200-hour-online-curriculum",
+          "element": "\"ENROLL NOW\" → https://www.akashayogaacademy.com/",
+          "expected": "Product page / checkout URL",
+          "actual": "https://www.akashayogaacademy.com/",
+          "steps": [
+            "Open https://www.akashayogaacademy.com/200-hour-online-curriculum",
+            "Click \"ENROLL NOW\""
+          ],
+          "recommendation": "Point the button to the right product page or checkout.",
+          "testTitle": "www › Page health › /200-hour-online-curriculum"
+        },
+        {
+          "severity": "High",
+          "category": "CTA button",
+          "title": "Purchase button links to the homepage instead of a checkout",
+          "site": "www",
+          "pageUrl": "https://www.akashayogaacademy.com/200-hr-ttc-special",
+          "element": "\"ENROLL NOW\" → https://www.akashayogaacademy.com/",
+          "expected": "Product page / checkout URL",
+          "actual": "https://www.akashayogaacademy.com/",
+          "steps": [
+            "Open https://www.akashayogaacademy.com/200-hr-ttc-special",
+            "Click \"ENROLL NOW\""
+          ],
+          "recommendation": "Point the button to the right product page or checkout.",
+          "testTitle": "www › Page health › /200-hr-ttc-special"
+        }
+      ]
+    },
+    {
+      "id": "AKS-W-003",
+      "severity": "Low",
+      "category": "Console error",
+      "title": "Console error: Failed to load resource: the server responded with a status of N (Forbidden)",
+      "sites": [
+        "www"
+      ],
+      "items": [
+        {
+          "severity": "Low",
+          "category": "Console error",
+          "title": "Console error: Failed to load resource: the server responded with a status of N (Forbidden)",
+          "site": "www",
+          "pageUrl": "https://www.akashayogaacademy.com/",
+          "expected": "Clean console",
+          "actual": "Failed to load resource: the server responded with a status of N (Forbidden)",
+          "testTitle": "www › Page health › /"
+        },
+        {
+          "severity": "Low",
+          "category": "Console error",
+          "title": "Console error: Failed to load resource: the server responded with a status of N (Forbidden)",
+          "site": "www",
+          "pageUrl": "https://www.akashayogaacademy.com/15-year-anniversary",
+          "expected": "Clean console",
+          "actual": "Failed to load resource: the server responded with a status of N (Forbidden)",
+          "testTitle": "www › Page health › /15-year-anniversary"
+        },
+        {
+          "severity": "Low",
+          "category": "Console error",
+          "title": "Console error: Failed to load resource: the server responded with a status of N (Forbidden)",
+          "site": "www",
+          "pageUrl": "https://www.akashayogaacademy.com/200-hour-course-access-extension",
+          "expected": "Clean console",
+          "actual": "Failed to load resource: the server responded with a status of N (Forbidden)",
+          "testTitle": "www › Page health › /200-hour-course-access-extension"
+        },
+        {
+          "severity": "Low",
+          "category": "Console error",
+          "title": "Console error: Failed to load resource: the server responded with a status of N (Forbidden)",
+          "site": "www",
+          "pageUrl": "https://www.akashayogaacademy.com/200-hr-online-enroll-now-special",
+          "expected": "Clean console",
+          "actual": "Failed to load resource: the server responded with a status of N (Forbidden)",
+          "testTitle": "www › Page health › /200-hr-online-enroll-now-special"
+        },
+        {
+          "severity": "Low",
+          "category": "Console error",
+          "title": "Console error: Failed to load resource: the server responded with a status of N (Forbidden)",
+          "site": "www",
+          "pageUrl": "https://www.akashayogaacademy.com/200-hr-online-upgrade-to-premium",
+          "expected": "Clean console",
+          "actual": "Failed to load resource: the server responded with a status of N (Forbidden)",
+          "testTitle": "www › Page health › /200-hr-online-upgrade-to-premium"
+        },
+        {
+          "severity": "Low",
+          "category": "Console error",
+          "title": "Console error: Failed to load resource: the server responded with a status of N (Forbidden)",
+          "site": "www",
+          "pageUrl": "https://www.akashayogaacademy.com/200-hr-online-ytt/3-month-payment-plan",
+          "expected": "Clean console",
+          "actual": "Failed to load resource: the server responded with a status of N (Forbidden)",
+          "testTitle": "www › Page health › /200-hr-online-ytt/3-month-payment-plan"
+        },
+        {
+          "severity": "Low",
+          "category": "Console error",
+          "title": "Console error: Failed to load resource: the server responded with a status of N (Forbidden)",
+          "site": "www",
+          "pageUrl": "https://www.akashayogaacademy.com/200-hour-online-curriculum",
+          "expected": "Clean console",
+          "actual": "Failed to load resource: the server responded with a status of N (Forbidden)",
+          "testTitle": "www › Page health › /200-hour-online-curriculum"
+        },
+        {
+          "severity": "Low",
+          "category": "Console error",
+          "title": "Console error: Failed to load resource: the server responded with a status of N (Forbidden)",
+          "site": "www",
+          "pageUrl": "https://www.akashayogaacademy.com/200-hr-ttc-special",
+          "expected": "Clean console",
+          "actual": "Failed to load resource: the server responded with a status of N (Forbidden)",
+          "testTitle": "www › Page health › /200-hr-ttc-special"
+        }
+      ]
+    },
+    {
+      "id": "AKS-W-004",
+      "severity": "Low",
+      "category": "Console error",
+      "title": "Console error: Failed to load resource: the server responded with a status of N (Not Found)",
+      "sites": [
+        "www"
+      ],
+      "items": [
+        {
+          "severity": "Low",
+          "category": "Console error",
+          "title": "Console error: Failed to load resource: the server responded with a status of N (Not Found)",
+          "site": "www",
+          "pageUrl": "https://www.akashayogaacademy.com/",
+          "expected": "Clean console",
+          "actual": "Failed to load resource: the server responded with a status of N (Not Found)",
+          "testTitle": "www › Page health › /"
+        },
+        {
+          "severity": "Low",
+          "category": "Console error",
+          "title": "Console error: Failed to load resource: the server responded with a status of N (Not Found)",
+          "site": "www",
+          "pageUrl": "https://www.akashayogaacademy.com/15-year-anniversary",
+          "expected": "Clean console",
+          "actual": "Failed to load resource: the server responded with a status of N (Not Found)",
+          "testTitle": "www › Page health › /15-year-anniversary"
+        },
+        {
+          "severity": "Low",
+          "category": "Console error",
+          "title": "Console error: Failed to load resource: the server responded with a status of N (Not Found)",
+          "site": "www",
+          "pageUrl": "https://www.akashayogaacademy.com/200-hour-course-access-extension",
+          "expected": "Clean console",
+          "actual": "Failed to load resource: the server responded with a status of N (Not Found)",
+          "testTitle": "www › Page health › /200-hour-course-access-extension"
+        },
+        {
+          "severity": "Low",
+          "category": "Console error",
+          "title": "Console error: Failed to load resource: the server responded with a status of N (Not Found)",
+          "site": "www",
+          "pageUrl": "https://www.akashayogaacademy.com/200-hr-online-enroll-now-special",
+          "expected": "Clean console",
+          "actual": "Failed to load resource: the server responded with a status of N (Not Found)",
+          "testTitle": "www › Page health › /200-hr-online-enroll-now-special"
+        },
+        {
+          "severity": "Low",
+          "category": "Console error",
+          "title": "Console error: Failed to load resource: the server responded with a status of N (Not Found)",
+          "site": "www",
+          "pageUrl": "https://www.akashayogaacademy.com/200-hr-online-upgrade-to-premium",
+          "expected": "Clean console",
+          "actual": "Failed to load resource: the server responded with a status of N (Not Found)",
+          "testTitle": "www › Page health › /200-hr-online-upgrade-to-premium"
+        },
+        {
+          "severity": "Low",
+          "category": "Console error",
+          "title": "Console error: Failed to load resource: the server responded with a status of N (Not Found)",
+          "site": "www",
+          "pageUrl": "https://www.akashayogaacademy.com/200-hr-online-ytt/3-month-payment-plan",
+          "expected": "Clean console",
+          "actual": "Failed to load resource: the server responded with a status of N (Not Found)",
+          "testTitle": "www › Page health › /200-hr-online-ytt/3-month-payment-plan"
+        },
+        {
+          "severity": "Low",
+          "category": "Console error",
+          "title": "Console error: Failed to load resource: the server responded with a status of N (Not Found)",
+          "site": "www",
+          "pageUrl": "https://www.akashayogaacademy.com/200-hour-online-curriculum",
+          "expected": "Clean console",
+          "actual": "Failed to load resource: the server responded with a status of N (Not Found)",
+          "testTitle": "www › Page health › /200-hour-online-curriculum"
+        },
+        {
+          "severity": "Low",
+          "category": "Console error",
+          "title": "Console error: Failed to load resource: the server responded with a status of N (Not Found)",
+          "site": "www",
+          "pageUrl": "https://www.akashayogaacademy.com/200-hr-ttc-special",
+          "expected": "Clean console",
+          "actual": "Failed to load resource: the server responded with a status of N (Not Found)",
+          "testTitle": "www › Page health › /200-hr-ttc-special"
+        }
+      ]
+    },
+    {
+      "id": "AKS-W-005",
+      "severity": "Low",
+      "category": "Console error",
+      "title": "Console error: eapps.Platform throws: \"Widget \"…-d91f-4bc7-8dfb-…\" can`t be initialized because APP_VIEWS_LIMIT_REACHED\" with \n\t -> JSHandle@node",
+      "sites": [
+        "www"
+      ],
+      "items": [
+        {
+          "severity": "Low",
+          "category": "Console error",
+          "title": "Console error: eapps.Platform throws: \"Widget \"…-d91f-4bc7-8dfb-…\" can`t be initialized because APP_VIEWS_LIMIT_REACHED\" with \n\t -> JSHandle@node",
+          "site": "www",
+          "pageUrl": "https://www.akashayogaacademy.com/",
+          "expected": "Clean console",
+          "actual": "eapps.Platform throws: \"Widget \"…-d91f-4bc7-8dfb-…\" can`t be initialized because APP_VIEWS_LIMIT_REACHED\" with \n\t -> JSHandle@node",
+          "testTitle": "www › Page health › /"
+        }
+      ]
+    },
+    {
+      "id": "AKS-W-006",
+      "severity": "Info",
+      "category": "Navigation",
+      "title": "Mobile menu toggle could not be identified automatically",
+      "sites": [
+        "www"
+      ],
+      "items": [
+        {
+          "severity": "Info",
+          "category": "Navigation",
+          "title": "Mobile menu toggle could not be identified automatically",
+          "site": "www",
+          "pageUrl": "https://www.akashayogaacademy.com/",
+          "expected": "Hamburger button with aria-label",
+          "actual": "No button with aria-label \"menu\" found",
+          "recommendation": "Add aria-label=\"Open menu\" (also improves accessibility).",
+          "testTitle": "www › Navigation › mobile › hamburger menu opens"
+        }
+      ]
+    }
+  ]
+}
