@@ -16,6 +16,15 @@ export function normalizeMessage(msg: string) {
 /** "$1,250.00 USD" → "1,250.00": used to compare prices shown in different places. */
 export const moneyDigits = (s: string | null | undefined) => (s ?? '').replace(/[^\d.,]/g, '');
 
+/**
+ * Matches a dollar amount however it is written: 1490 → "US$1,490", "US$ 1490", "$1490.00", "$1,490.00".
+ * Does not match a longer number ("US$14900"); a trailing sentence comma ("US$299, was…") is fine.
+ */
+export function usdPattern(amount: number) {
+  const digits = String(amount).replace(/\B(?=(\d{3})+(?!\d))/g, ',?');
+  return new RegExp(`(?:US)?\\$\\s?${digits}(?:\\.00)?(?!,?\\d)`, 'i');
+}
+
 export const escapeRegExp = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 /** Path without trailing slash ("/" for the homepage). */

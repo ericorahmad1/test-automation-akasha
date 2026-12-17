@@ -26,6 +26,9 @@ Aturan tempat file: **folder menentukan website**. File di `sites/course/tests/`
 | Kursus course baru dengan `?product=` | `sites/course/config.ts` → `COURSE_CHECKOUT_PRODUCTS` **dan** `COURSE_PAGE_PRODUCT` | `'yin-advanced': { thrivecart: '80hr-yin-advanced', keyword: /yin/i }` |
 | Short link enroll baru | `sites/course/config.ts` → `COURSE_ENROLL_REDIRECTS` | `'/300h-ytt/enroll': '/checkout?product=300h-ytt'` |
 | Halaman yang wajib noindex | `sites/course/config.ts` → `COURSE_NOINDEX_PAGES` | `'/thank-you-300h'` |
+| **Fase promo baru** (harga/cicilan diumumkan marketing) | `sites/course/config.ts` → `PRICING_PHASE` (nama, mulai, selesai) **dan** `COURSE_PRICING` (harga penuh, harga coret, cicilan) | `'300h-ytt': { page: '/300h-ytt', full: 1190, regular: 1800, plan: { count: 3, monthly: 399 } }`. Setelah `PRICING_PHASE.end`, test `@pricing` otomatis di-skip sampai tabel diperbarui. |
+| Kupon yang hanya boleh ada di email | `sites/course/config.ts` → `EMAIL_ONLY_COUPONS` | `/\bNEWYEAR25\b/i` |
+| Produk checkout yang berlaku sampai tanggal tertentu | `COURSE_CHECKOUT_PRODUCTS` → `until` | `'essential-plan': { …, until: '2026-12-31T23:59:59+08:00' }` |
 | Pola URL halaman enroll www baru | `sites/www/config.ts` → `WIX_ENROLL_PAGE` | tambahkan `|early-bird` ke regex |
 | Teks tombol CTA baru (kedua site) | `core/config.ts` → `CTA_TEXT` | tambahkan `|reserve my spot` |
 | Console error pihak ketiga yang diterima | `core/config.ts` → `KNOWN_THIRD_PARTY_NOISE` | `/Elfsight.*quota/i` |

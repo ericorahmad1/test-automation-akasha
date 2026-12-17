@@ -50,7 +50,7 @@ Kolom **Prio**: P1 = memengaruhi penjualan atau risiko hukum · P2 = kualitas/SE
 | 1.1.4 | Setiap halaman punya `<title>` | ✅ | ✅ | P2 | page-health | Hanya cek "tidak kosong", belum cek duplikat (lihat 2.2.4) |
 | 1.1.5 | Gambar tidak rusak | ✅ | ✅ | P2 | page-health | `brokenImage` |
 | 1.1.6 | Halaman baru/hilang di sitemap terdeteksi | ✅ | ✅ | P2 | `npm run discover` | Daftar +/− dicetak setiap discover |
-| 1.1.7 | **Harga** di halaman sama dengan harga di checkout | 🟡 | 🟡 | P1 | Playwright, skenario konten | www: product page = total checkout ✅. Harga di landing/enroll page (mis. "US$119") belum dibandingkan dengan produknya. |
+| 1.1.7 | **Harga** di halaman sama dengan harga di checkout | ✅ | 🟡 | P1 | `@pricing` (course), skenario konten (www) | course: harga di halaman jual, harga coret, total ThriveCart, cicilan (halaman → checkout), aturan cicilan Essential (tanpa kupon, tanpa MBG, tidak untuk link afiliasi), dialog "Before you go", kupon khusus email (XMAS50) tidak tampil. Tabel: `COURSE_PRICING`, berlaku per fase promo. www (legacy): product page = total checkout ✅. |
 | 1.1.8 | **Tanggal & batch** (start date, deadline) masih di masa depan dan konsisten antar halaman | ⬜ | ⬜ | P1 | Skenario konten + tabel data | Contoh: `/dates-and-prices` |
 | 1.1.9 | Isi FAQ/teks sesuai produk di halaman itu | ⬜ | ⬜ | P2 | Skenario konten / 🖐 | AKS-001: FAQ promo 200h membahas retreat lain |
 | 1.1.10 | Countdown/promo berakhir sesuai jadwal; halaman promo kedaluwarsa diarahkan ke halaman lain | ⬜ | ⬜ | P2 | Skenario konten | Contoh: `/15th-anniversary` sekarang 301 ✅ |
@@ -92,7 +92,7 @@ Kolom **Prio**: P1 = memengaruhi penjualan atau risiko hukum · P2 = kualitas/SE
 |---|---|---|---|---|---|---|
 | 1.4.1 | Checkout memuat produk yang benar | ✅ | ✅ | P1 | checkout / store-checkout | ThriveCart slug / Wix line item |
 | 1.4.2 | Field nama, email, dan kartu (Stripe) tampil | ✅ | 🟡 | P1 | checkout / store-checkout | www: hanya form customer; test berhenti di "Continue", langkah pembayaran tidak dicapai |
-| 1.4.3 | Submit form kosong menampilkan validasi (tanpa transaksi) | ✅ | ✅ | P1 | | |
+| 1.4.3 | Submit form kosong menampilkan validasi (tanpa transaksi) | n/a | ✅ | P1 | | course: sejak 17 Des 2026 sengaja **tidak** diuji. Tombol di form ThriveCart (Complete Order, PayPal, kartu) tidak pernah diklik; test hanya mengecek tombol Complete Order tampil. Selector lama `/pay/i` ternyata mengenai tombol "PayPal". |
 | 1.4.4 | Total checkout = harga produk | n/a | ✅ | P1 | store-checkout | course: harga ThriveCart belum dibandingkan dengan halaman course ⬜ |
 | 1.4.5 | Produk tidak dikenal / tanpa `?product=` ditolak | ✅ | n/a | P2 | checkout.spec | AKS-004/006 masih gagal |
 | 1.4.6 | Judul tab checkout menyebut nama kursus | ✅ | n/a | P3 | | AKS-015 |

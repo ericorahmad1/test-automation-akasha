@@ -21,8 +21,9 @@ Results: `reports/findings-report.html` (issue IDs `AKS-C-…`), `reports/findin
 | Spec | Checks |
 |---|---|
 | `tests/page-health.spec.ts` | Every sitemap URL (shared suite `core/suites/page-health.ts`): status, soft-404, images, links, CTAs, JS errors. Course pages in `COURSE_PAGE_PRODUCT` may only link to their own product. |
-| `tests/checkout.spec.ts` | Each `?product=` loads the right ThriveCart product, form + Stripe fields, empty "Pay" shows validation, page title; click-through from each course page → checkout → "Close"; `/enroll` redirects; unknown product; noindex |
+| `tests/checkout.spec.ts` | Each `?product=` loads the right ThriveCart product, form + Complete Order button + Stripe fields render (nothing clicked inside the form), page title; click-through from each course page → checkout → "Close"; `/enroll` redirects; unknown product; noindex |
 | `tests/navigation.spec.ts` | Header menu (desktop), hamburger menu (phone) |
+| `tests/pricing.spec.ts` | Announced prices (`COURSE_PRICING`, one promo phase): price + struck-through price on each sales page, ThriveCart total, "Before you go" dialog, payment plans from the page into the checkout, Essential plan rules (no coupon, no MBG, not for partner links), no email-only coupon on checkouts. Never pays. |
 
 ## Maintenance
 
@@ -32,5 +33,6 @@ Results: `reports/findings-report.html` (issue IDs `AKS-C-…`), `reports/findin
 | New course page / blog page | Nothing: it comes from the sitemap (`npm run discover` prints it as `+`) |
 | New `/xyz/enroll` short link | `COURSE_ENROLL_REDIRECTS` in `config.ts` |
 | Page that must not be indexed | `COURSE_NOINDEX_PAGES` in `config.ts` |
+| New promo phase (prices / payment plans / email-only coupon) | `PRICING_PHASE`, `COURSE_PRICING`, `EMAIL_ONLY_COUPONS` in `config.ts` (`@pricing` skips itself after the phase ends) |
 | Checkout button / field / iframe changed | Locator in `pages/course-checkout-page.ts` or `pages/course-landing-page.ts` |
 | Domain or sitemap moved | `site.json` (read by the tests **and** `scripts/discover-urls.mjs`) |
