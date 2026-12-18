@@ -15,8 +15,9 @@ They check every sitemap page, the navigation, and every checkout / enroll butto
 Docs (Bahasa Indonesia): **[GUIDE](docs/GUIDE.md)** (maintenance, what changed, recommendations) · **[TESTING-CHECKLIST](docs/TESTING-CHECKLIST.md)** (functional / non-functional / visual, with current coverage) · **[ADDING-TESTS](docs/ADDING-TESTS.md)** (how to add scenarios) · **[manual test cases](docs/manual-tests/MANUAL-TEST-CASES.md)**.
 
 > ⚠ The tests run against **production** and **never complete a payment or submit a lead form**.
-> Checkout tests stop at the form and only click "Pay"/"Continue" with an **empty** form, which
-> triggers client-side validation. Adding a product to the Wix cart only creates an anonymous cart.
+> Course checkout tests type nothing and click no button inside the ThriveCart form (Complete Order,
+> PayPal, card): they only check that it renders. The legacy Wix suite clicks "Continue" with an
+> **empty** form to trigger client-side validation; adding a product to the Wix cart only creates an anonymous cart.
 
 ## Quick start
 
@@ -27,12 +28,13 @@ npx playwright install chromium
 npm run test:smoke      # 8 pages + every checkout and migration test (~10 min)
 npm test                # full run of the active site (= npm run test:course)
 npm run test:migration  # only the 262 old Wix URLs (~1 min)
+npm run test:pricing    # announced prices & payment plans on pages and checkouts (~5 min)
 ```
 
 | Command | What it does |
 | --- | --- |
 | `npm run discover` | Sitemaps → `sites/<site>/data/urls.json`, and prints which URLs were **added / removed** since last time. Legacy sites only when named (`npm run discover -- www`). Every `test*` script runs it first. |
-| `npm run test:checkout` / `test:health` / `test:navigation` / `test:migration` | One kind of test (tag `@checkout` / `@health` / `@navigation` / `@migration`) |
+| `npm run test:checkout` / `test:health` / `test:navigation` / `test:migration` / `test:pricing` | One kind of test (tag `@checkout` / `@health` / `@navigation` / `@migration` / `@pricing`) |
 | `npm run test:course -- --grep "80h-yin"` | Anything after `--` goes to `playwright test` (title / tag filter, `--headed`, `--debug`…) |
 | `npm run test:course -- --merge --last-failed` | Re-run only the failed tests of that site and **merge** the result into its existing report |
 | `npm run test:www-legacy` | The old Wix suite (no discover). Only meaningful against a Wix site: it overwrites the legacy reports. |

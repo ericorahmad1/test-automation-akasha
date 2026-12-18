@@ -37,9 +37,14 @@ export interface PageHealthOptions {
   pageAlsoSells?: Record<string, string[]>;
   /** Media hosts the site should no longer depend on (course site: the old Wix CDN). Reported as Low. */
   legacyAssetHosts?: string[];
+  /** Coupon codes meant for emails only (course site: EMAIL_ONLY_COUPONS, e.g. XMAS50). Reported if any page shows one. */
+  emailOnlyCoupons?: RegExp[];
 }
 
-export function definePageHealthTests(site: SiteKey, { pageProduct = {}, pageAlsoSells = {}, legacyAssetHosts = [] }: PageHealthOptions = {}) {
+export function definePageHealthTests(
+  site: SiteKey,
+  { pageProduct = {}, pageAlsoSells = {}, legacyAssetHosts = [], emailOnlyCoupons = [] }: PageHealthOptions = {},
+) {
   test.describe('Page health', { tag: '@health' }, () => {
     test.describe.configure({ timeout: 240_000 });
 
@@ -52,6 +57,7 @@ export function definePageHealthTests(site: SiteKey, { pageProduct = {}, pageAls
 
         await test.step('images render', () => checkImages(page, findings));
         if (legacyAssetHosts.length) await test.step('no media from the old platform', () => checkLegacyAssets(page, findings, legacyAssetHosts));
+        if (emailOnlyCoupons.length) await test.step('no email-only coupon codes', () => checkEmailOnlyCoupons(page, findings, emailOnlyCoupons));
 
         const clickables = await scanClickables(page);
         await test.step('links work', () => checkLinks({ page, request, findings, clickables, pageProduct, pageAlsoSells, url }));
@@ -113,6 +119,15 @@ interface LinkCheckContext {
   pageProduct: Record<string, string>;
   pageAlsoSells: Record<string, string[]>;
   url: string;
+}
+
+/** Coupon codes that are for emails only must not be visible anywhere on the site (text or link). */
+async function checkEmailOnlyCoupons(page: Page, findings: Findings, coupons: RegExp[]) {
+  const text = await page.evaluate(() => `${document.body.innerText} ${[...document.querySelectorAll('a[href]')].map((a) => a.getAttribute('href')).join(' ')}`);
+  for (const coupon of coupons) {
+    const hit = text.match(coupon);
+    if (hit) await findings.report(Issues.emailOnlyCouponShown, { element: hit[0], actual: `"${hit[0]}" on the page` });
+  }
 }
 
 /** Images, videos and other resources this page still loads from hosts of the old platform. */

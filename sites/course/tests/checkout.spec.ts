@@ -2,10 +2,11 @@
  * CHECKOUT: course.akashayogaacademy.com (Next.js + ThriveCart iframe + Stripe)
  *
  *   Course page → "Enroll Now" → /checkout?product=X
- *   → ThriveCart iframe (right product) → contact form + Stripe card fields
- *   → "Pay" with an empty form shows validation → "Close checkout" returns to the course page
+ *   → ThriveCart iframe (right product) → contact form, "Complete Order" button + Stripe card fields
+ *   → "Close checkout" returns to the course page
  *
- * ⚠ No payment is ever submitted: the form stays empty, so ThriveCart's validation stops it.
+ * ⚠ No payment, not even an attempt: nothing is typed and no button inside the ThriveCart form
+ *   (Complete Order, PayPal, card) is ever clicked. Only ✕ / "Leave anyway" outside the iframe.
  */
 import {
   COURSE_CHECKOUT_PRODUCTS,
@@ -22,8 +23,10 @@ import { escapeRegExp } from '../../../core/utils/text';
 const thriveCartProduct = (product: string) => new RegExp(`/${escapeRegExp(COURSE_CHECKOUT_PRODUCTS[product].thrivecart)}/`);
 
 test.describe('Course checkout: each product loads the right ThriveCart form', { tag: '@checkout' }, () => {
-  for (const [product, { thrivecart, keyword }] of Object.entries(COURSE_CHECKOUT_PRODUCTS)) {
+  for (const [product, { thrivecart, keyword, until }] of Object.entries(COURSE_CHECKOUT_PRODUCTS)) {
     test(`checkout?product=${product}`, async ({ courseCheckout: checkout, page, findings, errors }) => {
+      // eslint-disable-next-line playwright/no-skipped-test -- time-limited offer, not a disabled test
+      test.skip(!!until && Date.now() > Date.parse(until), `Offer ended ${until}: remove it from COURSE_CHECKOUT_PRODUCTS`);
       const path = CourseCheckoutPage.path(product);
       const steps = [`Open ${path}`];
       findings.pageUrl = path;
@@ -42,8 +45,8 @@ test.describe('Course checkout: each product loads the right ThriveCart form', {
         })),
       );
 
-      const formComplete = await test.step('name, email and Pay button render', async () => {
-        const fields = { 'Name field': checkout.nameInput, 'Email field': checkout.emailInput, 'Pay button': checkout.payButton };
+      const formComplete = await test.step('name, email and Complete Order button render (not clicked)', async () => {
+        const fields = { 'Name field': checkout.nameInput, 'Email field': checkout.emailInput, 'Complete Order button': checkout.completeOrderButton };
         for (const [label, field] of Object.entries(fields)) {
           const ok = await findings.check(() => expect(field).toBeAttached({ timeout: 30_000 }), Issues.checkoutFieldMissing, {
             title: `Checkout form incomplete: ${label} missing`,
@@ -60,13 +63,6 @@ test.describe('Course checkout: each product loads the right ThriveCart form', {
           actual: 'Missing', steps,
         }),
       );
-
-      await test.step('"Pay" with an empty form shows validation (no charge)', async () => {
-        await checkout.payButton.click();
-        await findings.check(() => expect(checkout.blankFieldError).toBeVisible({ timeout: 10_000 }), Issues.payNoValidation, {
-          actual: 'No validation message shown', steps: [...steps, 'Click "Pay with Card" with an empty form'],
-        });
-      });
 
       await test.step('page title names the course', () =>
         findings.check(() => expect(page).toHaveTitle(keyword, { timeout: 2_000 }), Issues.checkoutTitleWrong, async () => ({
@@ -122,12 +118,11 @@ test.describe('Course checkout: click-through from each course page', { tag: '@c
       });
 
       await test.step('"Close checkout" returns to the course page', async () => {
-        await courseCheckout.dismissOverlays();
-        await courseCheckout.closeButton.click();
+        await courseCheckout.close(); // also answers the "Before you go" dialog with "Leave anyway"
         await findings.check(
           () => expect.poll(() => new URL(page.url()).pathname, { timeout: 10_000 }).toBe(path),
           Issues.closeCheckoutWrongPage,
-          () => ({ expected: path, actual: page.url(), steps: [...steps, 'Click ✕ (Close checkout)'] }),
+          () => ({ expected: path, actual: page.url(), steps: [...steps, 'Click ✕ (Close checkout)', 'Click "Leave anyway" (if asked)'] }),
         );
       });
     });

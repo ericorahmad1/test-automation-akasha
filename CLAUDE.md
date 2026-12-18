@@ -6,27 +6,32 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Playwright + TypeScript QA suite that runs against the **live production** Akasha website. Since the Dec 2026 migration, `www.akashayogaacademy.com` is the Next.js app (ThriveCart iframe + Stripe) that also serves `course.akashayogaacademy.com` (canonical → www); the `course` site folder tests it (baseURL www) and `sites/course/tests/legacy-redirects.spec.ts` checks every old Wix URL against `sites/course/data/legacy-wix-redirects.json`. `sites/www` is the old Wix suite, `"legacy": true` in its `site.json`: skipped by `npm test`, `discover` and the default Playwright projects; keep its reports untouched as the pre-migration reference. The two sites are kept **separate**: each has its own folder under `sites/` with config, Page Objects, tests, URL data and findings reports. Rather than pass/fail alone, each run produces a grouped **findings report** per site for the web team. README.md has the command table and severity table. Indonesian docs: `docs/GUIDE.md` (workflow, old→new structure, recommendations), `docs/TESTING-CHECKLIST.md` (coverage status per item: update it when adding tests), `docs/ADDING-TESTS.md` (recipes), `docs/manual-tests/MANUAL-TEST-CASES.md`.
 
-**Production safety:** tests must never complete a payment or submit a lead form. Checkout tests stop at the form and only click "Pay"/"Continue" with an **empty** form to trigger client-side validation. Keep any new checkout test the same way. Wix rate-limits bursts (HTTP 429 at ~5 parallel requests), so keep `WORKERS` ≤ 4 and keep ad-hoc crawls sequential.
+**Production safety:** tests must never complete a payment or submit a lead form. Course checkout tests click **nothing inside the ThriveCart iframe** (no Complete Order, PayPal or card buttons) and type nothing: they only check that the form, the Complete Order button and the Stripe fields render, then leave via ✕ / "Leave anyway". The legacy Wix suite clicks "Continue" with an **empty** form to trigger client-side validation. Keep any new checkout test at least this strict. Wix rate-limits bursts (HTTP 429 at ~5 parallel requests), so keep `WORKERS` ≤ 4 and keep ad-hoc crawls sequential.
 
 ## Commands
 
 ```bash
 npm install && npx playwright install chromium
 npm run check                                  # tsc --noEmit + eslint: run before committing
-npm run discover [-- course|www]               # sitemap → sites/<site>/data/urls.json, prints +/- URLs
-npm run test:smoke                             # SMOKE=1, both sites (~15 min)
-npm run test:course | test:www                 # one site, full run (discover first)
-npm test                                       # both sites, sequentially
-npm run test:www -- --grep "product 80-hour"   # single test: args after -- go to playwright test
-npm run test:www -- --merge --last-failed      # re-run failures, merge into that site's report
+npm run discover                               # active sites' sitemaps → sites/<site>/data/urls.json, prints +/- URLs (legacy only when named: -- www)
+npm test                                       # = npm run test:course (full run of the active site, discover first)
+npm run test:smoke                             # SMOKE=1: first 8 sitemap pages + all checkout/migration tests (~10 min)
+npm run test:checkout | test:health | test:navigation | test:migration | test:pricing   # one tag each
+npm run test:course -- --grep "80h-yin"        # single test: args after -- go to playwright test
+npm run test:course -- --merge --last-failed   # re-run failures, merge into that site's report
 npm run test:course -- --no-discover           # skip the sitemap download
-npm run report:course | report:www             # Playwright HTML report
-SITE=www npx playwright test --list            # list tests without hitting the sites
+npm run test:www-legacy                        # old Wix suite (no discover); overwrites the legacy reports, so don't run it casually
+npm run report:course | report:www-legacy      # Playwright HTML report
+SITE=course npx playwright test --list         # list tests without hitting the site
 ```
+
+On Windows PowerShell set env vars first: `$env:WORKERS=2; npm test`.
 
 Env vars: `SITE` (limit config to one project), `WORKERS` (default 4), `RETRIES` (default 1), `SMOKE=1`, `MAX_PAGES_PER_SITE=N`, `CHECK_EXTERNAL=1`, `FINDINGS_MERGE=1` (what `--merge` sets).
 
-- `scripts/run-sites.mjs` (behind every `test*` script) runs discover + `playwright test` **once per site** with `SITE=<key>`, so each site gets its own HTML report/test-results, and continues to the next site on failure.
+- `scripts/run-sites.mjs <site...> [args]` (behind every `test*` script) runs discover + `playwright test` **once per site** with `SITE=<key>`, so each site gets its own HTML report/test-results (`sites/<site>/reports/playwright-html`, `sites/<site>/test-results`, which is also where `--last-failed` remembers failures), and continues to the next site on failure. Without `SITE`, `playwright.config.ts` loads only non-legacy sites (`ACTIVE_SITE_KEYS`).
+- Tags: the shared suites tag `@health` / `@navigation`, checkout specs `@checkout`, legacy redirects `@migration`, announced prices `@pricing`. Give new `describe` blocks one of these so the `test:<tag>` scripts pick them up.
+- **Prices are time-boxed:** `COURSE_PRICING` + `PRICING_PHASE` in `sites/course/config.ts` describe one marketing promo phase; `pricing.spec.ts` skips itself after `PRICING_PHASE.end`, and checkout products with `until` (e.g. `essential-plan`) skip after that date. A new phase = update those tables (source: #marketing-announcement). Payment-plan tests only click the plan choice and "Continue to Checkout"; the partner-link case sets the `akasha_aff_aid` cookie instead of visiting `?a_aid=` so no affiliate click is recorded.
 - Specs generate one test per URL **at load time** from `sites/<site>/data/urls.json` (committed), so it must exist before `playwright test`. Discover writes the homepage first, then sorted URLs, so git diffs only show real sitemap changes.
 - One run per site at a time: `core/global-setup.ts` writes `sites/<site>/.qa-run.lock` (PID) for every project in the run; `discover` refuses while that site's lock is alive. Delete a stale lock only if its PID is gone.
 

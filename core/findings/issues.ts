@@ -108,10 +108,6 @@ export const Issues = {
   stripeMissing: {
     severity: 'Critical', category: 'Checkout', title: 'Stripe card fields do not load', expected: 'Stripe Elements iframe present',
   },
-  payNoValidation: {
-    severity: 'High', category: 'Checkout', title: 'Pay button shows no validation on empty form',
-    expected: '"can\'t be blank" errors on required fields',
-  },
   checkoutTitleWrong: {
     severity: 'Low', category: 'Checkout', title: 'Checkout page title shows the wrong course name',
     recommendation: 'Set the <title> per product (affects browser tab, analytics & ad conversion reports).',
@@ -139,6 +135,36 @@ export const Issues = {
     severity: 'Low', category: 'SEO / Sitemap', title: 'Checkout / thank-you page has no noindex meta tag',
     expected: '<meta name="robots" content="noindex">',
     recommendation: 'robots.txt Disallow does not stop indexing of linked URLs; add noindex.',
+  },
+
+  /* ---------------- Pricing (announced promo prices: COURSE_PRICING in sites/course/config.ts) ---------------- */
+  pagePriceMismatch: {
+    severity: 'High', category: 'Pricing', title: 'Sales page does not show the announced price',
+    recommendation: 'Fix the price on the page, or update COURSE_PRICING if the price changed on purpose.',
+  },
+  regularPriceMissing: {
+    severity: 'Low', category: 'Pricing', title: 'Sales page does not show the struck-through regular price',
+    recommendation: 'Show the regular price struck through next to the promo price, as the 300h page and /courses do.',
+  },
+  checkoutPriceMismatch: { severity: 'Critical', category: 'Pricing', title: 'Checkout charges a different amount than announced' },
+  planChoiceLost: {
+    severity: 'High', category: 'Pricing', title: 'Payment plan chosen on the sales page is not offered at checkout',
+    expected: 'Checkout offers the chosen monthly plan',
+    recommendation: 'Send the plan button to a checkout that sells the plan (as Essential does with /checkout?product=essential-plan).',
+  },
+  announcedPlanMissing: {
+    severity: 'Medium', category: 'Pricing', title: 'Announced payment plan is not offered on the site',
+    recommendation: 'Add the plan to the sales page and ThriveCart, or confirm with marketing that it is not offered.',
+  },
+  /** Title is overridden per rule: "Payment plan rule broken: coupon field shown" */
+  planRuleBroken: { severity: 'High', category: 'Pricing', title: 'Payment plan rule broken' },
+  emailOnlyCouponShown: {
+    severity: 'High', category: 'Pricing', title: 'Email-only coupon code is shown on the website',
+    expected: 'Coupon only in emails', recommendation: 'Remove the code from the page: it is meant for email subscribers only.',
+  },
+  samePriceStrikethrough: {
+    severity: 'Low', category: 'Pricing', title: 'Struck-through price equals the current price',
+    expected: 'No struck-through price when there is no discount', recommendation: 'Hide the struck-through price when regular = promo price.',
   },
 
   /* ---------------- Wix store checkout ---------------- */

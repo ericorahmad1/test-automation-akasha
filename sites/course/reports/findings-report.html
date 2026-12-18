@@ -22,21 +22,93 @@ table{width:100%;border-collapse:collapse;font-size:12px;display:block;overflow-
 a{color:var(--low)}code{font-size:12px}
 </style></head><body><main>
 <h1>Laporan Temuan QA — www.akashayogaacademy.com (Next.js, migrated from Wix)</h1>
-<p class="sub">www.akashayogaacademy.com (Next.js, migrated from Wix) · run 2026-12-08 04:58 UTC · 5.74 menit</p>
+<p class="sub">www.akashayogaacademy.com (Next.js, migrated from Wix) · run 2026-12-18 07:41 UTC · 1125.05 menit</p>
 <div class="cards">
-  <div class="card"><b>373</b><span>Test dijalankan</span></div>
-  <div class="card"><b>370</b><span>Lulus</span></div>
-  <div class="card"><b>3</b><span>Gagal</span></div>
-  <div class="card"><b style="color:var(--crit)">0</b><span>Critical</span></div><div class="card"><b style="color:var(--high)">0</b><span>High</span></div><div class="card"><b style="color:var(--med)">2</b><span>Medium</span></div><div class="card"><b style="color:var(--low)">1</b><span>Low</span></div><div class="card"><b style="color:var(--info)">10</b><span>Info</span></div>
+  <div class="card"><b>402</b><span>Test dijalankan</span></div>
+  <div class="card"><b>382</b><span>Lulus</span></div>
+  <div class="card"><b>20</b><span>Gagal</span></div>
+  <div class="card"><b style="color:var(--crit)">0</b><span>Critical</span></div><div class="card"><b style="color:var(--high)">1</b><span>High</span></div><div class="card"><b style="color:var(--med)">4</b><span>Medium</span></div><div class="card"><b style="color:var(--low)">3</b><span>Low</span></div><div class="card"><b style="color:var(--info)">6</b><span>Info</span></div>
 </div>
-<p class="sub">13 temuan unik dari 118 kejadian. Klik baris untuk detail, langkah reproduksi dan screenshot.</p>
+<p class="sub">14 temuan unik dari 71 kejadian. Klik baris untuk detail, langkah reproduksi dan screenshot.</p>
 <div class="filters" id="f">
-  <button class="on" data-f="all">Semua</button><button data-f="Critical">Critical (0)</button><button data-f="High">High (0)</button><button data-f="Medium">Medium (2)</button><button data-f="Low">Low (1)</button><button data-f="Info">Info (10)</button>
+  <button class="on" data-f="all">Semua</button><button data-f="Critical">Critical (0)</button><button data-f="High">High (1)</button><button data-f="Medium">Medium (4)</button><button data-f="Low">Low (3)</button><button data-f="Info">Info (6)</button>
 </div>
+
+<details class="issue" data-sev="High">
+  <summary>
+    <span class="id">AKS-C-001</span>
+    <span class="sev sev-High">High</span>
+    <span class="cat">Pricing</span>
+    <span class="title">Payment plan chosen on the sales page is not offered at checkout</span>
+    <span class="count" title="Halaman terdampak">2 hlm</span>
+  </summary>
+  <div class="body">
+    <dl>
+      <dt>Expected</dt><dd>ThriveCart offers 6x $249.00</dd>
+      <dt>Actual</dt><dd>/checkout?product=premium → Payment information Programs Pay in full $1490.00 One-time payment ($1490.00) Selected Debit or credit card PayPal Total payment 200hr Premium $1,490.00 Total $1,490.00 Have a coupon code? </dd>
+      <dt>Rekomendasi</dt><dd>Send the plan button to a checkout that sells the plan (as Essential does with /checkout?product=essential-plan).</dd>
+      <dt>Langkah</dt><dd><ol><li>Open /200h-premium</li><li>Choose &quot;6-Month Plan&quot;</li><li>Click &quot;Continue to Checkout&quot;</li></ol></dd>
+      <dt>Test</dt><dd><code>course › Pricing: December Phase 2 (New Year, New Calling) › premium: payment plan 6 × US$249 reaches the checkout</code></dd>
+    </dl>
+    <a href="screenshots/AKS-C-001.png" target="_blank"><img class="shot" src="screenshots/AKS-C-001.png" alt="Screenshot AKS-C-001" loading="lazy"></a>
+    <h4>Terjadi di 2 tempat</h4>
+    <table><thead><tr><th>Halaman</th><th>Elemen</th><th>Actual</th></tr></thead><tbody>
+    <tr><td><a href="https://www.akashayogaacademy.com/checkout?product=premium" target="_blank">www.akashayogaacademy.com/checkout?product=premium</a></td><td>—</td><td>/checkout?product=premium → Payment information Programs Pay in full $1490.00 One-time payment ($1490.00) Selected Debit or credit card PayPal Total payment 200hr Premium $1,490.00 Total $1,490.00 Have a coupon code? </td></tr><tr><td><a href="https://www.akashayogaacademy.com/checkout?product=kundalini-india" target="_blank">www.akashayogaacademy.com/checkout?product=kundalini-india</a></td><td>—</td><td>/checkout?product=kundalini-india → Payment information Programs Pay in full Preferred option $1999.00 One-time payment (US$1,999) Selected Debit or credit card PayPal Total payment Kundalini Awakening Retreat, India $1,999.00 Total $1,999.00 Have a coupon code? </td></tr>
+    </tbody></table>
+  </div>
+</details>
 
 <details class="issue" data-sev="Medium">
   <summary>
-    <span class="id">AKS-C-001</span>
+    <span class="id">AKS-C-002</span>
+    <span class="sev sev-Medium">Medium</span>
+    <span class="cat">Migration</span>
+    <span class="title">Old Wix URL no longer lands on its agreed page</span>
+    <span class="count" title="Halaman terdampak">11 hlm</span>
+  </summary>
+  <div class="body">
+    <dl>
+      <dt>Expected</dt><dd>/300h-ytt</dd>
+      <dt>Actual</dt><dd>/300-hour-online-sample-classes</dd>
+      <dt>Rekomendasi</dt><dd>Restore the 301 redirect, or update sites/course/data/legacy-wix-redirects.json if the change is intended.</dd>
+      <dt>Langkah</dt><dd><ol><li>Open /300-hour-online-sample-classes</li></ol></dd>
+      <dt>Test</dt><dd><code>course › Migration: old Wix URLs still land on the right page › /300-hour-online-sample-classes → /300h-ytt</code></dd>
+    </dl>
+    <a href="screenshots/AKS-C-002.png" target="_blank"><img class="shot" src="screenshots/AKS-C-002.png" alt="Screenshot AKS-C-002" loading="lazy"></a>
+    <h4>Terjadi di 11 tempat</h4>
+    <table><thead><tr><th>Halaman</th><th>Elemen</th><th>Actual</th></tr></thead><tbody>
+    <tr><td><a href="https://www.akashayogaacademy.com/300-hour-online-sample-classes" target="_blank">www.akashayogaacademy.com/300-hour-online-sample-classes</a></td><td>—</td><td>/300-hour-online-sample-classes</td></tr><tr><td><a href="https://www.akashayogaacademy.com/80-hour-meditation-sample-classes" target="_blank">www.akashayogaacademy.com/80-hour-meditation-sample-classes</a></td><td>—</td><td>/80-hour-meditation-sample-classes</td></tr><tr><td><a href="https://www.akashayogaacademy.com/80-hr-online-ytt-hatha-pranayama-experience-classes" target="_blank">www.akashayogaacademy.com/80-hr-online-ytt-hatha-pranayama-experience-classes</a></td><td>—</td><td>/80-hr-online-ytt-hatha-pranayama-experience-classes</td></tr><tr><td><a href="https://www.akashayogaacademy.com/80-yin-ytt-sample-classes" target="_blank">www.akashayogaacademy.com/80-yin-ytt-sample-classes</a></td><td>—</td><td>/80-yin-ytt-sample-classes</td></tr><tr><td><a href="https://www.akashayogaacademy.com/design-your-schedule" target="_blank">www.akashayogaacademy.com/design-your-schedule</a></td><td>—</td><td>/design-your-schedule</td></tr><tr><td><a href="https://www.akashayogaacademy.com/design-your-schedule-download" target="_blank">www.akashayogaacademy.com/design-your-schedule-download</a></td><td>—</td><td>/design-your-schedule-download</td></tr><tr><td><a href="https://www.akashayogaacademy.com/design-your-schedule-ytt" target="_blank">www.akashayogaacademy.com/design-your-schedule-ytt</a></td><td>—</td><td>/design-your-schedule-ytt</td></tr><tr><td><a href="https://www.akashayogaacademy.com/download-your-schedule" target="_blank">www.akashayogaacademy.com/download-your-schedule</a></td><td>—</td><td>/download-your-schedule</td></tr><tr><td><a href="https://www.akashayogaacademy.com/ytt-dowload-brochure" target="_blank">www.akashayogaacademy.com/ytt-dowload-brochure</a></td><td>—</td><td>/brochure-200hr-ttc.pdf</td></tr><tr><td><a href="https://www.akashayogaacademy.com/ytt-meet-the-teachers" target="_blank">www.akashayogaacademy.com/ytt-meet-the-teachers</a></td><td>—</td><td>/team</td></tr><tr><td><a href="https://www.akashayogaacademy.com/ytt-testimonials" target="_blank">www.akashayogaacademy.com/ytt-testimonials</a></td><td>—</td><td>/testimonials</td></tr>
+    </tbody></table>
+  </div>
+</details>
+
+<details class="issue" data-sev="Medium">
+  <summary>
+    <span class="id">AKS-C-003</span>
+    <span class="sev sev-Medium">Medium</span>
+    <span class="cat">Pricing</span>
+    <span class="title">Announced payment plan is not offered on the site</span>
+    <span class="count" title="Halaman terdampak">8 hlm</span>
+  </summary>
+  <div class="body">
+    <dl>
+      <dt>Expected</dt><dd>3-Month Plan, US$399 per month</dd>
+      <dt>Actual</dt><dd>No plan option on the sales page</dd>
+      <dt>Rekomendasi</dt><dd>Add the plan to the sales page and ThriveCart, or confirm with marketing that it is not offered.</dd>
+      <dt>Langkah</dt><dd><ol><li>Open /300h-ytt</li></ol></dd>
+      <dt>Test</dt><dd><code>course › Pricing: December Phase 2 (New Year, New Calling) › 300h-ytt: payment plan 3 × US$399 reaches the checkout</code></dd>
+    </dl>
+    <a href="screenshots/AKS-C-003.png" target="_blank"><img class="shot" src="screenshots/AKS-C-003.png" alt="Screenshot AKS-C-003" loading="lazy"></a>
+    <h4>Terjadi di 8 tempat</h4>
+    <table><thead><tr><th>Halaman</th><th>Elemen</th><th>Actual</th></tr></thead><tbody>
+    <tr><td><a href="https://www.akashayogaacademy.com/300h-ytt" target="_blank">www.akashayogaacademy.com/300h-ytt</a></td><td>—</td><td>No plan option on the sales page</td></tr><tr><td><a href="https://www.akashayogaacademy.com/checkout?product=300h-ytt" target="_blank">www.akashayogaacademy.com/checkout?product=300h-ytt</a></td><td>—</td><td>Payment information Programs Pay in full Preferred option $1190.00 One-time payment (US$1,190) Selected Debit or credit card PayPal Total payment 300hr - Advanced Yoga Teacher Training $1,190.00 Total $1,190.00 Have a coupon code? </td></tr><tr><td><a href="https://www.akashayogaacademy.com/80h-yin" target="_blank">www.akashayogaacademy.com/80h-yin</a></td><td>—</td><td>No plan option on the sales page</td></tr><tr><td><a href="https://www.akashayogaacademy.com/checkout?product=80h-yin" target="_blank">www.akashayogaacademy.com/checkout?product=80h-yin</a></td><td>—</td><td>Payment information Programs Pay in full Preferred option $399.00 One-time payment (US$399) Selected Debit or credit card PayPal Total payment 80hr - Online Yin Yoga Teacher Training $399.00 Total $399.00 Have a coupon code? </td></tr><tr><td><a href="https://www.akashayogaacademy.com/80h-meditation" target="_blank">www.akashayogaacademy.com/80h-meditation</a></td><td>—</td><td>No plan option on the sales page</td></tr><tr><td><a href="https://www.akashayogaacademy.com/checkout?product=80h-meditation" target="_blank">www.akashayogaacademy.com/checkout?product=80h-meditation</a></td><td>—</td><td>Payment information Programs Pay in full Preferred option $399.00 One-time payment (US$399) Selected Debit or credit card PayPal Total payment 80hr - Online Meditation Teacher Training $399.00 Total $399.00 Have a coupon code? </td></tr><tr><td><a href="https://www.akashayogaacademy.com/80h-hatha-pranayama" target="_blank">www.akashayogaacademy.com/80h-hatha-pranayama</a></td><td>—</td><td>No plan option on the sales page</td></tr><tr><td><a href="https://www.akashayogaacademy.com/checkout?product=80h-hatha-pranayama" target="_blank">www.akashayogaacademy.com/checkout?product=80h-hatha-pranayama</a></td><td>—</td><td>Payment information Programs Pay in full Preferred option $399.00 One-time payment (US$399) Selected Debit or credit card PayPal Total payment 80hr - Advanced Hatha Pranayama Online TTC $399.00 Total $399.00 Have a coupon code? </td></tr>
+    </tbody></table>
+  </div>
+</details>
+
+<details class="issue" data-sev="Medium">
+  <summary>
+    <span class="id">AKS-C-004</span>
     <span class="sev sev-Medium">Medium</span>
     <span class="cat">Checkout</span>
     <span class="title">Checkout CTA has no product parameter (falls back to 200hr checkout)</span>
@@ -50,7 +122,7 @@ a{color:var(--low)}code{font-size:12px}
       
       <dt>Test</dt><dd><code>course › Page health › /</code></dd>
     </dl>
-    <a href="screenshots/AKS-C-001.png" target="_blank"><img class="shot" src="screenshots/AKS-C-001.png" alt="Screenshot AKS-C-001" loading="lazy"></a>
+    <a href="screenshots/AKS-C-004.png" target="_blank"><img class="shot" src="screenshots/AKS-C-004.png" alt="Screenshot AKS-C-004" loading="lazy"></a>
     <h4>Terjadi di 2 tempat</h4>
     <table><thead><tr><th>Halaman</th><th>Elemen</th><th>Actual</th></tr></thead><tbody>
     <tr><td><a href="https://www.akashayogaacademy.com/" target="_blank">www.akashayogaacademy.com/</a></td><td>&quot;ENROLL NOW&quot; → /checkout</td><td>/checkout</td></tr><tr><td><a href="https://www.akashayogaacademy.com/promo" target="_blank">www.akashayogaacademy.com/promo</a></td><td>&quot;ENROLL NOW&quot; → /checkout</td><td>/checkout</td></tr>
@@ -60,7 +132,7 @@ a{color:var(--low)}code{font-size:12px}
 
 <details class="issue" data-sev="Medium">
   <summary>
-    <span class="id">AKS-C-002</span>
+    <span class="id">AKS-C-005</span>
     <span class="sev sev-Medium">Medium</span>
     <span class="cat">Checkout</span>
     <span class="title">Invalid/missing product silently falls back to the 200hr checkout</span>
@@ -74,7 +146,7 @@ a{color:var(--low)}code{font-size:12px}
       <dt>Langkah</dt><dd><ol><li>Open /checkout?product=this-product-does-not-exist</li></ol></dd>
       <dt>Test</dt><dd><code>course › Course checkout: redirects &amp; negative cases › unknown product does not silently sell the 200hr course</code></dd>
     </dl>
-    <a href="screenshots/AKS-C-002.png" target="_blank"><img class="shot" src="screenshots/AKS-C-002.png" alt="Screenshot AKS-C-002" loading="lazy"></a>
+    <a href="screenshots/AKS-C-005.png" target="_blank"><img class="shot" src="screenshots/AKS-C-005.png" alt="Screenshot AKS-C-005" loading="lazy"></a>
     <h4>Terjadi di 1 tempat</h4>
     <table><thead><tr><th>Halaman</th><th>Elemen</th><th>Actual</th></tr></thead><tbody>
     <tr><td><a href="https://www.akashayogaacademy.com/checkout?product=this-product-does-not-exist" target="_blank">www.akashayogaacademy.com/checkout?product=this-product-does-not-exist</a></td><td>—</td><td>Shows payable checkout: https://akashayogaacademy.thrivecart.com/200hr-ttc/</td></tr>
@@ -84,55 +156,79 @@ a{color:var(--low)}code{font-size:12px}
 
 <details class="issue" data-sev="Low">
   <summary>
-    <span class="id">AKS-C-003</span>
+    <span class="id">AKS-C-006</span>
     <span class="sev sev-Low">Low</span>
     <span class="cat">Migration</span>
     <span class="title">Page still loads images/videos from the old Wix CDN</span>
-    <span class="count" title="Halaman terdampak">84 hlm</span>
+    <span class="count" title="Halaman terdampak">23 hlm</span>
   </summary>
   <div class="body">
     <dl>
       <dt>Expected</dt><dd>All media served from the new site (or its own CDN)</dd>
-      <dt>Actual</dt><dd>47 file(s) from static.wixstatic.com</dd>
+      <dt>Actual</dt><dd>46 file(s) from static.wixstatic.com</dd>
       <dt>Rekomendasi</dt><dd>Move the media off static.wixstatic.com before the Wix plan is cancelled, or these images/videos disappear.</dd>
       
       <dt>Test</dt><dd><code>course › Page health › /200h-essential</code></dd>
     </dl>
     
-    <h4>Terjadi di 84 tempat</h4>
+    <h4>Terjadi di 23 tempat</h4>
     <table><thead><tr><th>Halaman</th><th>Elemen</th><th>Actual</th></tr></thead><tbody>
-    <tr><td><a href="https://www.akashayogaacademy.com/200h-essential" target="_blank">www.akashayogaacademy.com/200h-essential</a></td><td>https://static.wixstatic.com/media/cd7168_977ee408f17b46a29edd503ef69e6617~mv2.png/v1/fill/w_200 | https://static.wixstatic.com/media/cd7168_24994c4ef3af4e9585efa50e9c37c8eb~mv2.png/v1/fill/w_180 | https://static.wixstatic.com/media/cd7168_9eb241be7f554798a0bcec81b234ede0~mv2.webp/v1/fill/w_254</td><td>47 file(s) from static.wixstatic.com</td></tr><tr><td><a href="https://www.akashayogaacademy.com/" target="_blank">www.akashayogaacademy.com/</a></td><td>https://static.wixstatic.com/media/c15a18_16e6f60ed35f4e3fa50fc7552ddca6be~mv2.png/v1/crop/x_0</td><td>1 file(s) from static.wixstatic.com</td></tr><tr><td><a href="https://www.akashayogaacademy.com/200-hour-course-access-extension" target="_blank">www.akashayogaacademy.com/200-hour-course-access-extension</a></td><td>https://static.wixstatic.com/media/c15a18_16e6f60ed35f4e3fa50fc7552ddca6be~mv2.png/v1/crop/x_0</td><td>1 file(s) from static.wixstatic.com</td></tr><tr><td><a href="https://www.akashayogaacademy.com/300-hour-support-extension-program" target="_blank">www.akashayogaacademy.com/300-hour-support-extension-program</a></td><td>https://static.wixstatic.com/media/c15a18_16e6f60ed35f4e3fa50fc7552ddca6be~mv2.png/v1/crop/x_0</td><td>1 file(s) from static.wixstatic.com</td></tr><tr><td><a href="https://www.akashayogaacademy.com/200h-premium" target="_blank">www.akashayogaacademy.com/200h-premium</a></td><td>https://static.wixstatic.com/media/cd7168_7b6164b634b94bbe9829759473e99757~mv2.webp/v1/fill/w_232 | https://static.wixstatic.com/media/c15a18_f12cd7a724664c91ba9269f6d94ffe41~mv2.png/v1/fill/w_200 | https://static.wixstatic.com/media/cd7168_b1d2922fd0ad4e90afe1be8f1cdc36b8~mv2.webp/v1/fill/w_210</td><td>10 file(s) from static.wixstatic.com</td></tr><tr><td><a href="https://www.akashayogaacademy.com/300h-ytt" target="_blank">www.akashayogaacademy.com/300h-ytt</a></td><td>https://static.wixstatic.com/media/cd7168_44c4bbbdd68b48e88b61494a8e8c2d6ff000.jpg/v1/fill/w_828 | https://static.wixstatic.com/media/cd7168_44c4bbbdd68b48e88b61494a8e8c2d6ff000.jpg/v1/fill/w_1920 | https://video.wixstatic.com/video/cd7168_44c4bbbdd68b48e88b61494a8e8c2d6f/720p/mp4/file.mp4</td><td>85 file(s) from static.wixstatic.com, video.wixstatic.com</td></tr><tr><td><a href="https://www.akashayogaacademy.com/80h-hatha-pranayama" target="_blank">www.akashayogaacademy.com/80h-hatha-pranayama</a></td><td>https://static.wixstatic.com/media/cd7168_ac443cf0083b47ce9eed5df7eb1d58ebf000.jpg/v1/fill/w_828 | https://static.wixstatic.com/media/cd7168_ac443cf0083b47ce9eed5df7eb1d58ebf000.jpg/v1/fill/w_1920 | https://video.wixstatic.com/video/cd7168_ac443cf0083b47ce9eed5df7eb1d58eb/720p/mp4/file.mp4</td><td>55 file(s) from static.wixstatic.com, video.wixstatic.com</td></tr><tr><td><a href="https://www.akashayogaacademy.com/300-hr-online-current-students-payment-plan" target="_blank">www.akashayogaacademy.com/300-hr-online-current-students-payment-plan</a></td><td>https://static.wixstatic.com/media/c15a18_16e6f60ed35f4e3fa50fc7552ddca6be~mv2.png/v1/crop/x_0</td><td>1 file(s) from static.wixstatic.com</td></tr><tr><td><a href="https://www.akashayogaacademy.com/80h-yin" target="_blank">www.akashayogaacademy.com/80h-yin</a></td><td>https://static.wixstatic.com/media/cd7168_ac443cf0083b47ce9eed5df7eb1d58ebf000.jpg/v1/fill/w_828 | https://static.wixstatic.com/media/cd7168_ac443cf0083b47ce9eed5df7eb1d58ebf000.jpg/v1/fill/w_1920 | https://video.wixstatic.com/video/cd7168_ac443cf0083b47ce9eed5df7eb1d58eb/720p/mp4/file.mp4</td><td>63 file(s) from static.wixstatic.com, video.wixstatic.com</td></tr><tr><td><a href="https://www.akashayogaacademy.com/ambassador-program" target="_blank">www.akashayogaacademy.com/ambassador-program</a></td><td>https://static.wixstatic.com/media/c15a18_16e6f60ed35f4e3fa50fc7552ddca6be~mv2.png/v1/crop/x_0</td><td>1 file(s) from static.wixstatic.com</td></tr><tr><td><a href="https://www.akashayogaacademy.com/80h-meditation" target="_blank">www.akashayogaacademy.com/80h-meditation</a></td><td>https://static.wixstatic.com/media/cd7168_af049207a34b49a2b8cb8373993ab442f000.jpg/v1/fill/w_828 | https://static.wixstatic.com/media/cd7168_af049207a34b49a2b8cb8373993ab442f000.jpg/v1/fill/w_1920 | https://video.wixstatic.com/video/cd7168_af049207a34b49a2b8cb8373993ab442/720p/mp4/file.mp4</td><td>61 file(s) from static.wixstatic.com, video.wixstatic.com</td></tr><tr><td><a href="https://www.akashayogaacademy.com/asana/bow-pose-dhanurasana" target="_blank">www.akashayogaacademy.com/asana/bow-pose-dhanurasana</a></td><td>https://static.wixstatic.com/media/c15a18_16e6f60ed35f4e3fa50fc7552ddca6be~mv2.png/v1/crop/x_0</td><td>1 file(s) from static.wixstatic.com</td></tr><tr><td><a href="https://www.akashayogaacademy.com/asana/boat-pose-navasana" target="_blank">www.akashayogaacademy.com/asana/boat-pose-navasana</a></td><td>https://static.wixstatic.com/media/c15a18_16e6f60ed35f4e3fa50fc7552ddca6be~mv2.png/v1/crop/x_0</td><td>1 file(s) from static.wixstatic.com</td></tr><tr><td><a href="https://www.akashayogaacademy.com/asana" target="_blank">www.akashayogaacademy.com/asana</a></td><td>https://static.wixstatic.com/media/c15a18_16e6f60ed35f4e3fa50fc7552ddca6be~mv2.png/v1/crop/x_0</td><td>1 file(s) from static.wixstatic.com</td></tr><tr><td><a href="https://www.akashayogaacademy.com/about" target="_blank">www.akashayogaacademy.com/about</a></td><td>https://static.wixstatic.com/media/c15a18_5c73f145ca4842c9a23c2f2d8f6c2080~mv2.jpg/v1/fill/w_1440 | https://static.wixstatic.com/media/c15a18_4b730747833c417abf2f2c1578d0221d~mv2.jpg/v1/fill/w_1440 | https://static.wixstatic.com/media/c15a18_b4a93de758b642d4aa1c1ef2a426f7f2~mv2.png/v1/fill/w_83</td><td>5 file(s) from static.wixstatic.com</td></tr><tr><td><a href="https://www.akashayogaacademy.com/asana/chair-pose-utkatasana" target="_blank">www.akashayogaacademy.com/asana/chair-pose-utkatasana</a></td><td>https://static.wixstatic.com/media/c15a18_16e6f60ed35f4e3fa50fc7552ddca6be~mv2.png/v1/crop/x_0</td><td>1 file(s) from static.wixstatic.com</td></tr><tr><td><a href="https://www.akashayogaacademy.com/asana/bridge-pose-setubandhasana" target="_blank">www.akashayogaacademy.com/asana/bridge-pose-setubandhasana</a></td><td>https://static.wixstatic.com/media/c15a18_16e6f60ed35f4e3fa50fc7552ddca6be~mv2.png/v1/crop/x_0</td><td>1 file(s) from static.wixstatic.com</td></tr><tr><td><a href="https://www.akashayogaacademy.com/asana/cat-pose-marjariasana" target="_blank">www.akashayogaacademy.com/asana/cat-pose-marjariasana</a></td><td>https://static.wixstatic.com/media/c15a18_16e6f60ed35f4e3fa50fc7552ddca6be~mv2.png/v1/crop/x_0</td><td>1 file(s) from static.wixstatic.com</td></tr><tr><td><a href="https://www.akashayogaacademy.com/asana/child-pose-balasana" target="_blank">www.akashayogaacademy.com/asana/child-pose-balasana</a></td><td>https://static.wixstatic.com/media/c15a18_16e6f60ed35f4e3fa50fc7552ddca6be~mv2.png/v1/crop/x_0</td><td>1 file(s) from static.wixstatic.com</td></tr><tr><td><a href="https://www.akashayogaacademy.com/asana/cobra-pose-bhujangasana" target="_blank">www.akashayogaacademy.com/asana/cobra-pose-bhujangasana</a></td><td>https://static.wixstatic.com/media/c15a18_16e6f60ed35f4e3fa50fc7552ddca6be~mv2.png/v1/crop/x_0</td><td>1 file(s) from static.wixstatic.com</td></tr><tr><td><a href="https://www.akashayogaacademy.com/asana/eagle-pose-garudasana" target="_blank">www.akashayogaacademy.com/asana/eagle-pose-garudasana</a></td><td>https://static.wixstatic.com/media/c15a18_16e6f60ed35f4e3fa50fc7552ddca6be~mv2.png/v1/crop/x_0</td><td>1 file(s) from static.wixstatic.com</td></tr><tr><td><a href="https://www.akashayogaacademy.com/asana/corpse-pose-shavasana" target="_blank">www.akashayogaacademy.com/asana/corpse-pose-shavasana</a></td><td>https://static.wixstatic.com/media/c15a18_16e6f60ed35f4e3fa50fc7552ddca6be~mv2.png/v1/crop/x_0</td><td>1 file(s) from static.wixstatic.com</td></tr><tr><td><a href="https://www.akashayogaacademy.com/asana/diamond-pose-vajrasana" target="_blank">www.akashayogaacademy.com/asana/diamond-pose-vajrasana</a></td><td>https://static.wixstatic.com/media/c15a18_16e6f60ed35f4e3fa50fc7552ddca6be~mv2.png/v1/crop/x_0</td><td>1 file(s) from static.wixstatic.com</td></tr><tr><td><a href="https://www.akashayogaacademy.com/asana/extended-side-angle-pose-utthita-parsvakonasana" target="_blank">www.akashayogaacademy.com/asana/extended-side-angle-pose-utthita-parsvakonasana</a></td><td>https://static.wixstatic.com/media/c15a18_16e6f60ed35f4e3fa50fc7552ddca6be~mv2.png/v1/crop/x_0</td><td>1 file(s) from static.wixstatic.com</td></tr><tr><td><a href="https://www.akashayogaacademy.com/asana/fish-pose-matsyasana" target="_blank">www.akashayogaacademy.com/asana/fish-pose-matsyasana</a></td><td>https://static.wixstatic.com/media/c15a18_16e6f60ed35f4e3fa50fc7552ddca6be~mv2.png/v1/crop/x_0</td><td>1 file(s) from static.wixstatic.com</td></tr><tr><td><a href="https://www.akashayogaacademy.com/asana/grasshopper-pose-shalabasana" target="_blank">www.akashayogaacademy.com/asana/grasshopper-pose-shalabasana</a></td><td>https://static.wixstatic.com/media/c15a18_16e6f60ed35f4e3fa50fc7552ddca6be~mv2.png/v1/crop/x_0</td><td>1 file(s) from static.wixstatic.com</td></tr><tr><td><a href="https://www.akashayogaacademy.com/asana/head-to-knee-pose-janushirshasana" target="_blank">www.akashayogaacademy.com/asana/head-to-knee-pose-janushirshasana</a></td><td>https://static.wixstatic.com/media/c15a18_16e6f60ed35f4e3fa50fc7552ddca6be~mv2.png/v1/crop/x_0</td><td>1 file(s) from static.wixstatic.com</td></tr><tr><td><a href="https://www.akashayogaacademy.com/asana/shoulder-stand-sarvangasana" target="_blank">www.akashayogaacademy.com/asana/shoulder-stand-sarvangasana</a></td><td>https://static.wixstatic.com/media/c15a18_16e6f60ed35f4e3fa50fc7552ddca6be~mv2.png/v1/crop/x_0</td><td>1 file(s) from static.wixstatic.com</td></tr><tr><td><a href="https://www.akashayogaacademy.com/asana/mountain-pose-tadasana" target="_blank">www.akashayogaacademy.com/asana/mountain-pose-tadasana</a></td><td>https://static.wixstatic.com/media/c15a18_16e6f60ed35f4e3fa50fc7552ddca6be~mv2.png/v1/crop/x_0</td><td>1 file(s) from static.wixstatic.com</td></tr><tr><td><a href="https://www.akashayogaacademy.com/asana/plow-pose-halasana" target="_blank">www.akashayogaacademy.com/asana/plow-pose-halasana</a></td><td>https://static.wixstatic.com/media/c15a18_16e6f60ed35f4e3fa50fc7552ddca6be~mv2.png/v1/crop/x_0</td><td>1 file(s) from static.wixstatic.com</td></tr><tr><td><a href="https://www.akashayogaacademy.com/asana/sitting-forward-bend-paschimottanasana" target="_blank">www.akashayogaacademy.com/asana/sitting-forward-bend-paschimottanasana</a></td><td>https://static.wixstatic.com/media/c15a18_16e6f60ed35f4e3fa50fc7552ddca6be~mv2.png/v1/crop/x_0</td><td>1 file(s) from static.wixstatic.com</td></tr><tr><td><a href="https://www.akashayogaacademy.com/asana/spinal-twist-pose-ardha-matsyendrasana" target="_blank">www.akashayogaacademy.com/asana/spinal-twist-pose-ardha-matsyendrasana</a></td><td>https://static.wixstatic.com/media/c15a18_16e6f60ed35f4e3fa50fc7552ddca6be~mv2.png/v1/crop/x_0</td><td>1 file(s) from static.wixstatic.com</td></tr><tr><td><a href="https://www.akashayogaacademy.com/asana/standing-forward-bend-padahastasana" target="_blank">www.akashayogaacademy.com/asana/standing-forward-bend-padahastasana</a></td><td>https://static.wixstatic.com/media/c15a18_16e6f60ed35f4e3fa50fc7552ddca6be~mv2.png/v1/crop/x_0</td><td>1 file(s) from static.wixstatic.com</td></tr><tr><td><a href="https://www.akashayogaacademy.com/asana/tree-pose-vrikshasana" target="_blank">www.akashayogaacademy.com/asana/tree-pose-vrikshasana</a></td><td>https://static.wixstatic.com/media/c15a18_16e6f60ed35f4e3fa50fc7552ddca6be~mv2.png/v1/crop/x_0</td><td>1 file(s) from static.wixstatic.com</td></tr><tr><td><a href="https://www.akashayogaacademy.com/asana/triangle-pose-trikonasana" target="_blank">www.akashayogaacademy.com/asana/triangle-pose-trikonasana</a></td><td>https://static.wixstatic.com/media/c15a18_16e6f60ed35f4e3fa50fc7552ddca6be~mv2.png/v1/crop/x_0</td><td>1 file(s) from static.wixstatic.com</td></tr><tr><td><a href="https://www.akashayogaacademy.com/asana/warrior-pose-1-virabhadrasana-1" target="_blank">www.akashayogaacademy.com/asana/warrior-pose-1-virabhadrasana-1</a></td><td>https://static.wixstatic.com/media/c15a18_16e6f60ed35f4e3fa50fc7552ddca6be~mv2.png/v1/crop/x_0</td><td>1 file(s) from static.wixstatic.com</td></tr><tr><td><a href="https://www.akashayogaacademy.com/asana/warrior-pose-ii-virabhadrasana-ii" target="_blank">www.akashayogaacademy.com/asana/warrior-pose-ii-virabhadrasana-ii</a></td><td>https://static.wixstatic.com/media/c15a18_16e6f60ed35f4e3fa50fc7552ddca6be~mv2.png/v1/crop/x_0</td><td>1 file(s) from static.wixstatic.com</td></tr><tr><td><a href="https://www.akashayogaacademy.com/blog/108-sun-salutations-fundraiser-for-mental-health-awareness" target="_blank">www.akashayogaacademy.com/blog/108-sun-salutations-fundraiser-for-mental-health-awareness</a></td><td>https://static.wixstatic.com/media/c15a18_16e6f60ed35f4e3fa50fc7552ddca6be~mv2.png/v1/crop/x_0</td><td>1 file(s) from static.wixstatic.com</td></tr><tr><td><a href="https://www.akashayogaacademy.com/blog" target="_blank">www.akashayogaacademy.com/blog</a></td><td>https://static.wixstatic.com/media/c15a18_16e6f60ed35f4e3fa50fc7552ddca6be~mv2.png/v1/crop/x_0</td><td>1 file(s) from static.wixstatic.com</td></tr><tr><td><a href="https://www.akashayogaacademy.com/blog/berlin-yoga-conference" target="_blank">www.akashayogaacademy.com/blog/berlin-yoga-conference</a></td><td>https://static.wixstatic.com/media/c15a18_16e6f60ed35f4e3fa50fc7552ddca6be~mv2.png/v1/crop/x_0</td><td>1 file(s) from static.wixstatic.com</td></tr><tr><td><a href="https://www.akashayogaacademy.com/blog/chakra-introduction" target="_blank">www.akashayogaacademy.com/blog/chakra-introduction</a></td><td>https://static.wixstatic.com/media/c15a18_16e6f60ed35f4e3fa50fc7552ddca6be~mv2.png/v1/crop/x_0</td><td>1 file(s) from static.wixstatic.com</td></tr><tr><td><a href="https://www.akashayogaacademy.com/blog/epic-yoga-festival-in-marrakech-morocco" target="_blank">www.akashayogaacademy.com/blog/epic-yoga-festival-in-marrakech-morocco</a></td><td>https://static.wixstatic.com/media/c15a18_16e6f60ed35f4e3fa50fc7552ddca6be~mv2.png/v1/crop/x_0</td><td>1 file(s) from static.wixstatic.com</td></tr><tr><td><a href="https://www.akashayogaacademy.com/blog/flow-state-meeting-the-present-moment-in-motion" target="_blank">www.akashayogaacademy.com/blog/flow-state-meeting-the-present-moment-in-motion</a></td><td>https://static.wixstatic.com/media/c15a18_16e6f60ed35f4e3fa50fc7552ddca6be~mv2.png/v1/crop/x_0</td><td>1 file(s) from static.wixstatic.com</td></tr><tr><td><a href="https://www.akashayogaacademy.com/blog/freedom-through-movement-with-bex-tyrer" target="_blank">www.akashayogaacademy.com/blog/freedom-through-movement-with-bex-tyrer</a></td><td>https://static.wixstatic.com/media/c15a18_16e6f60ed35f4e3fa50fc7552ddca6be~mv2.png/v1/crop/x_0</td><td>1 file(s) from static.wixstatic.com</td></tr><tr><td><a href="https://www.akashayogaacademy.com/blog/hatha-vs-vinyasa" target="_blank">www.akashayogaacademy.com/blog/hatha-vs-vinyasa</a></td><td>https://static.wixstatic.com/media/c15a18_16e6f60ed35f4e3fa50fc7552ddca6be~mv2.png/v1/crop/x_0</td><td>1 file(s) from static.wixstatic.com</td></tr><tr><td><a href="https://www.akashayogaacademy.com/blog/holding-space" target="_blank">www.akashayogaacademy.com/blog/holding-space</a></td><td>https://static.wixstatic.com/media/c15a18_16e6f60ed35f4e3fa50fc7552ddca6be~mv2.png/v1/crop/x_0</td><td>1 file(s) from static.wixstatic.com</td></tr><tr><td><a href="https://www.akashayogaacademy.com/blog/how-to-become-a-yoga-teacher" target="_blank">www.akashayogaacademy.com/blog/how-to-become-a-yoga-teacher</a></td><td>https://static.wixstatic.com/media/c15a18_16e6f60ed35f4e3fa50fc7552ddca6be~mv2.png/v1/crop/x_0</td><td>1 file(s) from static.wixstatic.com</td></tr><tr><td><a href="https://www.akashayogaacademy.com/blog/new-year-s-resolutions-determination-vs-surrender" target="_blank">www.akashayogaacademy.com/blog/new-year-s-resolutions-determination-vs-surrender</a></td><td>https://static.wixstatic.com/media/c15a18_16e6f60ed35f4e3fa50fc7552ddca6be~mv2.png/v1/crop/x_0</td><td>1 file(s) from static.wixstatic.com</td></tr><tr><td><a href="https://www.akashayogaacademy.com/blog/the-journey-of-a-yogi-by-jacc-wright" target="_blank">www.akashayogaacademy.com/blog/the-journey-of-a-yogi-by-jacc-wright</a></td><td>https://static.wixstatic.com/media/c15a18_16e6f60ed35f4e3fa50fc7552ddca6be~mv2.png/v1/crop/x_0</td><td>1 file(s) from static.wixstatic.com</td></tr><tr><td><a href="https://www.akashayogaacademy.com/blog/the-journey-of-a-yogini-who-upcycles-tyres" target="_blank">www.akashayogaacademy.com/blog/the-journey-of-a-yogini-who-upcycles-tyres</a></td><td>https://static.wixstatic.com/media/c15a18_16e6f60ed35f4e3fa50fc7552ddca6be~mv2.png/v1/crop/x_0</td><td>1 file(s) from static.wixstatic.com</td></tr><tr><td><a href="https://www.akashayogaacademy.com/blog/ubud-the-perfect-setting-for-a-yoga-teacher-training-in-bali" target="_blank">www.akashayogaacademy.com/blog/ubud-the-perfect-setting-for-a-yoga-teacher-training-in-bali</a></td><td>https://static.wixstatic.com/media/c15a18_16e6f60ed35f4e3fa50fc7552ddca6be~mv2.png/v1/crop/x_0</td><td>1 file(s) from static.wixstatic.com</td></tr><tr><td><a href="https://www.akashayogaacademy.com/blog/we-have-two-available-scholarships-for-our-yoga-alliance-certified-online-teacher-training-in-may" target="_blank">www.akashayogaacademy.com/blog/we-have-two-available-scholarships-for-our-yoga-alliance-certified-online-teacher-training-in-may</a></td><td>https://static.wixstatic.com/media/c15a18_16e6f60ed35f4e3fa50fc7552ddca6be~mv2.png/v1/crop/x_0</td><td>1 file(s) from static.wixstatic.com</td></tr><tr><td><a href="https://www.akashayogaacademy.com/blog/what-is-yin-yoga" target="_blank">www.akashayogaacademy.com/blog/what-is-yin-yoga</a></td><td>https://static.wixstatic.com/media/c15a18_16e6f60ed35f4e3fa50fc7552ddca6be~mv2.png/v1/crop/x_0</td><td>1 file(s) from static.wixstatic.com</td></tr><tr><td><a href="https://www.akashayogaacademy.com/blog/why-becoming-a-yoga-teacher-is-a-smart-career-move" target="_blank">www.akashayogaacademy.com/blog/why-becoming-a-yoga-teacher-is-a-smart-career-move</a></td><td>https://static.wixstatic.com/media/c15a18_16e6f60ed35f4e3fa50fc7552ddca6be~mv2.png/v1/crop/x_0</td><td>1 file(s) from static.wixstatic.com</td></tr><tr><td><a href="https://www.akashayogaacademy.com/blog/yoga-teacher-training-trends-2026" target="_blank">www.akashayogaacademy.com/blog/yoga-teacher-training-trends-2026</a></td><td>https://static.wixstatic.com/media/c15a18_16e6f60ed35f4e3fa50fc7552ddca6be~mv2.png/v1/crop/x_0</td><td>1 file(s) from static.wixstatic.com</td></tr><tr><td><a href="https://www.akashayogaacademy.com/chakra" target="_blank">www.akashayogaacademy.com/chakra</a></td><td>https://static.wixstatic.com/media/c15a18_16e6f60ed35f4e3fa50fc7552ddca6be~mv2.png/v1/crop/x_0</td><td>1 file(s) from static.wixstatic.com</td></tr><tr><td><a href="https://www.akashayogaacademy.com/chakra/crown-chakra-sahasrara" target="_blank">www.akashayogaacademy.com/chakra/crown-chakra-sahasrara</a></td><td>https://static.wixstatic.com/media/c15a18_16e6f60ed35f4e3fa50fc7552ddca6be~mv2.png/v1/crop/x_0</td><td>1 file(s) from static.wixstatic.com</td></tr><tr><td><a href="https://www.akashayogaacademy.com/chakra/heart-chakra-anahata" target="_blank">www.akashayogaacademy.com/chakra/heart-chakra-anahata</a></td><td>https://static.wixstatic.com/media/c15a18_16e6f60ed35f4e3fa50fc7552ddca6be~mv2.png/v1/crop/x_0</td><td>1 file(s) from static.wixstatic.com</td></tr><tr><td><a href="https://www.akashayogaacademy.com/chakra/navel-chakra-manipura" target="_blank">www.akashayogaacademy.com/chakra/navel-chakra-manipura</a></td><td>https://static.wixstatic.com/media/c15a18_16e6f60ed35f4e3fa50fc7552ddca6be~mv2.png/v1/crop/x_0</td><td>1 file(s) from static.wixstatic.com</td></tr><tr><td><a href="https://www.akashayogaacademy.com/chakra/sacral-chakra-swadisthana" target="_blank">www.akashayogaacademy.com/chakra/sacral-chakra-swadisthana</a></td><td>https://static.wixstatic.com/media/c15a18_16e6f60ed35f4e3fa50fc7552ddca6be~mv2.png/v1/crop/x_0</td><td>1 file(s) from static.wixstatic.com</td></tr><tr><td><a href="https://www.akashayogaacademy.com/chakra/root-chakra-muladhara" target="_blank">www.akashayogaacademy.com/chakra/root-chakra-muladhara</a></td><td>https://static.wixstatic.com/media/c15a18_16e6f60ed35f4e3fa50fc7552ddca6be~mv2.png/v1/crop/x_0</td><td>1 file(s) from static.wixstatic.com</td></tr><tr><td><a href="https://www.akashayogaacademy.com/chakra/third-eye-chakra-ajna" target="_blank">www.akashayogaacademy.com/chakra/third-eye-chakra-ajna</a></td><td>https://static.wixstatic.com/media/c15a18_16e6f60ed35f4e3fa50fc7552ddca6be~mv2.png/v1/crop/x_0</td><td>1 file(s) from static.wixstatic.com</td></tr><tr><td><a href="https://www.akashayogaacademy.com/chakra/throat-chakra-vishuddha" target="_blank">www.akashayogaacademy.com/chakra/throat-chakra-vishuddha</a></td><td>https://static.wixstatic.com/media/c15a18_16e6f60ed35f4e3fa50fc7552ddca6be~mv2.png/v1/crop/x_0</td><td>1 file(s) from static.wixstatic.com</td></tr><tr><td><a href="https://www.akashayogaacademy.com/courses" target="_blank">www.akashayogaacademy.com/courses</a></td><td>https://static.wixstatic.com/media/c15a18_5d357dab7cec43c4879c3f12090081ce~mv2.jpg/v1/fill/w_1200 | https://static.wixstatic.com/media/cd7168_eea3bf63d06a4260b9e04f7bc00a255c~mv2.jpeg/v1/fill/w_900 | https://static.wixstatic.com/media/c15a18_16e6f60ed35f4e3fa50fc7552ddca6be~mv2.png/v1/crop/x_0</td><td>3 file(s) from static.wixstatic.com</td></tr><tr><td><a href="https://www.akashayogaacademy.com/contact" target="_blank">www.akashayogaacademy.com/contact</a></td><td>https://static.wixstatic.com/media/c15a18_5c73f145ca4842c9a23c2f2d8f6c2080~mv2.jpg/v1/fill/w_1440 | https://static.wixstatic.com/media/c15a18_b4a93de758b642d4aa1c1ef2a426f7f2~mv2.png/v1/fill/w_83 | https://static.wixstatic.com/media/cd7168_e5d73fcd29c14d10acc5ce74a4365513~mv2.png/v1/fill/w_565</td><td>8 file(s) from static.wixstatic.com</td></tr><tr><td><a href="https://www.akashayogaacademy.com/faq" target="_blank">www.akashayogaacademy.com/faq</a></td><td>https://static.wixstatic.com/media/c15a18_16e6f60ed35f4e3fa50fc7552ddca6be~mv2.png/v1/crop/x_0</td><td>1 file(s) from static.wixstatic.com</td></tr><tr><td><a href="https://www.akashayogaacademy.com/faq/300h-ytt" target="_blank">www.akashayogaacademy.com/faq/300h-ytt</a></td><td>https://static.wixstatic.com/media/c15a18_16e6f60ed35f4e3fa50fc7552ddca6be~mv2.png/v1/crop/x_0</td><td>1 file(s) from static.wixstatic.com</td></tr><tr><td><a href="https://www.akashayogaacademy.com/faq/80h-hatha-pranayama" target="_blank">www.akashayogaacademy.com/faq/80h-hatha-pranayama</a></td><td>https://static.wixstatic.com/media/c15a18_16e6f60ed35f4e3fa50fc7552ddca6be~mv2.png/v1/crop/x_0</td><td>1 file(s) from static.wixstatic.com</td></tr><tr><td><a href="https://www.akashayogaacademy.com/faq/80h-yin" target="_blank">www.akashayogaacademy.com/faq/80h-yin</a></td><td>https://static.wixstatic.com/media/c15a18_16e6f60ed35f4e3fa50fc7552ddca6be~mv2.png/v1/crop/x_0</td><td>1 file(s) from static.wixstatic.com</td></tr><tr><td><a href="https://www.akashayogaacademy.com/gallery" target="_blank">www.akashayogaacademy.com/gallery</a></td><td>https://static.wixstatic.com/media/c15a18_5c73f145ca4842c9a23c2f2d8f6c2080~mv2.jpg/v1/fill/w_1440 | https://static.wixstatic.com/media/c15a18_b4a93de758b642d4aa1c1ef2a426f7f2~mv2.png/v1/fill/w_83 | https://static.wixstatic.com/media/c15a18_60f6949116e54a52880cc7fbda386aa5~mv2.jpg/v1/fit/w_480</td><td>38 file(s) from static.wixstatic.com</td></tr><tr><td><a href="https://www.akashayogaacademy.com/giving-back" target="_blank">www.akashayogaacademy.com/giving-back</a></td><td>https://static.wixstatic.com/media/c15a18_16e6f60ed35f4e3fa50fc7552ddca6be~mv2.png/v1/crop/x_0</td><td>1 file(s) from static.wixstatic.com</td></tr><tr><td><a href="https://www.akashayogaacademy.com/feminine-wisdom" target="_blank">www.akashayogaacademy.com/feminine-wisdom</a></td><td>https://static.wixstatic.com/media/cd7168_da755951681c4df5a4dce2d28aa579cf~mv2.jpg/v1/fill/w_800 | https://static.wixstatic.com/media/cd7168_7b6164b634b94bbe9829759473e99757~mv2.webp/v1/fill/w_232 | https://static.wixstatic.com/media/c15a18_f12cd7a724664c91ba9269f6d94ffe41~mv2.png/v1/fill/w_200</td><td>13 file(s) from static.wixstatic.com</td></tr><tr><td><a href="https://www.akashayogaacademy.com/location" target="_blank">www.akashayogaacademy.com/location</a></td><td>https://static.wixstatic.com/media/c15a18_5c73f145ca4842c9a23c2f2d8f6c2080~mv2.jpg/v1/fill/w_1440 | https://static.wixstatic.com/media/c15a18_b4a93de758b642d4aa1c1ef2a426f7f2~mv2.png/v1/fill/w_83 | https://static.wixstatic.com/media/c15a18_f2cf56887f0b4803a97358cb5ba40771~mv2.jpg/v1/fill/w_1440</td><td>12 file(s) from static.wixstatic.com</td></tr><tr><td><a href="https://www.akashayogaacademy.com/podcast" target="_blank">www.akashayogaacademy.com/podcast</a></td><td>https://static.wixstatic.com/media/c15a18_16e6f60ed35f4e3fa50fc7552ddca6be~mv2.png/v1/crop/x_0</td><td>1 file(s) from static.wixstatic.com</td></tr><tr><td><a href="https://www.akashayogaacademy.com/privacy-policy" target="_blank">www.akashayogaacademy.com/privacy-policy</a></td><td>https://static.wixstatic.com/media/c15a18_16e6f60ed35f4e3fa50fc7552ddca6be~mv2.png/v1/crop/x_0</td><td>1 file(s) from static.wixstatic.com</td></tr><tr><td><a href="https://www.akashayogaacademy.com/reviews" target="_blank">www.akashayogaacademy.com/reviews</a></td><td>https://static.wixstatic.com/media/cd7168_977ee408f17b46a29edd503ef69e6617~mv2.png/v1/fill/w_64 | https://static.wixstatic.com/media/c15a18_16e6f60ed35f4e3fa50fc7552ddca6be~mv2.png/v1/crop/x_0</td><td>2 file(s) from static.wixstatic.com</td></tr><tr><td><a href="https://www.akashayogaacademy.com/kundalini-india" target="_blank">www.akashayogaacademy.com/kundalini-india</a></td><td>https://static.wixstatic.com/media/cd7168_a9ae728b0a474274b2afdea6122d8f7e~mv2.jpg/v1/fill/w_800 | https://static.wixstatic.com/media/cd7168_7b6164b634b94bbe9829759473e99757~mv2.webp/v1/fill/w_232 | https://static.wixstatic.com/media/c15a18_f12cd7a724664c91ba9269f6d94ffe41~mv2.png/v1/fill/w_200</td><td>17 file(s) from static.wixstatic.com</td></tr><tr><td><a href="https://www.akashayogaacademy.com/promo" target="_blank">www.akashayogaacademy.com/promo</a></td><td>https://static.wixstatic.com/media/cd7168_ac443cf0083b47ce9eed5df7eb1d58ebf000.jpg/v1/fill/w_828 | https://static.wixstatic.com/media/cd7168_ac443cf0083b47ce9eed5df7eb1d58ebf000.jpg/v1/fill/w_1920 | https://video.wixstatic.com/video/cd7168_ac443cf0083b47ce9eed5df7eb1d58eb/480p/mp4/file.mp4</td><td>29 file(s) from static.wixstatic.com, video.wixstatic.com</td></tr><tr><td><a href="https://www.akashayogaacademy.com/spiritual-coaching" target="_blank">www.akashayogaacademy.com/spiritual-coaching</a></td><td>https://static.wixstatic.com/media/c15a18_16e6f60ed35f4e3fa50fc7552ddca6be~mv2.png/v1/crop/x_0</td><td>1 file(s) from static.wixstatic.com</td></tr><tr><td><a href="https://www.akashayogaacademy.com/support-extension-program-200hr" target="_blank">www.akashayogaacademy.com/support-extension-program-200hr</a></td><td>https://static.wixstatic.com/media/c15a18_16e6f60ed35f4e3fa50fc7552ddca6be~mv2.png/v1/crop/x_0</td><td>1 file(s) from static.wixstatic.com</td></tr><tr><td><a href="https://www.akashayogaacademy.com/team" target="_blank">www.akashayogaacademy.com/team</a></td><td>https://static.wixstatic.com/media/c15a18_5c73f145ca4842c9a23c2f2d8f6c2080~mv2.jpg/v1/fill/w_1440 | https://static.wixstatic.com/media/cd7168_d1a720c8783742698ef58d4b45c06cd4~mv2.jpg/v1/fill/w_1440 | https://static.wixstatic.com/media/c15a18_b4a93de758b642d4aa1c1ef2a426f7f2~mv2.png/v1/fill/w_106</td><td>17 file(s) from static.wixstatic.com</td></tr><tr><td><a href="https://www.akashayogaacademy.com/testimonials" target="_blank">www.akashayogaacademy.com/testimonials</a></td><td>https://static.wixstatic.com/media/c15a18_5c73f145ca4842c9a23c2f2d8f6c2080~mv2.jpg/v1/fill/w_1440 | https://static.wixstatic.com/media/c15a18_b4a93de758b642d4aa1c1ef2a426f7f2~mv2.png/v1/fill/w_83 | https://static.wixstatic.com/media/c15a18_8fa0b772c88940c48272a4b4bd8b70d1~mv2.png/v1/fill/w_200</td><td>17 file(s) from static.wixstatic.com</td></tr><tr><td><a href="https://www.akashayogaacademy.com/yoga-life-coach" target="_blank">www.akashayogaacademy.com/yoga-life-coach</a></td><td>https://static.wixstatic.com/media/cd7168_ddde6c9718d6411a8701c7729fa8a0d0~mv2.jpg/v1/fill/w_1920 | https://static.wixstatic.com/media/cd7168_9448b8294b484bd5a83a58718a812af2~mv2.png/v1/crop/x_0 | https://static.wixstatic.com/media/cd7168_258e64fb744d4f68936b4804ab32e905~mv2.png/v1/crop/x_401</td><td>14 file(s) from static.wixstatic.com</td></tr><tr><td><a href="https://www.akashayogaacademy.com/ytt-sampleclasses" target="_blank">www.akashayogaacademy.com/ytt-sampleclasses</a></td><td>https://static.wixstatic.com/media/cd7168_74f5ff6294bf4bcbaaf5e4280bb05d7a~mv2.jpg/v1/fill/w_1920 | https://static.wixstatic.com/media/c15a18_fb3356707a75480da337981ce695cfff~mv2.png/v1/fill/w_1920 | https://static.wixstatic.com/media/c15a18_2fe4d256425f482ebf6009d35e40088c~mv2.png/v1/fill/w_310</td><td>4 file(s) from static.wixstatic.com</td></tr>
+    <tr><td><a href="https://www.akashayogaacademy.com/200h-essential" target="_blank">www.akashayogaacademy.com/200h-essential</a></td><td>https://static.wixstatic.com/media/cd7168_977ee408f17b46a29edd503ef69e6617~mv2.png/v1/fill/w_200 | https://static.wixstatic.com/media/cd7168_24994c4ef3af4e9585efa50e9c37c8eb~mv2.png/v1/fill/w_180 | https://static.wixstatic.com/media/cd7168_9eb241be7f554798a0bcec81b234ede0~mv2.webp/v1/fill/w_254</td><td>46 file(s) from static.wixstatic.com</td></tr><tr><td><a href="https://www.akashayogaacademy.com/300-hour-online-sample-classes" target="_blank">www.akashayogaacademy.com/300-hour-online-sample-classes</a></td><td>https://static.wixstatic.com/media/cd7168_74f5ff6294bf4bcbaaf5e4280bb05d7a~mv2.jpg/v1/fill/w_1920 | https://static.wixstatic.com/media/c15a18_fb3356707a75480da337981ce695cfff~mv2.png/v1/fill/w_1920 | https://static.wixstatic.com/media/c15a18_114283012abd4b44a0d5c2ecb3df1204~mv2.png/v1/fit/w_310</td><td>3 file(s) from static.wixstatic.com</td></tr><tr><td><a href="https://www.akashayogaacademy.com/300h-ytt" target="_blank">www.akashayogaacademy.com/300h-ytt</a></td><td>https://static.wixstatic.com/media/cd7168_44c4bbbdd68b48e88b61494a8e8c2d6ff000.jpg/v1/fill/w_828 | https://static.wixstatic.com/media/cd7168_44c4bbbdd68b48e88b61494a8e8c2d6ff000.jpg/v1/fill/w_1920 | https://video.wixstatic.com/video/cd7168_44c4bbbdd68b48e88b61494a8e8c2d6f/720p/mp4/file.mp4</td><td>85 file(s) from static.wixstatic.com, video.wixstatic.com</td></tr><tr><td><a href="https://www.akashayogaacademy.com/80-hr-online-ytt-hatha-pranayama-experience-classes" target="_blank">www.akashayogaacademy.com/80-hr-online-ytt-hatha-pranayama-experience-classes</a></td><td>https://static.wixstatic.com/media/cd7168_74f5ff6294bf4bcbaaf5e4280bb05d7a~mv2.jpg/v1/fill/w_1920 | https://static.wixstatic.com/media/c15a18_fb3356707a75480da337981ce695cfff~mv2.png/v1/fill/w_1920 | https://static.wixstatic.com/media/cd7168_bc603063632f4f1d8bb21b17b922cb81~mv2.png/v1/fit/w_310</td><td>3 file(s) from static.wixstatic.com</td></tr><tr><td><a href="https://www.akashayogaacademy.com/80-hour-meditation-sample-classes" target="_blank">www.akashayogaacademy.com/80-hour-meditation-sample-classes</a></td><td>https://static.wixstatic.com/media/cd7168_0a05ce77a94a4310b9ef008bd9319cbc~mv2.jpg/v1/fill/w_1920 | https://static.wixstatic.com/media/c15a18_fb3356707a75480da337981ce695cfff~mv2.png/v1/fill/w_1920 | https://static.wixstatic.com/media/cd7168_bc603063632f4f1d8bb21b17b922cb81~mv2.png/v1/fit/w_310</td><td>3 file(s) from static.wixstatic.com</td></tr><tr><td><a href="https://www.akashayogaacademy.com/80-yin-ytt-sample-classes" target="_blank">www.akashayogaacademy.com/80-yin-ytt-sample-classes</a></td><td>https://static.wixstatic.com/media/cd7168_da5bf5e333f84e01bef7bdf236890e9f~mv2.jpg/v1/fill/w_1920 | https://static.wixstatic.com/media/c15a18_fb3356707a75480da337981ce695cfff~mv2.png/v1/fill/w_1920 | https://static.wixstatic.com/media/cd7168_bc603063632f4f1d8bb21b17b922cb81~mv2.png/v1/fit/w_310</td><td>3 file(s) from static.wixstatic.com</td></tr><tr><td><a href="https://www.akashayogaacademy.com/80h-hatha-pranayama" target="_blank">www.akashayogaacademy.com/80h-hatha-pranayama</a></td><td>https://static.wixstatic.com/media/cd7168_ac443cf0083b47ce9eed5df7eb1d58ebf000.jpg/v1/fill/w_828 | https://static.wixstatic.com/media/cd7168_ac443cf0083b47ce9eed5df7eb1d58ebf000.jpg/v1/fill/w_1920 | https://video.wixstatic.com/video/cd7168_ac443cf0083b47ce9eed5df7eb1d58eb/720p/mp4/file.mp4</td><td>54 file(s) from static.wixstatic.com, video.wixstatic.com</td></tr><tr><td><a href="https://www.akashayogaacademy.com/80h-meditation" target="_blank">www.akashayogaacademy.com/80h-meditation</a></td><td>https://static.wixstatic.com/media/cd7168_af049207a34b49a2b8cb8373993ab442f000.jpg/v1/fill/w_828 | https://static.wixstatic.com/media/cd7168_af049207a34b49a2b8cb8373993ab442f000.jpg/v1/fill/w_1920 | https://video.wixstatic.com/video/cd7168_af049207a34b49a2b8cb8373993ab442/720p/mp4/file.mp4</td><td>60 file(s) from static.wixstatic.com, video.wixstatic.com</td></tr><tr><td><a href="https://www.akashayogaacademy.com/80h-yin" target="_blank">www.akashayogaacademy.com/80h-yin</a></td><td>https://static.wixstatic.com/media/cd7168_ac443cf0083b47ce9eed5df7eb1d58ebf000.jpg/v1/fill/w_828 | https://static.wixstatic.com/media/cd7168_ac443cf0083b47ce9eed5df7eb1d58ebf000.jpg/v1/fill/w_1920 | https://video.wixstatic.com/video/cd7168_ac443cf0083b47ce9eed5df7eb1d58eb/720p/mp4/file.mp4</td><td>62 file(s) from static.wixstatic.com, video.wixstatic.com</td></tr><tr><td><a href="https://www.akashayogaacademy.com/about" target="_blank">www.akashayogaacademy.com/about</a></td><td>https://static.wixstatic.com/media/c15a18_5c73f145ca4842c9a23c2f2d8f6c2080~mv2.jpg/v1/fill/w_1440 | https://static.wixstatic.com/media/c15a18_4b730747833c417abf2f2c1578d0221d~mv2.jpg/v1/fill/w_1440 | https://static.wixstatic.com/media/c15a18_b4a93de758b642d4aa1c1ef2a426f7f2~mv2.png/v1/fill/w_83</td><td>4 file(s) from static.wixstatic.com</td></tr><tr><td><a href="https://www.akashayogaacademy.com/contact" target="_blank">www.akashayogaacademy.com/contact</a></td><td>https://static.wixstatic.com/media/c15a18_5c73f145ca4842c9a23c2f2d8f6c2080~mv2.jpg/v1/fill/w_1440 | https://static.wixstatic.com/media/c15a18_b4a93de758b642d4aa1c1ef2a426f7f2~mv2.png/v1/fill/w_83 | https://static.wixstatic.com/media/cd7168_e5d73fcd29c14d10acc5ce74a4365513~mv2.png/v1/fill/w_565</td><td>7 file(s) from static.wixstatic.com</td></tr><tr><td><a href="https://www.akashayogaacademy.com/courses" target="_blank">www.akashayogaacademy.com/courses</a></td><td>https://static.wixstatic.com/media/c15a18_5d357dab7cec43c4879c3f12090081ce~mv2.jpg/v1/fill/w_1200 | https://static.wixstatic.com/media/cd7168_eea3bf63d06a4260b9e04f7bc00a255c~mv2.jpeg/v1/fill/w_900</td><td>2 file(s) from static.wixstatic.com</td></tr><tr><td><a href="https://www.akashayogaacademy.com/gallery" target="_blank">www.akashayogaacademy.com/gallery</a></td><td>https://static.wixstatic.com/media/c15a18_5c73f145ca4842c9a23c2f2d8f6c2080~mv2.jpg/v1/fill/w_1440 | https://static.wixstatic.com/media/c15a18_b4a93de758b642d4aa1c1ef2a426f7f2~mv2.png/v1/fill/w_83 | https://static.wixstatic.com/media/c15a18_60f6949116e54a52880cc7fbda386aa5~mv2.jpg/v1/fit/w_480</td><td>37 file(s) from static.wixstatic.com</td></tr><tr><td><a href="https://www.akashayogaacademy.com/feminine-wisdom" target="_blank">www.akashayogaacademy.com/feminine-wisdom</a></td><td>https://static.wixstatic.com/media/cd7168_da755951681c4df5a4dce2d28aa579cf~mv2.jpg/v1/fill/w_800 | https://static.wixstatic.com/media/cd7168_7b6164b634b94bbe9829759473e99757~mv2.webp/v1/fill/w_232 | https://static.wixstatic.com/media/c15a18_f12cd7a724664c91ba9269f6d94ffe41~mv2.png/v1/fill/w_200</td><td>12 file(s) from static.wixstatic.com</td></tr><tr><td><a href="https://www.akashayogaacademy.com/location" target="_blank">www.akashayogaacademy.com/location</a></td><td>https://static.wixstatic.com/media/c15a18_5c73f145ca4842c9a23c2f2d8f6c2080~mv2.jpg/v1/fill/w_1440 | https://static.wixstatic.com/media/c15a18_b4a93de758b642d4aa1c1ef2a426f7f2~mv2.png/v1/fill/w_83 | https://static.wixstatic.com/media/c15a18_f2cf56887f0b4803a97358cb5ba40771~mv2.jpg/v1/fill/w_1440</td><td>11 file(s) from static.wixstatic.com</td></tr><tr><td><a href="https://www.akashayogaacademy.com/promo" target="_blank">www.akashayogaacademy.com/promo</a></td><td>https://static.wixstatic.com/media/cd7168_ac443cf0083b47ce9eed5df7eb1d58ebf000.jpg/v1/fill/w_828 | https://static.wixstatic.com/media/cd7168_ac443cf0083b47ce9eed5df7eb1d58ebf000.jpg/v1/fill/w_1920 | https://video.wixstatic.com/video/cd7168_ac443cf0083b47ce9eed5df7eb1d58eb/480p/mp4/file.mp4</td><td>28 file(s) from static.wixstatic.com, video.wixstatic.com</td></tr><tr><td><a href="https://www.akashayogaacademy.com/kundalini-india" target="_blank">www.akashayogaacademy.com/kundalini-india</a></td><td>https://static.wixstatic.com/media/cd7168_a9ae728b0a474274b2afdea6122d8f7e~mv2.jpg/v1/fill/w_800 | https://static.wixstatic.com/media/cd7168_7b6164b634b94bbe9829759473e99757~mv2.webp/v1/fill/w_232 | https://static.wixstatic.com/media/c15a18_f12cd7a724664c91ba9269f6d94ffe41~mv2.png/v1/fill/w_200</td><td>16 file(s) from static.wixstatic.com</td></tr><tr><td><a href="https://www.akashayogaacademy.com/reviews" target="_blank">www.akashayogaacademy.com/reviews</a></td><td>https://static.wixstatic.com/media/cd7168_977ee408f17b46a29edd503ef69e6617~mv2.png/v1/fill/w_64</td><td>1 file(s) from static.wixstatic.com</td></tr><tr><td><a href="https://www.akashayogaacademy.com/team" target="_blank">www.akashayogaacademy.com/team</a></td><td>https://static.wixstatic.com/media/c15a18_5c73f145ca4842c9a23c2f2d8f6c2080~mv2.jpg/v1/fill/w_1440 | https://static.wixstatic.com/media/cd7168_d1a720c8783742698ef58d4b45c06cd4~mv2.jpg/v1/fill/w_1440 | https://static.wixstatic.com/media/c15a18_b4a93de758b642d4aa1c1ef2a426f7f2~mv2.png/v1/fill/w_106</td><td>16 file(s) from static.wixstatic.com</td></tr><tr><td><a href="https://www.akashayogaacademy.com/yoga-life-coach" target="_blank">www.akashayogaacademy.com/yoga-life-coach</a></td><td>https://static.wixstatic.com/media/cd7168_ddde6c9718d6411a8701c7729fa8a0d0~mv2.jpg/v1/fill/w_1920 | https://static.wixstatic.com/media/cd7168_9448b8294b484bd5a83a58718a812af2~mv2.png/v1/crop/x_0 | https://static.wixstatic.com/media/cd7168_258e64fb744d4f68936b4804ab32e905~mv2.png/v1/crop/x_401</td><td>13 file(s) from static.wixstatic.com</td></tr><tr><td><a href="https://www.akashayogaacademy.com/ytt-sampleclasses" target="_blank">www.akashayogaacademy.com/ytt-sampleclasses</a></td><td>https://static.wixstatic.com/media/cd7168_74f5ff6294bf4bcbaaf5e4280bb05d7a~mv2.jpg/v1/fill/w_1920 | https://static.wixstatic.com/media/c15a18_fb3356707a75480da337981ce695cfff~mv2.png/v1/fill/w_1920 | https://static.wixstatic.com/media/c15a18_2fe4d256425f482ebf6009d35e40088c~mv2.png/v1/fill/w_310</td><td>3 file(s) from static.wixstatic.com</td></tr><tr><td><a href="https://www.akashayogaacademy.com/testimonials" target="_blank">www.akashayogaacademy.com/testimonials</a></td><td>https://static.wixstatic.com/media/c15a18_5c73f145ca4842c9a23c2f2d8f6c2080~mv2.jpg/v1/fill/w_1440 | https://static.wixstatic.com/media/c15a18_b4a93de758b642d4aa1c1ef2a426f7f2~mv2.png/v1/fill/w_83 | https://static.wixstatic.com/media/c15a18_8fa0b772c88940c48272a4b4bd8b70d1~mv2.png/v1/fill/w_200</td><td>16 file(s) from static.wixstatic.com</td></tr><tr><td><a href="https://www.akashayogaacademy.com/200h-premium" target="_blank">www.akashayogaacademy.com/200h-premium</a></td><td>https://static.wixstatic.com/media/cd7168_7b6164b634b94bbe9829759473e99757~mv2.webp/v1/fill/w_232 | https://static.wixstatic.com/media/c15a18_f12cd7a724664c91ba9269f6d94ffe41~mv2.png/v1/fill/w_200 | https://static.wixstatic.com/media/cd7168_b1d2922fd0ad4e90afe1be8f1cdc36b8~mv2.webp/v1/fill/w_210</td><td>9 file(s) from static.wixstatic.com</td></tr>
     </tbody></table>
   </div>
 </details>
 
-<details class="issue" data-sev="Info">
+<details class="issue" data-sev="Low">
   <summary>
-    <span class="id">AKS-C-004</span>
-    <span class="sev sev-Info">Info</span>
-    <span class="cat">JavaScript error</span>
-    <span class="title">Uncaught JS error (third-party) on checkout: Cannot read properties of undefined (reading &#39;product&#39;)</span>
-    <span class="count" title="Halaman terdampak">10 hlm</span>
+    <span class="id">AKS-C-007</span>
+    <span class="sev sev-Low">Low</span>
+    <span class="cat">Pricing</span>
+    <span class="title">Struck-through price equals the current price</span>
+    <span class="count" title="Halaman terdampak">3 hlm</span>
   </summary>
   <div class="body">
     <dl>
-      <dt>Expected</dt><dd>No uncaught exceptions</dd>
-      <dt>Actual</dt><dd>Cannot read properties of undefined (reading &#39;product&#39;)</dd>
-      <dt>Rekomendasi</dt><dd>Not caused by this site. Report it to the vendor; remove the entry in KNOWN_THIRD_PARTY_PAGE_ERRORS once fixed.</dd>
+      <dt>Expected</dt><dd>No struck-through price when there is no discount</dd>
+      <dt>Actual</dt><dd>&quot;US$1490&quot; struck through, then &quot;US$1490&quot;</dd>
+      <dt>Rekomendasi</dt><dd>Hide the struck-through price when regular = promo price.</dd>
       
-      <dt>Test</dt><dd><code>course › Course checkout: each product loads the right ThriveCart form › checkout?product=premium</code></dd>
+      <dt>Test</dt><dd><code>course › Pricing: December Phase 2 (New Year, New Calling) › /courses: no struck-through price equal to the current price</code></dd>
     </dl>
     
-    <h4>Terjadi di 10 tempat</h4>
+    <h4>Terjadi di 5 tempat</h4>
     <table><thead><tr><th>Halaman</th><th>Elemen</th><th>Actual</th></tr></thead><tbody>
-    <tr><td><a href="https://www.akashayogaacademy.com/checkout?product=premium" target="_blank">www.akashayogaacademy.com/checkout?product=premium</a></td><td>—</td><td>Cannot read properties of undefined (reading &#39;product&#39;)</td></tr><tr><td><a href="https://www.akashayogaacademy.com/checkout?product=200h-premium" target="_blank">www.akashayogaacademy.com/checkout?product=200h-premium</a></td><td>—</td><td>Cannot read properties of undefined (reading &#39;product&#39;)</td></tr><tr><td><a href="https://www.akashayogaacademy.com/checkout?product=essential" target="_blank">www.akashayogaacademy.com/checkout?product=essential</a></td><td>—</td><td>Cannot read properties of undefined (reading &#39;product&#39;)</td></tr><tr><td><a href="https://www.akashayogaacademy.com/checkout?product=200h-essential" target="_blank">www.akashayogaacademy.com/checkout?product=200h-essential</a></td><td>—</td><td>Cannot read properties of undefined (reading &#39;product&#39;)</td></tr><tr><td><a href="https://www.akashayogaacademy.com/checkout?product=80h-yin" target="_blank">www.akashayogaacademy.com/checkout?product=80h-yin</a></td><td>—</td><td>Cannot read properties of undefined (reading &#39;product&#39;)</td></tr><tr><td><a href="https://www.akashayogaacademy.com/checkout?product=80h-hatha-pranayama" target="_blank">www.akashayogaacademy.com/checkout?product=80h-hatha-pranayama</a></td><td>—</td><td>Cannot read properties of undefined (reading &#39;product&#39;)</td></tr><tr><td><a href="https://www.akashayogaacademy.com/checkout?product=80h-meditation" target="_blank">www.akashayogaacademy.com/checkout?product=80h-meditation</a></td><td>—</td><td>Cannot read properties of undefined (reading &#39;product&#39;)</td></tr><tr><td><a href="https://www.akashayogaacademy.com/checkout?product=kundalini-india" target="_blank">www.akashayogaacademy.com/checkout?product=kundalini-india</a></td><td>—</td><td>Cannot read properties of undefined (reading &#39;product&#39;)</td></tr><tr><td><a href="https://www.akashayogaacademy.com/checkout?product=300h-ytt" target="_blank">www.akashayogaacademy.com/checkout?product=300h-ytt</a></td><td>—</td><td>Cannot read properties of undefined (reading &#39;product&#39;)</td></tr><tr><td><a href="https://www.akashayogaacademy.com/checkout?product=feminine-wisdom" target="_blank">www.akashayogaacademy.com/checkout?product=feminine-wisdom</a></td><td>—</td><td>Cannot read properties of undefined (reading &#39;product&#39;)</td></tr>
+    <tr><td><a href="https://www.akashayogaacademy.com/courses" target="_blank">www.akashayogaacademy.com/courses</a></td><td>US$1490 (struck) US$1490</td><td>&quot;US$1490&quot; struck through, then &quot;US$1490&quot;</td></tr><tr><td><a href="https://www.akashayogaacademy.com/courses" target="_blank">www.akashayogaacademy.com/courses</a></td><td>US$229 (struck) US$229</td><td>&quot;US$229&quot; struck through, then &quot;US$229&quot;</td></tr><tr><td><a href="https://www.akashayogaacademy.com/courses" target="_blank">www.akashayogaacademy.com/courses</a></td><td>US$1999 (struck) US$1999</td><td>&quot;US$1999&quot; struck through, then &quot;US$1999&quot;</td></tr><tr><td><a href="https://www.akashayogaacademy.com/kundalini-india" target="_blank">www.akashayogaacademy.com/kundalini-india</a></td><td>US$1999 (struck) US$1999</td><td>&quot;US$1999&quot; struck through, then &quot;US$1999&quot;</td></tr><tr><td><a href="https://www.akashayogaacademy.com/feminine-wisdom" target="_blank">www.akashayogaacademy.com/feminine-wisdom</a></td><td>US$229 (struck) US$229</td><td>&quot;US$229&quot; struck through, then &quot;US$229&quot;</td></tr>
+    </tbody></table>
+  </div>
+</details>
+
+<details class="issue" data-sev="Low">
+  <summary>
+    <span class="id">AKS-C-008</span>
+    <span class="sev sev-Low">Low</span>
+    <span class="cat">Pricing</span>
+    <span class="title">Sales page does not show the struck-through regular price</span>
+    <span class="count" title="Halaman terdampak">3 hlm</span>
+  </summary>
+  <div class="body">
+    <dl>
+      <dt>Expected</dt><dd>US$600 struck through next to US$399</dd>
+      <dt>Actual</dt><dd>Struck-through prices: (none)</dd>
+      <dt>Rekomendasi</dt><dd>Show the regular price struck through next to the promo price, as the 300h page and /courses do.</dd>
+      <dt>Langkah</dt><dd><ol><li>Open /80h-yin</li></ol></dd>
+      <dt>Test</dt><dd><code>course › Pricing: December Phase 2 (New Year, New Calling) › 80h-yin: /80h-yin and checkout show US$399</code></dd>
+    </dl>
+    
+    <h4>Terjadi di 3 tempat</h4>
+    <table><thead><tr><th>Halaman</th><th>Elemen</th><th>Actual</th></tr></thead><tbody>
+    <tr><td><a href="https://www.akashayogaacademy.com/80h-yin" target="_blank">www.akashayogaacademy.com/80h-yin</a></td><td>—</td><td>Struck-through prices: (none)</td></tr><tr><td><a href="https://www.akashayogaacademy.com/80h-meditation" target="_blank">www.akashayogaacademy.com/80h-meditation</a></td><td>—</td><td>Struck-through prices: (none)</td></tr><tr><td><a href="https://www.akashayogaacademy.com/80h-hatha-pranayama" target="_blank">www.akashayogaacademy.com/80h-hatha-pranayama</a></td><td>—</td><td>Struck-through prices: (none)</td></tr>
     </tbody></table>
   </div>
 </details>
 
 <details class="issue" data-sev="Info">
   <summary>
-    <span class="id">AKS-C-005</span>
+    <span class="id">AKS-C-009</span>
     <span class="sev sev-Info">Info</span>
     <span class="cat">Console error</span>
     <span class="title">Console error: [Report Only] Refused to load the script &#39;https://editor-cdn.thrivecart.com/…&#39; because it violates the following Content Security Policy directive: &quot;script-src </span>
@@ -144,43 +240,19 @@ a{color:var(--low)}code{font-size:12px}
       <dt>Actual</dt><dd>[Report Only] Refused to load the script &#39;https://editor-cdn.thrivecart.com/…&#39; because it violates the following Content Security Policy directive: &quot;script-src </dd>
       
       
-      <dt>Test</dt><dd><code>course › Page health › /200h-premium</code></dd>
+      <dt>Test</dt><dd><code>course › Page health › /feminine-wisdom</code></dd>
     </dl>
     
     <h4>Terjadi di 3 tempat</h4>
     <table><thead><tr><th>Halaman</th><th>Elemen</th><th>Actual</th></tr></thead><tbody>
-    <tr><td><a href="https://www.akashayogaacademy.com/200h-premium" target="_blank">www.akashayogaacademy.com/200h-premium</a></td><td>—</td><td>[Report Only] Refused to load the script &#39;https://editor-cdn.thrivecart.com/…&#39; because it violates the following Content Security Policy directive: &quot;script-src </td></tr><tr><td><a href="https://www.akashayogaacademy.com/feminine-wisdom" target="_blank">www.akashayogaacademy.com/feminine-wisdom</a></td><td>—</td><td>[Report Only] Refused to load the script &#39;https://editor-cdn.thrivecart.com/…&#39; because it violates the following Content Security Policy directive: &quot;script-src </td></tr><tr><td><a href="https://www.akashayogaacademy.com/kundalini-india" target="_blank">www.akashayogaacademy.com/kundalini-india</a></td><td>—</td><td>[Report Only] Refused to load the script &#39;https://editor-cdn.thrivecart.com/…&#39; because it violates the following Content Security Policy directive: &quot;script-src </td></tr>
+    <tr><td><a href="https://www.akashayogaacademy.com/feminine-wisdom" target="_blank">www.akashayogaacademy.com/feminine-wisdom</a></td><td>—</td><td>[Report Only] Refused to load the script &#39;https://editor-cdn.thrivecart.com/…&#39; because it violates the following Content Security Policy directive: &quot;script-src </td></tr><tr><td><a href="https://www.akashayogaacademy.com/kundalini-india" target="_blank">www.akashayogaacademy.com/kundalini-india</a></td><td>—</td><td>[Report Only] Refused to load the script &#39;https://editor-cdn.thrivecart.com/…&#39; because it violates the following Content Security Policy directive: &quot;script-src </td></tr><tr><td><a href="https://www.akashayogaacademy.com/200h-premium" target="_blank">www.akashayogaacademy.com/200h-premium</a></td><td>—</td><td>[Report Only] Refused to load the script &#39;https://editor-cdn.thrivecart.com/…&#39; because it violates the following Content Security Policy directive: &quot;script-src </td></tr>
     </tbody></table>
   </div>
 </details>
 
 <details class="issue" data-sev="Info">
   <summary>
-    <span class="id">AKS-C-006</span>
-    <span class="sev sev-Info">Info</span>
-    <span class="cat">Console error</span>
-    <span class="title">Console error: [Report Only] Refused to load the script &#39;https://cdn.convertri.com/…&#39; because it violates the following Content Security Policy directive: &quot;script-src &#39;self&#39; &#39;</span>
-    <span class="count" title="Halaman terdampak">3 hlm</span>
-  </summary>
-  <div class="body">
-    <dl>
-      <dt>Expected</dt><dd>Clean console</dd>
-      <dt>Actual</dt><dd>[Report Only] Refused to load the script &#39;https://cdn.convertri.com/…&#39; because it violates the following Content Security Policy directive: &quot;script-src &#39;self&#39; &#39;</dd>
-      
-      
-      <dt>Test</dt><dd><code>course › Page health › /200h-premium</code></dd>
-    </dl>
-    
-    <h4>Terjadi di 3 tempat</h4>
-    <table><thead><tr><th>Halaman</th><th>Elemen</th><th>Actual</th></tr></thead><tbody>
-    <tr><td><a href="https://www.akashayogaacademy.com/200h-premium" target="_blank">www.akashayogaacademy.com/200h-premium</a></td><td>—</td><td>[Report Only] Refused to load the script &#39;https://cdn.convertri.com/…&#39; because it violates the following Content Security Policy directive: &quot;script-src &#39;self&#39; &#39;</td></tr><tr><td><a href="https://www.akashayogaacademy.com/feminine-wisdom" target="_blank">www.akashayogaacademy.com/feminine-wisdom</a></td><td>—</td><td>[Report Only] Refused to load the script &#39;https://cdn.convertri.com/…&#39; because it violates the following Content Security Policy directive: &quot;script-src &#39;self&#39; &#39;</td></tr><tr><td><a href="https://www.akashayogaacademy.com/kundalini-india" target="_blank">www.akashayogaacademy.com/kundalini-india</a></td><td>—</td><td>[Report Only] Refused to load the script &#39;https://cdn.convertri.com/…&#39; because it violates the following Content Security Policy directive: &quot;script-src &#39;self&#39; &#39;</td></tr>
-    </tbody></table>
-  </div>
-</details>
-
-<details class="issue" data-sev="Info">
-  <summary>
-    <span class="id">AKS-C-007</span>
+    <span class="id">AKS-C-010</span>
     <span class="sev sev-Info">Info</span>
     <span class="cat">Console error</span>
     <span class="title">Console error: [Report Only] Refused to load the font &#39;https://cdn.convertri.com/…&#39; because it violates the following Content Security Policy directive: &quot;font-src &#39;self&#39; https</span>
@@ -192,19 +264,43 @@ a{color:var(--low)}code{font-size:12px}
       <dt>Actual</dt><dd>[Report Only] Refused to load the font &#39;https://cdn.convertri.com/…&#39; because it violates the following Content Security Policy directive: &quot;font-src &#39;self&#39; https</dd>
       
       
-      <dt>Test</dt><dd><code>course › Page health › /200h-premium</code></dd>
+      <dt>Test</dt><dd><code>course › Page health › /feminine-wisdom</code></dd>
     </dl>
     
     <h4>Terjadi di 3 tempat</h4>
     <table><thead><tr><th>Halaman</th><th>Elemen</th><th>Actual</th></tr></thead><tbody>
-    <tr><td><a href="https://www.akashayogaacademy.com/200h-premium" target="_blank">www.akashayogaacademy.com/200h-premium</a></td><td>—</td><td>[Report Only] Refused to load the font &#39;https://cdn.convertri.com/…&#39; because it violates the following Content Security Policy directive: &quot;font-src &#39;self&#39; https</td></tr><tr><td><a href="https://www.akashayogaacademy.com/feminine-wisdom" target="_blank">www.akashayogaacademy.com/feminine-wisdom</a></td><td>—</td><td>[Report Only] Refused to load the font &#39;https://cdn.convertri.com/…&#39; because it violates the following Content Security Policy directive: &quot;font-src &#39;self&#39; https</td></tr><tr><td><a href="https://www.akashayogaacademy.com/kundalini-india" target="_blank">www.akashayogaacademy.com/kundalini-india</a></td><td>—</td><td>[Report Only] Refused to load the font &#39;https://cdn.convertri.com/…&#39; because it violates the following Content Security Policy directive: &quot;font-src &#39;self&#39; https</td></tr>
+    <tr><td><a href="https://www.akashayogaacademy.com/feminine-wisdom" target="_blank">www.akashayogaacademy.com/feminine-wisdom</a></td><td>—</td><td>[Report Only] Refused to load the font &#39;https://cdn.convertri.com/…&#39; because it violates the following Content Security Policy directive: &quot;font-src &#39;self&#39; https</td></tr><tr><td><a href="https://www.akashayogaacademy.com/kundalini-india" target="_blank">www.akashayogaacademy.com/kundalini-india</a></td><td>—</td><td>[Report Only] Refused to load the font &#39;https://cdn.convertri.com/…&#39; because it violates the following Content Security Policy directive: &quot;font-src &#39;self&#39; https</td></tr><tr><td><a href="https://www.akashayogaacademy.com/200h-premium" target="_blank">www.akashayogaacademy.com/200h-premium</a></td><td>—</td><td>[Report Only] Refused to load the font &#39;https://cdn.convertri.com/…&#39; because it violates the following Content Security Policy directive: &quot;font-src &#39;self&#39; https</td></tr>
     </tbody></table>
   </div>
 </details>
 
 <details class="issue" data-sev="Info">
   <summary>
-    <span class="id">AKS-C-008</span>
+    <span class="id">AKS-C-011</span>
+    <span class="sev sev-Info">Info</span>
+    <span class="cat">Console error</span>
+    <span class="title">Console error: [Report Only] Refused to load the script &#39;https://cdn.convertri.com/…&#39; because it violates the following Content Security Policy directive: &quot;script-src &#39;self&#39; &#39;</span>
+    <span class="count" title="Halaman terdampak">3 hlm</span>
+  </summary>
+  <div class="body">
+    <dl>
+      <dt>Expected</dt><dd>Clean console</dd>
+      <dt>Actual</dt><dd>[Report Only] Refused to load the script &#39;https://cdn.convertri.com/…&#39; because it violates the following Content Security Policy directive: &quot;script-src &#39;self&#39; &#39;</dd>
+      
+      
+      <dt>Test</dt><dd><code>course › Page health › /feminine-wisdom</code></dd>
+    </dl>
+    
+    <h4>Terjadi di 3 tempat</h4>
+    <table><thead><tr><th>Halaman</th><th>Elemen</th><th>Actual</th></tr></thead><tbody>
+    <tr><td><a href="https://www.akashayogaacademy.com/feminine-wisdom" target="_blank">www.akashayogaacademy.com/feminine-wisdom</a></td><td>—</td><td>[Report Only] Refused to load the script &#39;https://cdn.convertri.com/…&#39; because it violates the following Content Security Policy directive: &quot;script-src &#39;self&#39; &#39;</td></tr><tr><td><a href="https://www.akashayogaacademy.com/kundalini-india" target="_blank">www.akashayogaacademy.com/kundalini-india</a></td><td>—</td><td>[Report Only] Refused to load the script &#39;https://cdn.convertri.com/…&#39; because it violates the following Content Security Policy directive: &quot;script-src &#39;self&#39; &#39;</td></tr><tr><td><a href="https://www.akashayogaacademy.com/200h-premium" target="_blank">www.akashayogaacademy.com/200h-premium</a></td><td>—</td><td>[Report Only] Refused to load the script &#39;https://cdn.convertri.com/…&#39; because it violates the following Content Security Policy directive: &quot;script-src &#39;self&#39; &#39;</td></tr>
+    </tbody></table>
+  </div>
+</details>
+
+<details class="issue" data-sev="Info">
+  <summary>
+    <span class="id">AKS-C-012</span>
     <span class="sev sev-Info">Info</span>
     <span class="cat">Console error</span>
     <span class="title">Console error: [Report Only] Refused to load the stylesheet &#39;https://fonts.googleapis.com/…&#39; because it violates the following Content Security Policy directive: &quot;style-src &#39;s</span>
@@ -216,19 +312,19 @@ a{color:var(--low)}code{font-size:12px}
       <dt>Actual</dt><dd>[Report Only] Refused to load the stylesheet &#39;https://fonts.googleapis.com/…&#39; because it violates the following Content Security Policy directive: &quot;style-src &#39;s</dd>
       
       
-      <dt>Test</dt><dd><code>course › Page health › /200h-premium</code></dd>
+      <dt>Test</dt><dd><code>course › Page health › /feminine-wisdom</code></dd>
     </dl>
     
     <h4>Terjadi di 3 tempat</h4>
     <table><thead><tr><th>Halaman</th><th>Elemen</th><th>Actual</th></tr></thead><tbody>
-    <tr><td><a href="https://www.akashayogaacademy.com/200h-premium" target="_blank">www.akashayogaacademy.com/200h-premium</a></td><td>—</td><td>[Report Only] Refused to load the stylesheet &#39;https://fonts.googleapis.com/…&#39; because it violates the following Content Security Policy directive: &quot;style-src &#39;s</td></tr><tr><td><a href="https://www.akashayogaacademy.com/feminine-wisdom" target="_blank">www.akashayogaacademy.com/feminine-wisdom</a></td><td>—</td><td>[Report Only] Refused to load the stylesheet &#39;https://fonts.googleapis.com/…&#39; because it violates the following Content Security Policy directive: &quot;style-src &#39;s</td></tr><tr><td><a href="https://www.akashayogaacademy.com/kundalini-india" target="_blank">www.akashayogaacademy.com/kundalini-india</a></td><td>—</td><td>[Report Only] Refused to load the stylesheet &#39;https://fonts.googleapis.com/…&#39; because it violates the following Content Security Policy directive: &quot;style-src &#39;s</td></tr>
+    <tr><td><a href="https://www.akashayogaacademy.com/feminine-wisdom" target="_blank">www.akashayogaacademy.com/feminine-wisdom</a></td><td>—</td><td>[Report Only] Refused to load the stylesheet &#39;https://fonts.googleapis.com/…&#39; because it violates the following Content Security Policy directive: &quot;style-src &#39;s</td></tr><tr><td><a href="https://www.akashayogaacademy.com/kundalini-india" target="_blank">www.akashayogaacademy.com/kundalini-india</a></td><td>—</td><td>[Report Only] Refused to load the stylesheet &#39;https://fonts.googleapis.com/…&#39; because it violates the following Content Security Policy directive: &quot;style-src &#39;s</td></tr><tr><td><a href="https://www.akashayogaacademy.com/200h-premium" target="_blank">www.akashayogaacademy.com/200h-premium</a></td><td>—</td><td>[Report Only] Refused to load the stylesheet &#39;https://fonts.googleapis.com/…&#39; because it violates the following Content Security Policy directive: &quot;style-src &#39;s</td></tr>
     </tbody></table>
   </div>
 </details>
 
 <details class="issue" data-sev="Info">
   <summary>
-    <span class="id">AKS-C-009</span>
+    <span class="id">AKS-C-013</span>
     <span class="sev sev-Info">Info</span>
     <span class="cat">Console error</span>
     <span class="title">Console error: [Report Only] Refused to evaluate a string as JavaScript because &#39;unsafe-eval&#39; is not an allowed source of script in the following Content Security Policy direc</span>
@@ -240,47 +336,23 @@ a{color:var(--low)}code{font-size:12px}
       <dt>Actual</dt><dd>[Report Only] Refused to evaluate a string as JavaScript because &#39;unsafe-eval&#39; is not an allowed source of script in the following Content Security Policy direc</dd>
       
       
-      <dt>Test</dt><dd><code>course › Page health › /200h-premium</code></dd>
+      <dt>Test</dt><dd><code>course › Page health › /feminine-wisdom</code></dd>
     </dl>
     
     <h4>Terjadi di 3 tempat</h4>
     <table><thead><tr><th>Halaman</th><th>Elemen</th><th>Actual</th></tr></thead><tbody>
-    <tr><td><a href="https://www.akashayogaacademy.com/200h-premium" target="_blank">www.akashayogaacademy.com/200h-premium</a></td><td>—</td><td>[Report Only] Refused to evaluate a string as JavaScript because &#39;unsafe-eval&#39; is not an allowed source of script in the following Content Security Policy direc</td></tr><tr><td><a href="https://www.akashayogaacademy.com/feminine-wisdom" target="_blank">www.akashayogaacademy.com/feminine-wisdom</a></td><td>—</td><td>[Report Only] Refused to evaluate a string as JavaScript because &#39;unsafe-eval&#39; is not an allowed source of script in the following Content Security Policy direc</td></tr><tr><td><a href="https://www.akashayogaacademy.com/kundalini-india" target="_blank">www.akashayogaacademy.com/kundalini-india</a></td><td>—</td><td>[Report Only] Refused to evaluate a string as JavaScript because &#39;unsafe-eval&#39; is not an allowed source of script in the following Content Security Policy direc</td></tr>
+    <tr><td><a href="https://www.akashayogaacademy.com/feminine-wisdom" target="_blank">www.akashayogaacademy.com/feminine-wisdom</a></td><td>—</td><td>[Report Only] Refused to evaluate a string as JavaScript because &#39;unsafe-eval&#39; is not an allowed source of script in the following Content Security Policy direc</td></tr><tr><td><a href="https://www.akashayogaacademy.com/kundalini-india" target="_blank">www.akashayogaacademy.com/kundalini-india</a></td><td>—</td><td>[Report Only] Refused to evaluate a string as JavaScript because &#39;unsafe-eval&#39; is not an allowed source of script in the following Content Security Policy direc</td></tr><tr><td><a href="https://www.akashayogaacademy.com/200h-premium" target="_blank">www.akashayogaacademy.com/200h-premium</a></td><td>—</td><td>[Report Only] Refused to evaluate a string as JavaScript because &#39;unsafe-eval&#39; is not an allowed source of script in the following Content Security Policy direc</td></tr>
     </tbody></table>
   </div>
 </details>
 
 <details class="issue" data-sev="Info">
   <summary>
-    <span class="id">AKS-C-010</span>
-    <span class="sev sev-Info">Info</span>
-    <span class="cat">JavaScript error</span>
-    <span class="title">Uncaught JS error (third-party): Cannot read properties of undefined (reading &#39;product&#39;)</span>
-    <span class="count" title="Halaman terdampak">2 hlm</span>
-  </summary>
-  <div class="body">
-    <dl>
-      <dt>Expected</dt><dd>No uncaught exceptions</dd>
-      <dt>Actual</dt><dd>Cannot read properties of undefined (reading &#39;product&#39;)</dd>
-      <dt>Rekomendasi</dt><dd>Not caused by this site. Report it to the vendor; remove the entry in KNOWN_THIRD_PARTY_PAGE_ERRORS once fixed.</dd>
-      
-      <dt>Test</dt><dd><code>course › Page health › /200h-premium</code></dd>
-    </dl>
-    
-    <h4>Terjadi di 2 tempat</h4>
-    <table><thead><tr><th>Halaman</th><th>Elemen</th><th>Actual</th></tr></thead><tbody>
-    <tr><td><a href="https://www.akashayogaacademy.com/200h-premium" target="_blank">www.akashayogaacademy.com/200h-premium</a></td><td>—</td><td>Cannot read properties of undefined (reading &#39;product&#39;)</td></tr><tr><td><a href="https://www.akashayogaacademy.com/feminine-wisdom" target="_blank">www.akashayogaacademy.com/feminine-wisdom</a></td><td>—</td><td>Cannot read properties of undefined (reading &#39;product&#39;)</td></tr>
-    </tbody></table>
-  </div>
-</details>
-
-<details class="issue" data-sev="Info">
-  <summary>
-    <span class="id">AKS-C-011</span>
+    <span class="id">AKS-C-014</span>
     <span class="sev sev-Info">Info</span>
     <span class="cat">Console error</span>
     <span class="title">Console error: [Report Only] Refused to connect to &#39;https://pagead2.googlesyndication.com/…&#39; because it violates the following Content Security Policy directive: &quot;connect-src </span>
-    <span class="count" title="Halaman terdampak">2 hlm</span>
+    <span class="count" title="Halaman terdampak">1 hlm</span>
   </summary>
   <div class="body">
     <dl>
@@ -288,60 +360,12 @@ a{color:var(--low)}code{font-size:12px}
       <dt>Actual</dt><dd>[Report Only] Refused to connect to &#39;https://pagead2.googlesyndication.com/…&#39; because it violates the following Content Security Policy directive: &quot;connect-src </dd>
       
       
-      <dt>Test</dt><dd><code>course › Page health › /200h-premium</code></dd>
-    </dl>
-    
-    <h4>Terjadi di 2 tempat</h4>
-    <table><thead><tr><th>Halaman</th><th>Elemen</th><th>Actual</th></tr></thead><tbody>
-    <tr><td><a href="https://www.akashayogaacademy.com/200h-premium" target="_blank">www.akashayogaacademy.com/200h-premium</a></td><td>—</td><td>[Report Only] Refused to connect to &#39;https://pagead2.googlesyndication.com/…&#39; because it violates the following Content Security Policy directive: &quot;connect-src </td></tr><tr><td><a href="https://www.akashayogaacademy.com/feminine-wisdom" target="_blank">www.akashayogaacademy.com/feminine-wisdom</a></td><td>—</td><td>[Report Only] Refused to connect to &#39;https://pagead2.googlesyndication.com/…&#39; because it violates the following Content Security Policy directive: &quot;connect-src </td></tr>
-    </tbody></table>
-  </div>
-</details>
-
-<details class="issue" data-sev="Info">
-  <summary>
-    <span class="id">AKS-C-012</span>
-    <span class="sev sev-Info">Info</span>
-    <span class="cat">Console error</span>
-    <span class="title">Console error: [Report Only] Refused to load the script &#39;https://googleads.g.doubleclick.net/…&#39; because it violates the following Content Security Policy directive: &quot;script-sr</span>
-    <span class="count" title="Halaman terdampak">1 hlm</span>
-  </summary>
-  <div class="body">
-    <dl>
-      <dt>Expected</dt><dd>Clean console</dd>
-      <dt>Actual</dt><dd>[Report Only] Refused to load the script &#39;https://googleads.g.doubleclick.net/…&#39; because it violates the following Content Security Policy directive: &quot;script-sr</dd>
-      
-      
       <dt>Test</dt><dd><code>course › Page health › /feminine-wisdom</code></dd>
     </dl>
     
     <h4>Terjadi di 1 tempat</h4>
     <table><thead><tr><th>Halaman</th><th>Elemen</th><th>Actual</th></tr></thead><tbody>
-    <tr><td><a href="https://www.akashayogaacademy.com/feminine-wisdom" target="_blank">www.akashayogaacademy.com/feminine-wisdom</a></td><td>—</td><td>[Report Only] Refused to load the script &#39;https://googleads.g.doubleclick.net/…&#39; because it violates the following Content Security Policy directive: &quot;script-sr</td></tr>
-    </tbody></table>
-  </div>
-</details>
-
-<details class="issue" data-sev="Info">
-  <summary>
-    <span class="id">AKS-C-013</span>
-    <span class="sev sev-Info">Info</span>
-    <span class="cat">Console error</span>
-    <span class="title">Console error: [Report Only] Refused to connect to &#39;https://7s-….ecs.us-west-1.on.aws/…&#39; because it violates the following Content Security Policy directive: &quot;connect-src &#39;sel</span>
-    <span class="count" title="Halaman terdampak">1 hlm</span>
-  </summary>
-  <div class="body">
-    <dl>
-      <dt>Expected</dt><dd>Clean console</dd>
-      <dt>Actual</dt><dd>[Report Only] Refused to connect to &#39;https://7s-….ecs.us-west-1.on.aws/…&#39; because it violates the following Content Security Policy directive: &quot;connect-src &#39;sel</dd>
-      
-      
-      <dt>Test</dt><dd><code>course › Page health › /feminine-wisdom</code></dd>
-    </dl>
-    
-    <h4>Terjadi di 1 tempat</h4>
-    <table><thead><tr><th>Halaman</th><th>Elemen</th><th>Actual</th></tr></thead><tbody>
-    <tr><td><a href="https://www.akashayogaacademy.com/feminine-wisdom" target="_blank">www.akashayogaacademy.com/feminine-wisdom</a></td><td>—</td><td>[Report Only] Refused to connect to &#39;https://7s-….ecs.us-west-1.on.aws/…&#39; because it violates the following Content Security Policy directive: &quot;connect-src &#39;sel</td></tr>
+    <tr><td><a href="https://www.akashayogaacademy.com/feminine-wisdom" target="_blank">www.akashayogaacademy.com/feminine-wisdom</a></td><td>—</td><td>[Report Only] Refused to connect to &#39;https://pagead2.googlesyndication.com/…&#39; because it violates the following Content Security Policy directive: &quot;connect-src </td></tr>
     </tbody></table>
   </div>
 </details>

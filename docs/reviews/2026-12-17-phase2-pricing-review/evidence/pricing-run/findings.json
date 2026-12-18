@@ -1,0 +1,310 @@
+{
+  "meta": {
+    "site": "course",
+    "siteLabel": "www.akashayogaacademy.com (Next.js, migrated from Wix)",
+    "generatedAt": "2026-12-17T08:03:39.455Z",
+    "startedAt": "2026-12-17T07:59:29.156Z",
+    "status": "failed",
+    "durationMin": 4.17,
+    "tests": {
+      "total": 24,
+      "passed": 18,
+      "failed": 6,
+      "skipped": 0
+    }
+  },
+  "issues": [
+    {
+      "id": "AKS-C-001",
+      "severity": "High",
+      "category": "Pricing",
+      "title": "Payment plan chosen on the sales page is not offered at checkout",
+      "sites": [
+        "course"
+      ],
+      "items": [
+        {
+          "severity": "High",
+          "category": "Pricing",
+          "title": "Payment plan chosen on the sales page is not offered at checkout",
+          "site": "course",
+          "pageUrl": "https://www.akashayogaacademy.com/checkout?product=premium",
+          "expected": "ThriveCart offers 6x $249.00",
+          "actual": "/checkout?product=premium → Payment information Programs Pay in full $1490.00 One-time payment ($1490.00) Selected Debit or credit card PayPal Total payment 200hr Premium $1,490.00 Total $1,490.00 Have a coupon code? ",
+          "steps": [
+            "Open /200h-premium",
+            "Choose \"6-Month Plan\"",
+            "Click \"Continue to Checkout\""
+          ],
+          "recommendation": "Send the plan button to a checkout that sells the plan (as Essential does with /checkout?product=essential-plan).",
+          "testTitle": "course › Pricing: December Phase 2 (New Year, New Calling) › premium: payment plan 6 × US$249 reaches the checkout",
+          "screenshot": "screenshots/AKS-C-001.png"
+        },
+        {
+          "severity": "High",
+          "category": "Pricing",
+          "title": "Payment plan chosen on the sales page is not offered at checkout",
+          "site": "course",
+          "pageUrl": "https://www.akashayogaacademy.com/checkout?product=kundalini-india",
+          "expected": "ThriveCart offers 3x $699.00",
+          "actual": "/checkout?product=kundalini-india → Payment information Programs Pay in full Preferred option $1999.00 One-time payment (US$1,999) Selected Debit or credit card PayPal Total payment Kundalini Awakening Retreat, India $1,999.00 Total $1,999.00 Have a coupon code? ",
+          "steps": [
+            "Open /kundalini-india",
+            "Choose \"3-Month Plan\"",
+            "Click \"Continue to Checkout\""
+          ],
+          "recommendation": "Send the plan button to a checkout that sells the plan (as Essential does with /checkout?product=essential-plan).",
+          "testTitle": "course › Pricing: December Phase 2 (New Year, New Calling) › kundalini-india: payment plan 3 × US$699 reaches the checkout"
+        }
+      ]
+    },
+    {
+      "id": "AKS-C-002",
+      "severity": "Medium",
+      "category": "Pricing",
+      "title": "Announced payment plan is not offered on the site",
+      "sites": [
+        "course"
+      ],
+      "items": [
+        {
+          "severity": "Medium",
+          "category": "Pricing",
+          "title": "Announced payment plan is not offered on the site",
+          "site": "course",
+          "pageUrl": "https://www.akashayogaacademy.com/300h-ytt",
+          "expected": "3-Month Plan, US$399 per month",
+          "actual": "No plan option on the sales page",
+          "steps": [
+            "Open /300h-ytt"
+          ],
+          "recommendation": "Add the plan to the sales page and ThriveCart, or confirm with marketing that it is not offered.",
+          "testTitle": "course › Pricing: December Phase 2 (New Year, New Calling) › 300h-ytt: payment plan 3 × US$399 reaches the checkout",
+          "screenshot": "screenshots/AKS-C-002.png"
+        },
+        {
+          "severity": "Medium",
+          "category": "Pricing",
+          "title": "Announced payment plan is not offered on the site",
+          "site": "course",
+          "pageUrl": "https://www.akashayogaacademy.com/checkout?product=300h-ytt",
+          "expected": "ThriveCart offers 3x $399.00",
+          "actual": "Payment information Programs Pay in full Preferred option $1190.00 One-time payment (US$1,190) Selected Debit or credit card PayPal Total payment 300hr - Advanced Yoga Teacher Training $1,190.00 Total $1,190.00 Have a coupon code? ",
+          "steps": [
+            "Open /checkout?product=300h-ytt"
+          ],
+          "recommendation": "Add the plan to the sales page and ThriveCart, or confirm with marketing that it is not offered.",
+          "testTitle": "course › Pricing: December Phase 2 (New Year, New Calling) › 300h-ytt: payment plan 3 × US$399 reaches the checkout"
+        },
+        {
+          "severity": "Medium",
+          "category": "Pricing",
+          "title": "Announced payment plan is not offered on the site",
+          "site": "course",
+          "pageUrl": "https://www.akashayogaacademy.com/80h-yin",
+          "expected": "3-Month Plan, US$139 per month",
+          "actual": "No plan option on the sales page",
+          "steps": [
+            "Open /80h-yin"
+          ],
+          "recommendation": "Add the plan to the sales page and ThriveCart, or confirm with marketing that it is not offered.",
+          "testTitle": "course › Pricing: December Phase 2 (New Year, New Calling) › 80h-yin: payment plan 3 × US$139 reaches the checkout"
+        },
+        {
+          "severity": "Medium",
+          "category": "Pricing",
+          "title": "Announced payment plan is not offered on the site",
+          "site": "course",
+          "pageUrl": "https://www.akashayogaacademy.com/checkout?product=80h-yin",
+          "expected": "ThriveCart offers 3x $139.00",
+          "actual": "Payment information Programs Pay in full Preferred option $399.00 One-time payment (US$399) Selected Debit or credit card PayPal Total payment 80hr - Online Yin Yoga Teacher Training $399.00 Total $399.00 Have a coupon code? ",
+          "steps": [
+            "Open /checkout?product=80h-yin"
+          ],
+          "recommendation": "Add the plan to the sales page and ThriveCart, or confirm with marketing that it is not offered.",
+          "testTitle": "course › Pricing: December Phase 2 (New Year, New Calling) › 80h-yin: payment plan 3 × US$139 reaches the checkout"
+        },
+        {
+          "severity": "Medium",
+          "category": "Pricing",
+          "title": "Announced payment plan is not offered on the site",
+          "site": "course",
+          "pageUrl": "https://www.akashayogaacademy.com/80h-meditation",
+          "expected": "3-Month Plan, US$139 per month",
+          "actual": "No plan option on the sales page",
+          "steps": [
+            "Open /80h-meditation"
+          ],
+          "recommendation": "Add the plan to the sales page and ThriveCart, or confirm with marketing that it is not offered.",
+          "testTitle": "course › Pricing: December Phase 2 (New Year, New Calling) › 80h-meditation: payment plan 3 × US$139 reaches the checkout"
+        },
+        {
+          "severity": "Medium",
+          "category": "Pricing",
+          "title": "Announced payment plan is not offered on the site",
+          "site": "course",
+          "pageUrl": "https://www.akashayogaacademy.com/checkout?product=80h-meditation",
+          "expected": "ThriveCart offers 3x $139.00",
+          "actual": "Payment information Programs Pay in full Preferred option $399.00 One-time payment (US$399) Selected Debit or credit card PayPal Total payment 80hr - Online Meditation Teacher Training $399.00 Total $399.00 Have a coupon code? ",
+          "steps": [
+            "Open /checkout?product=80h-meditation"
+          ],
+          "recommendation": "Add the plan to the sales page and ThriveCart, or confirm with marketing that it is not offered.",
+          "testTitle": "course › Pricing: December Phase 2 (New Year, New Calling) › 80h-meditation: payment plan 3 × US$139 reaches the checkout"
+        },
+        {
+          "severity": "Medium",
+          "category": "Pricing",
+          "title": "Announced payment plan is not offered on the site",
+          "site": "course",
+          "pageUrl": "https://www.akashayogaacademy.com/80h-hatha-pranayama",
+          "expected": "3-Month Plan, US$139 per month",
+          "actual": "No plan option on the sales page",
+          "steps": [
+            "Open /80h-hatha-pranayama"
+          ],
+          "recommendation": "Add the plan to the sales page and ThriveCart, or confirm with marketing that it is not offered.",
+          "testTitle": "course › Pricing: December Phase 2 (New Year, New Calling) › 80h-hatha-pranayama: payment plan 3 × US$139 reaches the checkout"
+        },
+        {
+          "severity": "Medium",
+          "category": "Pricing",
+          "title": "Announced payment plan is not offered on the site",
+          "site": "course",
+          "pageUrl": "https://www.akashayogaacademy.com/checkout?product=80h-hatha-pranayama",
+          "expected": "ThriveCart offers 3x $139.00",
+          "actual": "Payment information Programs Pay in full Preferred option $399.00 One-time payment (US$399) Selected Debit or credit card PayPal Total payment 80hr - Advanced Hatha Pranayama Online TTC $399.00 Total $399.00 Have a coupon code? ",
+          "steps": [
+            "Open /checkout?product=80h-hatha-pranayama"
+          ],
+          "recommendation": "Add the plan to the sales page and ThriveCart, or confirm with marketing that it is not offered.",
+          "testTitle": "course › Pricing: December Phase 2 (New Year, New Calling) › 80h-hatha-pranayama: payment plan 3 × US$139 reaches the checkout"
+        }
+      ]
+    },
+    {
+      "id": "AKS-C-003",
+      "severity": "Low",
+      "category": "Pricing",
+      "title": "Struck-through price equals the current price",
+      "sites": [
+        "course"
+      ],
+      "items": [
+        {
+          "severity": "Low",
+          "category": "Pricing",
+          "title": "Struck-through price equals the current price",
+          "site": "course",
+          "pageUrl": "https://www.akashayogaacademy.com/courses",
+          "element": "US$1490 (struck) US$1490",
+          "expected": "No struck-through price when there is no discount",
+          "actual": "\"US$1490\" struck through, then \"US$1490\"",
+          "recommendation": "Hide the struck-through price when regular = promo price.",
+          "testTitle": "course › Pricing: December Phase 2 (New Year, New Calling) › /courses: no struck-through price equal to the current price"
+        },
+        {
+          "severity": "Low",
+          "category": "Pricing",
+          "title": "Struck-through price equals the current price",
+          "site": "course",
+          "pageUrl": "https://www.akashayogaacademy.com/courses",
+          "element": "US$229 (struck) US$229",
+          "expected": "No struck-through price when there is no discount",
+          "actual": "\"US$229\" struck through, then \"US$229\"",
+          "recommendation": "Hide the struck-through price when regular = promo price.",
+          "testTitle": "course › Pricing: December Phase 2 (New Year, New Calling) › /courses: no struck-through price equal to the current price"
+        },
+        {
+          "severity": "Low",
+          "category": "Pricing",
+          "title": "Struck-through price equals the current price",
+          "site": "course",
+          "pageUrl": "https://www.akashayogaacademy.com/courses",
+          "element": "US$1999 (struck) US$1999",
+          "expected": "No struck-through price when there is no discount",
+          "actual": "\"US$1999\" struck through, then \"US$1999\"",
+          "recommendation": "Hide the struck-through price when regular = promo price.",
+          "testTitle": "course › Pricing: December Phase 2 (New Year, New Calling) › /courses: no struck-through price equal to the current price"
+        },
+        {
+          "severity": "Low",
+          "category": "Pricing",
+          "title": "Struck-through price equals the current price",
+          "site": "course",
+          "pageUrl": "https://www.akashayogaacademy.com/feminine-wisdom",
+          "element": "US$229 (struck) US$229",
+          "expected": "No struck-through price when there is no discount",
+          "actual": "\"US$229\" struck through, then \"US$229\"",
+          "recommendation": "Hide the struck-through price when regular = promo price.",
+          "testTitle": "course › Pricing: December Phase 2 (New Year, New Calling) › /feminine-wisdom: no struck-through price equal to the current price"
+        },
+        {
+          "severity": "Low",
+          "category": "Pricing",
+          "title": "Struck-through price equals the current price",
+          "site": "course",
+          "pageUrl": "https://www.akashayogaacademy.com/kundalini-india",
+          "element": "US$1999 (struck) US$1999",
+          "expected": "No struck-through price when there is no discount",
+          "actual": "\"US$1999\" struck through, then \"US$1999\"",
+          "recommendation": "Hide the struck-through price when regular = promo price.",
+          "testTitle": "course › Pricing: December Phase 2 (New Year, New Calling) › /kundalini-india: no struck-through price equal to the current price"
+        }
+      ]
+    },
+    {
+      "id": "AKS-C-004",
+      "severity": "Low",
+      "category": "Pricing",
+      "title": "Sales page does not show the struck-through regular price",
+      "sites": [
+        "course"
+      ],
+      "items": [
+        {
+          "severity": "Low",
+          "category": "Pricing",
+          "title": "Sales page does not show the struck-through regular price",
+          "site": "course",
+          "pageUrl": "https://www.akashayogaacademy.com/80h-yin",
+          "expected": "US$600 struck through next to US$399",
+          "actual": "Struck-through prices: (none)",
+          "steps": [
+            "Open /80h-yin"
+          ],
+          "recommendation": "Show the regular price struck through next to the promo price, as the 300h page and /courses do.",
+          "testTitle": "course › Pricing: December Phase 2 (New Year, New Calling) › 80h-yin: /80h-yin and checkout show US$399"
+        },
+        {
+          "severity": "Low",
+          "category": "Pricing",
+          "title": "Sales page does not show the struck-through regular price",
+          "site": "course",
+          "pageUrl": "https://www.akashayogaacademy.com/80h-meditation",
+          "expected": "US$600 struck through next to US$399",
+          "actual": "Struck-through prices: (none)",
+          "steps": [
+            "Open /80h-meditation"
+          ],
+          "recommendation": "Show the regular price struck through next to the promo price, as the 300h page and /courses do.",
+          "testTitle": "course › Pricing: December Phase 2 (New Year, New Calling) › 80h-meditation: /80h-meditation and checkout show US$399"
+        },
+        {
+          "severity": "Low",
+          "category": "Pricing",
+          "title": "Sales page does not show the struck-through regular price",
+          "site": "course",
+          "pageUrl": "https://www.akashayogaacademy.com/80h-hatha-pranayama",
+          "expected": "US$600 struck through next to US$399",
+          "actual": "Struck-through prices: (none)",
+          "steps": [
+            "Open /80h-hatha-pranayama"
+          ],
+          "recommendation": "Show the regular price struck through next to the promo price, as the 300h page and /courses do.",
+          "testTitle": "course › Pricing: December Phase 2 (New Year, New Calling) › 80h-hatha-pranayama: /80h-hatha-pranayama and checkout show US$399"
+        }
+      ]
+    }
+  ]
+}
