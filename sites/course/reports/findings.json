@@ -2,10 +2,10 @@
   "meta": {
     "site": "course",
     "siteLabel": "www.akashayogaacademy.com (Next.js, migrated from Wix)",
-    "generatedAt": "2026-12-17T13:25:50.786Z",
+    "generatedAt": "2026-12-18T07:41:26.592Z",
     "startedAt": "2026-12-17T12:56:23.778Z",
-    "status": "passed",
-    "durationMin": 29.45,
+    "status": "failed",
+    "durationMin": 1125.05,
     "tests": {
       "total": 402,
       "passed": 382,
@@ -185,20 +185,6 @@
           "category": "Migration",
           "title": "Old Wix URL no longer lands on its agreed page",
           "site": "course",
-          "pageUrl": "https://www.akashayogaacademy.com/ytt-meet-the-teachers",
-          "expected": "/200h-essential",
-          "actual": "/team",
-          "steps": [
-            "Open /ytt-meet-the-teachers"
-          ],
-          "recommendation": "Restore the 301 redirect, or update sites/course/data/legacy-wix-redirects.json if the change is intended.",
-          "testTitle": "course › Migration: old Wix URLs still land on the right page › /ytt-meet-the-teachers → /200h-essential"
-        },
-        {
-          "severity": "Medium",
-          "category": "Migration",
-          "title": "Old Wix URL no longer lands on its agreed page",
-          "site": "course",
           "pageUrl": "https://www.akashayogaacademy.com/ytt-dowload-brochure",
           "expected": "/200h-essential",
           "actual": "/brochure-200hr-ttc.pdf",
@@ -207,6 +193,20 @@
           ],
           "recommendation": "Restore the 301 redirect, or update sites/course/data/legacy-wix-redirects.json if the change is intended.",
           "testTitle": "course › Migration: old Wix URLs still land on the right page › /ytt-dowload-brochure → /200h-essential"
+        },
+        {
+          "severity": "Medium",
+          "category": "Migration",
+          "title": "Old Wix URL no longer lands on its agreed page",
+          "site": "course",
+          "pageUrl": "https://www.akashayogaacademy.com/ytt-meet-the-teachers",
+          "expected": "/200h-essential",
+          "actual": "/team",
+          "steps": [
+            "Open /ytt-meet-the-teachers"
+          ],
+          "recommendation": "Restore the 301 redirect, or update sites/course/data/legacy-wix-redirects.json if the change is intended.",
+          "testTitle": "course › Migration: old Wix URLs still land on the right page › /ytt-meet-the-teachers → /200h-essential"
         },
         {
           "severity": "Medium",

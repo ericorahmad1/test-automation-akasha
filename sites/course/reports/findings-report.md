@@ -1,5 +1,5 @@
 # Laporan Temuan QA — www.akashayogaacademy.com (Next.js, migrated from Wix)
-- **Tanggal run:** 2026-12-17 13:25 UTC
+- **Tanggal run:** 2026-12-18 07:41 UTC
 - **Cakupan:** www.akashayogaacademy.com (Next.js, migrated from Wix) (semua halaman sitemap, flow checkout, navigasi)
 - **Test:** 402 total · 382 lulus · 20 gagal · 0 skip
 - **Temuan:** Critical: 0 · High: 1 · Medium: 4 · Low: 3 · Info: 6
@@ -57,8 +57,8 @@
 - https://www.akashayogaacademy.com/design-your-schedule-download
 - https://www.akashayogaacademy.com/design-your-schedule-ytt
 - https://www.akashayogaacademy.com/download-your-schedule
-- https://www.akashayogaacademy.com/ytt-meet-the-teachers
 - https://www.akashayogaacademy.com/ytt-dowload-brochure
+- https://www.akashayogaacademy.com/ytt-meet-the-teachers
 - https://www.akashayogaacademy.com/ytt-testimonials
 
 ## AKS-C-003 · [Medium] Announced payment plan is not offered on the site
