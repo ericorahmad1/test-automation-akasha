@@ -153,6 +153,23 @@ Cek yang harus jalan di **setiap** halaman sitemap kedua site (mis. "tidak ada s
 
 ---
 
+## E2. Cek di HP (`@mobile`)
+
+Semua skenario HP ada di `sites/course/mobile-suite.ts`. Suite itu dipanggil dari dua spec pendek, satu per device:
+
+```ts
+// sites/course/tests/mobile-iphone.spec.ts
+test.use(mobileDevice('iPhone 15'));   // harus top-level: engine browser tidak bisa diganti di dalam describe
+defineMobileEnrollTests('iPhone 15');
+```
+
+- **Device baru** (misalnya iPhone SE untuk layar kecil): tambahkan namanya ke tipe `MobileDevice` di `mobile-suite.ts`, lalu buat spec baru dengan dua baris di atas. Nama device masuk ke judul test, jadi `--merge` tetap memisahkan hasil per device.
+- **Halaman jual baru**: cukup tambahkan ke `COURSE_PAGE_PRODUCT`. Suite HP membaca tabel yang sama dengan checkout.spec.
+- **Cek "blank"**: pakai `screenState()` + `isBlankScreen()` dari `SitePage`, jangan `toBeVisible()`. `toBeVisible()` menganggap elemen dengan `opacity: 0` tetap terlihat.
+- **Tombol Enroll di HP**: pakai `mainEnrollButton`, bukan `enrollButton`. Menu hamburger yang tertutup juga berisi "Enroll Now" (opacity 0) yang tidak bisa di-tap.
+- **Popup promo Popupsmart** muncul ±10 s setelah halaman terbuka dan menutupi tombol. Suite menutupnya otomatis dengan ✕ (`autoClosePromoPopup`). Jangan pernah tap tombol "Claim … Enrol Now" di popup.
+- **Kasus "kadang-kadang"**: `npm run test:mobile -- --merge --repeat-each=5 --grep "200h"`.
+
 ## F. Test case manual
 
 Skenario yang **tidak boleh atau tidak bisa** diotomatiskan dicatat di [`docs/manual-tests/MANUAL-TEST-CASES.md`](manual-tests/MANUAL-TEST-CASES.md), misalnya:
