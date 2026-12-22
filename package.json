@@ -13,6 +13,7 @@
     "test:navigation": "node scripts/run-sites.mjs course --no-discover --grep @navigation",
     "test:migration": "node scripts/run-sites.mjs course --no-discover --grep @migration",
     "test:pricing": "node scripts/run-sites.mjs course --no-discover --grep @pricing",
+    "test:mobile": "node scripts/run-sites.mjs course --no-discover --grep @mobile",
     "report:course": "playwright show-report sites/course/reports/playwright-html",
     "report:www-legacy": "playwright show-report sites/www/reports/playwright-html",
     "codegen": "playwright codegen https://www.akashayogaacademy.com",

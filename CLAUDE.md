@@ -11,12 +11,12 @@ Playwright + TypeScript QA suite that runs against the **live production** Akash
 ## Commands
 
 ```bash
-npm install && npx playwright install chromium
+npm install && npx playwright install chromium webkit   # webkit: iPhone project of @mobile
 npm run check                                  # tsc --noEmit + eslint: run before committing
 npm run discover                               # active sites' sitemaps → sites/<site>/data/urls.json, prints +/- URLs (legacy only when named: -- www)
 npm test                                       # = npm run test:course (full run of the active site, discover first)
 npm run test:smoke                             # SMOKE=1: first 8 sitemap pages + all checkout/migration tests (~10 min)
-npm run test:checkout | test:health | test:navigation | test:migration | test:pricing   # one tag each
+npm run test:checkout | test:health | test:navigation | test:migration | test:pricing | test:mobile   # one tag each
 npm run test:course -- --grep "80h-yin"        # single test: args after -- go to playwright test
 npm run test:course -- --merge --last-failed   # re-run failures, merge into that site's report
 npm run test:course -- --no-discover           # skip the sitemap download
@@ -30,7 +30,8 @@ On Windows PowerShell set env vars first: `$env:WORKERS=2; npm test`.
 Env vars: `SITE` (limit config to one project), `WORKERS` (default 4), `RETRIES` (default 1), `SMOKE=1`, `MAX_PAGES_PER_SITE=N`, `CHECK_EXTERNAL=1`, `FINDINGS_MERGE=1` (what `--merge` sets).
 
 - `scripts/run-sites.mjs <site...> [args]` (behind every `test*` script) runs discover + `playwright test` **once per site** with `SITE=<key>`, so each site gets its own HTML report/test-results (`sites/<site>/reports/playwright-html`, `sites/<site>/test-results`, which is also where `--last-failed` remembers failures), and continues to the next site on failure. Without `SITE`, `playwright.config.ts` loads only non-legacy sites (`ACTIVE_SITE_KEYS`).
-- Tags: the shared suites tag `@health` / `@navigation`, checkout specs `@checkout`, legacy redirects `@migration`, announced prices `@pricing`. Give new `describe` blocks one of these so the `test:<tag>` scripts pick them up.
+- Tags: the shared suites tag `@health` / `@navigation`, checkout specs `@checkout`, legacy redirects `@migration`, announced prices `@pricing`, phone checks `@mobile`. Give new `describe` blocks one of these so the `test:<tag>` scripts pick them up.
+- **Mobile (`@mobile`):** `sites/course/mobile-suite.ts` runs from `tests/mobile-iphone.spec.ts` (WebKit) and `tests/mobile-android.spec.ts` (Chromium), each with a file-level `test.use(mobileDevice(...))`: the browser engine can't change inside a `describe`, and the project stays `course` so the reporter and `--merge` keep working. Blank-page detection is `SitePage.screenState()` / `isBlankScreen()`. On phones use `mainEnrollButton` (the closed hamburger menu holds an opacity-0 "Enroll Now"), and close the timed Popupsmart promo popup with its ✕ only (`addLocatorHandler`). Slow 4G and JS-off tests exist only for Chromium.
 - **Prices are time-boxed:** `COURSE_PRICING` + `PRICING_PHASE` in `sites/course/config.ts` describe one marketing promo phase; `pricing.spec.ts` skips itself after `PRICING_PHASE.end`, and checkout products with `until` (e.g. `essential-plan`) skip after that date. A new phase = update those tables (source: #marketing-announcement). Payment-plan tests only click the plan choice and "Continue to Checkout"; the partner-link case sets the `akasha_aff_aid` cookie instead of visiting `?a_aid=` so no affiliate click is recorded.
 - Specs generate one test per URL **at load time** from `sites/<site>/data/urls.json` (committed), so it must exist before `playwright test`. Discover writes the homepage first, then sorted URLs, so git diffs only show real sitemap changes.
 - One run per site at a time: `core/global-setup.ts` writes `sites/<site>/.qa-run.lock` (PID) for every project in the run; `discover` refuses while that site's lock is alive. Delete a stale lock only if its PID is gone.

@@ -77,4 +77,7 @@ export const KNOWN_THIRD_PARTY_PAGE_ERRORS: { message: RegExp; stack: RegExp }[]
   // ThriveCart embed script (page.bundle.js v2026-11-18) on every course checkout; the form and "Pay" still work
   // (smoke run 3 Dec 2026, was AKS-C-001). Remove once ThriveCart fixes it.
   { message: /reading 'product'/, stack: /editor-cdn\.thrivecart\.com\/page-grid\// },
+  // Popupsmart promo popup script in WebKit (iPhone): its fetch is cut off when the visitor leaves the page
+  // (Back / ✕ from checkout). @mobile run 22 Dec 2026.
+  { message: /Load failed/, stack: /cdn\.popupsmart\.com\// },
 ];

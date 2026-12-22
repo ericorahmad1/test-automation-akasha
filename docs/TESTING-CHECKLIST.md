@@ -212,10 +212,13 @@ Kolom **Prio**: P1 = memengaruhi penjualan atau risiko hukum · P2 = kualitas/SE
 | # | Item cek | course | www | Prio | Cara / tool | Catatan |
 |---|---|---|---|---|---|---|
 | 2.5.1 | Chrome/Edge desktop | ✅ | ✅ | P1 | Chromium | Satu-satunya browser saat ini |
-| 2.5.2 | Safari (macOS & iOS) | ⬜ | ⬜ | P1 | Project `webkit` di Playwright + 🖐 iPhone asli | Pengunjung yoga banyak memakai iPhone |
+| 2.5.2 | Safari (macOS & iOS) | 🟡 | ⬜ | P1 | `@mobile` iPhone 15 (WebKit) + 🖐 iPhone asli (MT-C-08) | course: halaman jual + checkout di WebKit emulasi iPhone sejak 22 Des 2026. Safari macOS dan iPhone asli belum |
 | 2.5.3 | Firefox | ⬜ | ⬜ | P3 | Project `firefox` | |
-| 2.5.4 | Android Chrome (viewport HP) untuk flow checkout | 🟡 | 🟡 | P1 | `devices['Pixel 7']` | Saat ini viewport HP hanya untuk menu |
+| 2.5.4 | Android Chrome (viewport HP) untuk flow checkout | ✅ | 🟡 | P1 | `@mobile` Pixel 7 | course: halaman jual → tap Enroll → checkout → Back / ✕, checkout langsung, Slow 4G, JS mati. www (legacy): hanya menu |
 | 2.5.5 | Tablet (768–1024 px) | ⬜ | ⬜ | P3 | Viewport | |
+| 2.5.6 | **Halaman enrollment tidak blank di HP** (keluhan owner Des 2026): halaman jual + checkout tampil, tidak ada layar "Application error", iframe ThriveCart terlihat dan muat di layar, Back/✕ dari checkout tidak meninggalkan layar putih | ✅ | n/a | P1 | `@mobile` (iPhone 15 + Pixel 7) + 🖐 MT-C-08..12 | Juga mendeteksi hydration error React, file `/_next/static` gagal, scroll ke samping, popup promo Popupsmart. Kasus kadang-kadang: `--repeat-each=5` |
+| 2.5.7 | Konten tidak bergantung pada JavaScript cepat (Slow 4G, JS mati) | ✅ | n/a | P2 | `@mobile` Pixel 7 (Chromium saja) | Konten ≤ 8 s di Slow 4G, form checkout ≤ 45 s, h1 + Enroll terlihat tanpa JS |
+| 2.5.8 | In-app browser (Instagram, WhatsApp, Facebook) | 🖐 | n/a | P1 | Manual MT-C-10 | Tidak bisa diemulasi dengan andal |
 
 ### 2.6 Keandalan & monitoring
 

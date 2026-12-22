@@ -2,10 +2,10 @@
   "meta": {
     "site": "course",
     "siteLabel": "www.akashayogaacademy.com (Next.js, migrated from Wix)",
-    "generatedAt": "2026-12-18T07:41:26.592Z",
+    "generatedAt": "2026-12-22T10:51:48.392Z",
     "startedAt": "2026-12-17T12:56:23.778Z",
-    "status": "failed",
-    "durationMin": 1125.05,
+    "status": "passed",
+    "durationMin": 7075.41,
     "tests": {
       "total": 402,
       "passed": 382,
@@ -747,24 +747,24 @@
           "category": "Pricing",
           "title": "Struck-through price equals the current price",
           "site": "course",
-          "pageUrl": "https://www.akashayogaacademy.com/kundalini-india",
-          "element": "US$1999 (struck) US$1999",
-          "expected": "No struck-through price when there is no discount",
-          "actual": "\"US$1999\" struck through, then \"US$1999\"",
-          "recommendation": "Hide the struck-through price when regular = promo price.",
-          "testTitle": "course › Pricing: December Phase 2 (New Year, New Calling) › /kundalini-india: no struck-through price equal to the current price"
-        },
-        {
-          "severity": "Low",
-          "category": "Pricing",
-          "title": "Struck-through price equals the current price",
-          "site": "course",
           "pageUrl": "https://www.akashayogaacademy.com/feminine-wisdom",
           "element": "US$229 (struck) US$229",
           "expected": "No struck-through price when there is no discount",
           "actual": "\"US$229\" struck through, then \"US$229\"",
           "recommendation": "Hide the struck-through price when regular = promo price.",
           "testTitle": "course › Pricing: December Phase 2 (New Year, New Calling) › /feminine-wisdom: no struck-through price equal to the current price"
+        },
+        {
+          "severity": "Low",
+          "category": "Pricing",
+          "title": "Struck-through price equals the current price",
+          "site": "course",
+          "pageUrl": "https://www.akashayogaacademy.com/kundalini-india",
+          "element": "US$1999 (struck) US$1999",
+          "expected": "No struck-through price when there is no discount",
+          "actual": "\"US$1999\" struck through, then \"US$1999\"",
+          "recommendation": "Hide the struck-through price when regular = promo price.",
+          "testTitle": "course › Pricing: December Phase 2 (New Year, New Calling) › /kundalini-india: no struck-through price equal to the current price"
         }
       ]
     },
@@ -824,6 +824,325 @@
     {
       "id": "AKS-C-009",
       "severity": "Info",
+      "category": "JavaScript error",
+      "title": "Cross-origin frame warning in WebKit (YouTube / ThriveCart / Stripe)",
+      "sites": [
+        "course"
+      ],
+      "items": [
+        {
+          "severity": "Info",
+          "category": "JavaScript error",
+          "title": "Cross-origin frame warning in WebKit (YouTube / ThriveCart / Stripe)",
+          "site": "course",
+          "pageUrl": "https://www.akashayogaacademy.com/200h-essential",
+          "expected": "No uncaught exceptions",
+          "actual": "4× e.g. /www.akashayogaacademy.com\" from accessing a frame with origin \"https://www.youtube-nocookie.com\". Protocols, domains, and ports must match.",
+          "recommendation": "Raised by Safari's engine for third-party iframes; does not break the page by itself.",
+          "testTitle": "course › Mobile (iPhone 15) › sales page renders › /200h-essential"
+        },
+        {
+          "severity": "Info",
+          "category": "JavaScript error",
+          "title": "Cross-origin frame warning in WebKit (YouTube / ThriveCart / Stripe)",
+          "site": "course",
+          "pageUrl": "https://www.akashayogaacademy.com/80h-yin",
+          "expected": "No uncaught exceptions",
+          "actual": "4× e.g. /www.akashayogaacademy.com\" from accessing a frame with origin \"https://www.youtube-nocookie.com\". Protocols, domains, and ports must match.",
+          "recommendation": "Raised by Safari's engine for third-party iframes; does not break the page by itself.",
+          "testTitle": "course › Mobile (iPhone 15) › sales page renders › /80h-yin"
+        },
+        {
+          "severity": "Info",
+          "category": "JavaScript error",
+          "title": "Cross-origin frame warning in WebKit (YouTube / ThriveCart / Stripe)",
+          "site": "course",
+          "pageUrl": "https://www.akashayogaacademy.com/80h-meditation",
+          "expected": "No uncaught exceptions",
+          "actual": "4× e.g. /www.akashayogaacademy.com\" from accessing a frame with origin \"https://www.youtube-nocookie.com\". Protocols, domains, and ports must match.",
+          "recommendation": "Raised by Safari's engine for third-party iframes; does not break the page by itself.",
+          "testTitle": "course › Mobile (iPhone 15) › sales page renders › /80h-meditation"
+        },
+        {
+          "severity": "Info",
+          "category": "JavaScript error",
+          "title": "Cross-origin frame warning in WebKit (YouTube / ThriveCart / Stripe)",
+          "site": "course",
+          "pageUrl": "https://www.akashayogaacademy.com/200h-essential",
+          "expected": "No uncaught exceptions",
+          "actual": "9× e.g. /www.akashayogaacademy.com\" from accessing a frame with origin \"https://www.youtube-nocookie.com\". Protocols, domains, and ports must match.",
+          "recommendation": "Raised by Safari's engine for third-party iframes; does not break the page by itself.",
+          "testTitle": "course › Mobile (iPhone 15) › tap Enroll → checkout → Back › /200h-essential → Enroll → checkout → Back"
+        },
+        {
+          "severity": "Info",
+          "category": "JavaScript error",
+          "title": "Cross-origin frame warning in WebKit (YouTube / ThriveCart / Stripe)",
+          "site": "course",
+          "pageUrl": "https://www.akashayogaacademy.com/200h-premium",
+          "expected": "No uncaught exceptions",
+          "actual": "2× e.g. /akashayogaacademy.thrivecart.com\" from accessing a frame with origin \"https://www.akashayogaacademy.com\". Protocols, domains, and ports must match.",
+          "recommendation": "Raised by Safari's engine for third-party iframes; does not break the page by itself.",
+          "testTitle": "course › Mobile (iPhone 15) › tap Enroll → checkout → Back › /200h-premium → Enroll → checkout → Back"
+        },
+        {
+          "severity": "Info",
+          "category": "JavaScript error",
+          "title": "Cross-origin frame warning in WebKit (YouTube / ThriveCart / Stripe)",
+          "site": "course",
+          "pageUrl": "https://www.akashayogaacademy.com/80h-meditation",
+          "expected": "No uncaught exceptions",
+          "actual": "9× e.g. /www.akashayogaacademy.com\" from accessing a frame with origin \"https://www.youtube-nocookie.com\". Protocols, domains, and ports must match.",
+          "recommendation": "Raised by Safari's engine for third-party iframes; does not break the page by itself.",
+          "testTitle": "course › Mobile (iPhone 15) › tap Enroll → checkout → Back › /80h-meditation → Enroll → checkout → Back"
+        },
+        {
+          "severity": "Info",
+          "category": "JavaScript error",
+          "title": "Cross-origin frame warning in WebKit (YouTube / ThriveCart / Stripe)",
+          "site": "course",
+          "pageUrl": "https://www.akashayogaacademy.com/feminine-wisdom",
+          "expected": "No uncaught exceptions",
+          "actual": "1× e.g. /akashayogaacademy.thrivecart.com\" from accessing a frame with origin \"https://www.akashayogaacademy.com\". Protocols, domains, and ports must match.",
+          "recommendation": "Raised by Safari's engine for third-party iframes; does not break the page by itself.",
+          "testTitle": "course › Mobile (iPhone 15) › tap Enroll → checkout → Back › /feminine-wisdom → Enroll → checkout → Back"
+        },
+        {
+          "severity": "Info",
+          "category": "JavaScript error",
+          "title": "Cross-origin frame warning in WebKit (YouTube / ThriveCart / Stripe)",
+          "site": "course",
+          "pageUrl": "https://www.akashayogaacademy.com/200h-essential",
+          "expected": "No uncaught exceptions",
+          "actual": "18× e.g. /www.akashayogaacademy.com\" from accessing a frame with origin \"https://www.youtube-nocookie.com\". Protocols, domains, and ports must match.",
+          "recommendation": "Raised by Safari's engine for third-party iframes; does not break the page by itself.",
+          "testTitle": "course › Mobile (iPhone 15) › ✕ Close checkout › /200h-essential → Enroll → ✕ Leave anyway"
+        },
+        {
+          "severity": "Info",
+          "category": "JavaScript error",
+          "title": "Cross-origin frame warning in WebKit (YouTube / ThriveCart / Stripe)",
+          "site": "course",
+          "pageUrl": "https://www.akashayogaacademy.com/200h-premium",
+          "expected": "No uncaught exceptions",
+          "actual": "7× e.g. /www.akashayogaacademy.com\" from accessing a frame with origin \"https://akashayogaacademy.thrivecart.com\". Protocols, domains, and ports must match.",
+          "recommendation": "Raised by Safari's engine for third-party iframes; does not break the page by itself.",
+          "testTitle": "course › Mobile (iPhone 15) › ✕ Close checkout › /200h-premium → Enroll → ✕ Leave anyway"
+        },
+        {
+          "severity": "Info",
+          "category": "JavaScript error",
+          "title": "Cross-origin frame warning in WebKit (YouTube / ThriveCart / Stripe)",
+          "site": "course",
+          "pageUrl": "https://www.akashayogaacademy.com/checkout?product=essential",
+          "expected": "No uncaught exceptions",
+          "actual": "5× e.g. /akashayogaacademy.thrivecart.com\" from accessing a frame with origin \"https://www.akashayogaacademy.com\". Protocols, domains, and ports must match.",
+          "recommendation": "Raised by Safari's engine for third-party iframes; does not break the page by itself.",
+          "testTitle": "course › Mobile (iPhone 15) › checkout opened directly › checkout?product=essential"
+        },
+        {
+          "severity": "Info",
+          "category": "JavaScript error",
+          "title": "Cross-origin frame warning in WebKit (YouTube / ThriveCart / Stripe)",
+          "site": "course",
+          "pageUrl": "https://www.akashayogaacademy.com/checkout?product=essential-plan",
+          "expected": "No uncaught exceptions",
+          "actual": "1× e.g. /akashayogaacademy.thrivecart.com\" from accessing a frame with origin \"https://www.akashayogaacademy.com\". Protocols, domains, and ports must match.",
+          "recommendation": "Raised by Safari's engine for third-party iframes; does not break the page by itself.",
+          "testTitle": "course › Mobile (iPhone 15) › checkout opened directly › checkout?product=essential-plan"
+        },
+        {
+          "severity": "Info",
+          "category": "JavaScript error",
+          "title": "Cross-origin frame warning in WebKit (YouTube / ThriveCart / Stripe)",
+          "site": "course",
+          "pageUrl": "https://www.akashayogaacademy.com/checkout?product=premium",
+          "expected": "No uncaught exceptions",
+          "actual": "1× e.g. /akashayogaacademy.thrivecart.com\" from accessing a frame with origin \"https://www.akashayogaacademy.com\". Protocols, domains, and ports must match.",
+          "recommendation": "Raised by Safari's engine for third-party iframes; does not break the page by itself.",
+          "testTitle": "course › Mobile (iPhone 15) › checkout opened directly › checkout?product=premium"
+        },
+        {
+          "severity": "Info",
+          "category": "JavaScript error",
+          "title": "Cross-origin frame warning in WebKit (YouTube / ThriveCart / Stripe)",
+          "site": "course",
+          "pageUrl": "https://www.akashayogaacademy.com/checkout?product=200h-essential",
+          "expected": "No uncaught exceptions",
+          "actual": "1× e.g. /akashayogaacademy.thrivecart.com\" from accessing a frame with origin \"https://www.akashayogaacademy.com\". Protocols, domains, and ports must match.",
+          "recommendation": "Raised by Safari's engine for third-party iframes; does not break the page by itself.",
+          "testTitle": "course › Mobile (iPhone 15) › checkout opened directly › checkout?product=200h-essential"
+        },
+        {
+          "severity": "Info",
+          "category": "JavaScript error",
+          "title": "Cross-origin frame warning in WebKit (YouTube / ThriveCart / Stripe)",
+          "site": "course",
+          "pageUrl": "https://www.akashayogaacademy.com/checkout?product=200h-premium",
+          "expected": "No uncaught exceptions",
+          "actual": "5× e.g. /akashayogaacademy.thrivecart.com\" from accessing a frame with origin \"https://www.akashayogaacademy.com\". Protocols, domains, and ports must match.",
+          "recommendation": "Raised by Safari's engine for third-party iframes; does not break the page by itself.",
+          "testTitle": "course › Mobile (iPhone 15) › checkout opened directly › checkout?product=200h-premium"
+        },
+        {
+          "severity": "Info",
+          "category": "JavaScript error",
+          "title": "Cross-origin frame warning in WebKit (YouTube / ThriveCart / Stripe)",
+          "site": "course",
+          "pageUrl": "https://www.akashayogaacademy.com/checkout?product=80h-yin",
+          "expected": "No uncaught exceptions",
+          "actual": "5× e.g. /akashayogaacademy.thrivecart.com\" from accessing a frame with origin \"https://www.akashayogaacademy.com\". Protocols, domains, and ports must match.",
+          "recommendation": "Raised by Safari's engine for third-party iframes; does not break the page by itself.",
+          "testTitle": "course › Mobile (iPhone 15) › checkout opened directly › checkout?product=80h-yin"
+        },
+        {
+          "severity": "Info",
+          "category": "JavaScript error",
+          "title": "Cross-origin frame warning in WebKit (YouTube / ThriveCart / Stripe)",
+          "site": "course",
+          "pageUrl": "https://www.akashayogaacademy.com/checkout?product=80h-hatha-pranayama",
+          "expected": "No uncaught exceptions",
+          "actual": "5× e.g. /akashayogaacademy.thrivecart.com\" from accessing a frame with origin \"https://www.akashayogaacademy.com\". Protocols, domains, and ports must match.",
+          "recommendation": "Raised by Safari's engine for third-party iframes; does not break the page by itself.",
+          "testTitle": "course › Mobile (iPhone 15) › checkout opened directly › checkout?product=80h-hatha-pranayama"
+        },
+        {
+          "severity": "Info",
+          "category": "JavaScript error",
+          "title": "Cross-origin frame warning in WebKit (YouTube / ThriveCart / Stripe)",
+          "site": "course",
+          "pageUrl": "https://www.akashayogaacademy.com/checkout?product=80h-meditation",
+          "expected": "No uncaught exceptions",
+          "actual": "5× e.g. /akashayogaacademy.thrivecart.com\" from accessing a frame with origin \"https://www.akashayogaacademy.com\". Protocols, domains, and ports must match.",
+          "recommendation": "Raised by Safari's engine for third-party iframes; does not break the page by itself.",
+          "testTitle": "course › Mobile (iPhone 15) › checkout opened directly › checkout?product=80h-meditation"
+        },
+        {
+          "severity": "Info",
+          "category": "JavaScript error",
+          "title": "Cross-origin frame warning in WebKit (YouTube / ThriveCart / Stripe)",
+          "site": "course",
+          "pageUrl": "https://www.akashayogaacademy.com/checkout?product=300h-ytt",
+          "expected": "No uncaught exceptions",
+          "actual": "1× e.g. /akashayogaacademy.thrivecart.com\" from accessing a frame with origin \"https://www.akashayogaacademy.com\". Protocols, domains, and ports must match.",
+          "recommendation": "Raised by Safari's engine for third-party iframes; does not break the page by itself.",
+          "testTitle": "course › Mobile (iPhone 15) › checkout opened directly › checkout?product=300h-ytt"
+        },
+        {
+          "severity": "Info",
+          "category": "JavaScript error",
+          "title": "Cross-origin frame warning in WebKit (YouTube / ThriveCart / Stripe)",
+          "site": "course",
+          "pageUrl": "https://www.akashayogaacademy.com/checkout?product=kundalini-india",
+          "expected": "No uncaught exceptions",
+          "actual": "1× e.g. /akashayogaacademy.thrivecart.com\" from accessing a frame with origin \"https://www.akashayogaacademy.com\". Protocols, domains, and ports must match.",
+          "recommendation": "Raised by Safari's engine for third-party iframes; does not break the page by itself.",
+          "testTitle": "course › Mobile (iPhone 15) › checkout opened directly › checkout?product=kundalini-india"
+        },
+        {
+          "severity": "Info",
+          "category": "JavaScript error",
+          "title": "Cross-origin frame warning in WebKit (YouTube / ThriveCart / Stripe)",
+          "site": "course",
+          "pageUrl": "https://www.akashayogaacademy.com/checkout?product=feminine-wisdom",
+          "expected": "No uncaught exceptions",
+          "actual": "5× e.g. /akashayogaacademy.thrivecart.com\" from accessing a frame with origin \"https://www.akashayogaacademy.com\". Protocols, domains, and ports must match.",
+          "recommendation": "Raised by Safari's engine for third-party iframes; does not break the page by itself.",
+          "testTitle": "course › Mobile (iPhone 15) › checkout opened directly › checkout?product=feminine-wisdom"
+        },
+        {
+          "severity": "Info",
+          "category": "JavaScript error",
+          "title": "Cross-origin frame warning in WebKit (YouTube / ThriveCart / Stripe)",
+          "site": "course",
+          "pageUrl": "https://www.akashayogaacademy.com/80h-hatha-pranayama",
+          "expected": "No uncaught exceptions",
+          "actual": "3× e.g. /akashayogaacademy.thrivecart.com\" from accessing a frame with origin \"https://www.akashayogaacademy.com\". Protocols, domains, and ports must match.",
+          "recommendation": "Raised by Safari's engine for third-party iframes; does not break the page by itself.",
+          "testTitle": "course › Mobile (iPhone 15) › tap Enroll → checkout → Back › /80h-hatha-pranayama → Enroll → checkout → Back"
+        },
+        {
+          "severity": "Info",
+          "category": "JavaScript error",
+          "title": "Cross-origin frame warning in WebKit (YouTube / ThriveCart / Stripe)",
+          "site": "course",
+          "pageUrl": "https://www.akashayogaacademy.com/faq/80h-hatha-pranayama",
+          "expected": "No uncaught exceptions",
+          "actual": "4× e.g. /akashayogaacademy.thrivecart.com\" from accessing a frame with origin \"https://www.akashayogaacademy.com\". Protocols, domains, and ports must match.",
+          "recommendation": "Raised by Safari's engine for third-party iframes; does not break the page by itself.",
+          "testTitle": "course › Mobile (iPhone 15) › tap Enroll → checkout → Back › /faq/80h-hatha-pranayama → Enroll → checkout → Back"
+        },
+        {
+          "severity": "Info",
+          "category": "JavaScript error",
+          "title": "Cross-origin frame warning in WebKit (YouTube / ThriveCart / Stripe)",
+          "site": "course",
+          "pageUrl": "https://www.akashayogaacademy.com/kundalini-india",
+          "expected": "No uncaught exceptions",
+          "actual": "4× e.g. /akashayogaacademy.thrivecart.com\" from accessing a frame with origin \"https://www.akashayogaacademy.com\". Protocols, domains, and ports must match.",
+          "recommendation": "Raised by Safari's engine for third-party iframes; does not break the page by itself.",
+          "testTitle": "course › Mobile (iPhone 15) › tap Enroll → checkout → Back › /kundalini-india → Enroll → checkout → Back"
+        },
+        {
+          "severity": "Info",
+          "category": "JavaScript error",
+          "title": "Cross-origin frame warning in WebKit (YouTube / ThriveCart / Stripe)",
+          "site": "course",
+          "pageUrl": "https://www.akashayogaacademy.com/80h-yin",
+          "expected": "No uncaught exceptions",
+          "actual": "11× e.g. /www.akashayogaacademy.com\" from accessing a frame with origin \"https://www.youtube-nocookie.com\". Protocols, domains, and ports must match.",
+          "recommendation": "Raised by Safari's engine for third-party iframes; does not break the page by itself.",
+          "testTitle": "course › Mobile (iPhone 15) › tap Enroll → checkout → Back › /80h-yin → Enroll → checkout → Back"
+        },
+        {
+          "severity": "Info",
+          "category": "JavaScript error",
+          "title": "Cross-origin frame warning in WebKit (YouTube / ThriveCart / Stripe)",
+          "site": "course",
+          "pageUrl": "https://www.akashayogaacademy.com/faq/80h-yin",
+          "expected": "No uncaught exceptions",
+          "actual": "3× e.g. /akashayogaacademy.thrivecart.com\" from accessing a frame with origin \"https://www.akashayogaacademy.com\". Protocols, domains, and ports must match.",
+          "recommendation": "Raised by Safari's engine for third-party iframes; does not break the page by itself.",
+          "testTitle": "course › Mobile (iPhone 15) › tap Enroll → checkout → Back › /faq/80h-yin → Enroll → checkout → Back"
+        },
+        {
+          "severity": "Info",
+          "category": "JavaScript error",
+          "title": "Cross-origin frame warning in WebKit (YouTube / ThriveCart / Stripe)",
+          "site": "course",
+          "pageUrl": "https://www.akashayogaacademy.com/300h-ytt",
+          "expected": "No uncaught exceptions",
+          "actual": "2× e.g. /akashayogaacademy.thrivecart.com\" from accessing a frame with origin \"https://www.akashayogaacademy.com\". Protocols, domains, and ports must match.",
+          "recommendation": "Raised by Safari's engine for third-party iframes; does not break the page by itself.",
+          "testTitle": "course › Mobile (iPhone 15) › tap Enroll → checkout → Back › /300h-ytt → Enroll → checkout → Back"
+        },
+        {
+          "severity": "Info",
+          "category": "JavaScript error",
+          "title": "Cross-origin frame warning in WebKit (YouTube / ThriveCart / Stripe)",
+          "site": "course",
+          "pageUrl": "https://www.akashayogaacademy.com/faq/300h-ytt",
+          "expected": "No uncaught exceptions",
+          "actual": "3× e.g. /akashayogaacademy.thrivecart.com\" from accessing a frame with origin \"https://www.akashayogaacademy.com\". Protocols, domains, and ports must match.",
+          "recommendation": "Raised by Safari's engine for third-party iframes; does not break the page by itself.",
+          "testTitle": "course › Mobile (iPhone 15) › tap Enroll → checkout → Back › /faq/300h-ytt → Enroll → checkout → Back"
+        },
+        {
+          "severity": "Info",
+          "category": "JavaScript error",
+          "title": "Cross-origin frame warning in WebKit (YouTube / ThriveCart / Stripe)",
+          "site": "course",
+          "pageUrl": "https://www.akashayogaacademy.com/80h-yin",
+          "expected": "No uncaught exceptions",
+          "actual": "15× e.g. /www.akashayogaacademy.com\" from accessing a frame with origin \"https://www.youtube-nocookie.com\". Protocols, domains, and ports must match.",
+          "recommendation": "Raised by Safari's engine for third-party iframes; does not break the page by itself.",
+          "testTitle": "course › Mobile (iPhone 15) › ✕ Close checkout › /80h-yin → Enroll → ✕ Leave anyway"
+        }
+      ]
+    },
+    {
+      "id": "AKS-C-010",
+      "severity": "Info",
       "category": "Console error",
       "title": "Console error: [Report Only] Refused to load the script 'https://editor-cdn.thrivecart.com/…' because it violates the following Content Security Policy directive: \"script-src ",
       "sites": [
@@ -863,7 +1182,7 @@
       ]
     },
     {
-      "id": "AKS-C-010",
+      "id": "AKS-C-011",
       "severity": "Info",
       "category": "Console error",
       "title": "Console error: [Report Only] Refused to load the font 'https://cdn.convertri.com/…' because it violates the following Content Security Policy directive: \"font-src 'self' https",
@@ -904,7 +1223,7 @@
       ]
     },
     {
-      "id": "AKS-C-011",
+      "id": "AKS-C-012",
       "severity": "Info",
       "category": "Console error",
       "title": "Console error: [Report Only] Refused to load the script 'https://cdn.convertri.com/…' because it violates the following Content Security Policy directive: \"script-src 'self' '",
@@ -945,7 +1264,7 @@
       ]
     },
     {
-      "id": "AKS-C-012",
+      "id": "AKS-C-013",
       "severity": "Info",
       "category": "Console error",
       "title": "Console error: [Report Only] Refused to load the stylesheet 'https://fonts.googleapis.com/…' because it violates the following Content Security Policy directive: \"style-src 's",
@@ -986,7 +1305,7 @@
       ]
     },
     {
-      "id": "AKS-C-013",
+      "id": "AKS-C-014",
       "severity": "Info",
       "category": "Console error",
       "title": "Console error: [Report Only] Refused to evaluate a string as JavaScript because 'unsafe-eval' is not an allowed source of script in the following Content Security Policy direc",
@@ -1027,7 +1346,7 @@
       ]
     },
     {
-      "id": "AKS-C-014",
+      "id": "AKS-C-015",
       "severity": "Info",
       "category": "Console error",
       "title": "Console error: [Report Only] Refused to connect to 'https://pagead2.googlesyndication.com/…' because it violates the following Content Security Policy directive: \"connect-src ",
