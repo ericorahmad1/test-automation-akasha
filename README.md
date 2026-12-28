@@ -23,18 +23,19 @@ Docs (Bahasa Indonesia): **[GUIDE](docs/GUIDE.md)** (maintenance, what changed, 
 
 ```bash
 npm install
-npx playwright install chromium
+npx playwright install chromium webkit   # webkit = iPhone tests (@mobile)
 
 npm run test:smoke      # 8 pages + every checkout and migration test (~10 min)
 npm test                # full run of the active site (= npm run test:course)
 npm run test:migration  # only the 262 old Wix URLs (~1 min)
 npm run test:pricing    # announced prices & payment plans on pages and checkouts (~5 min)
+npm run test:mobile     # sales pages + checkout on iPhone 15 (WebKit) and Pixel 7: blank page, Back, Slow 4G, JS off
 ```
 
 | Command | What it does |
 | --- | --- |
 | `npm run discover` | Sitemaps → `sites/<site>/data/urls.json`, and prints which URLs were **added / removed** since last time. Legacy sites only when named (`npm run discover -- www`). Every `test*` script runs it first. |
-| `npm run test:checkout` / `test:health` / `test:navigation` / `test:migration` / `test:pricing` | One kind of test (tag `@checkout` / `@health` / `@navigation` / `@migration` / `@pricing`) |
+| `npm run test:checkout` / `test:health` / `test:navigation` / `test:migration` / `test:pricing` / `test:mobile` | One kind of test (tag `@checkout` / `@health` / `@navigation` / `@migration` / `@pricing` / `@mobile`). With `--grep`, add `--merge` to keep the rest of the report. |
 | `npm run test:course -- --grep "80h-yin"` | Anything after `--` goes to `playwright test` (title / tag filter, `--headed`, `--debug`…) |
 | `npm run test:course -- --merge --last-failed` | Re-run only the failed tests of that site and **merge** the result into its existing report |
 | `npm run test:www-legacy` | The old Wix suite (no discover). Only meaningful against a Wix site: it overwrites the legacy reports. |

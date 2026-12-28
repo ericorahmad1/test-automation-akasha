@@ -223,6 +223,55 @@ export const Issues = {
     expected: 'Menu links appear after tapping the menu',
   },
 
+  /* ---------------- Mobile (sites/course/mobile-suite.ts: iPhone WebKit + Android Chromium) ---------------- */
+  mobileBlankPage: {
+    severity: 'Critical', category: 'Mobile', title: 'Page is blank on mobile (nothing visible 10s after load)',
+    expected: 'Text or images visible in the first screen',
+    recommendation: 'Check the JS errors / failed requests listed with it; add an error boundary (app/error.tsx) so a crash never leaves a white screen.',
+  },
+  mobileAppErrorScreen: {
+    severity: 'Critical', category: 'Mobile', title: 'Next.js "Application error" screen on mobile',
+    expected: 'Page content', recommendation: 'A client-side exception crashed the page: see the JS error listed with it.',
+  },
+  mobileCheckoutFormNotVisible: {
+    severity: 'Critical', category: 'Mobile', title: 'Checkout form not visible on mobile (iframe collapsed, off-screen or empty)',
+    expected: 'ThriveCart form ≥ 300px high, inside the screen width, Name field visible',
+  },
+  mobileBlankAfterBack: {
+    severity: 'High', category: 'Mobile', title: 'Sales page blank or unusable after leaving the checkout (Back or ✕)',
+    expected: 'Sales page content and Enroll button visible again',
+    recommendation: 'Often a back/forward-cache (bfcache) restore issue on iOS Safari: re-render on the pageshow event.',
+  },
+  staticChunkFailed: {
+    severity: 'High', category: 'Mobile', title: 'Next.js JavaScript/CSS file (/_next/static) failed to load',
+    expected: 'All /_next/static files load',
+    recommendation: 'A missing chunk leaves the page blank or dead. Typical after a deploy while an old page is open: reload on ChunkLoadError.',
+  },
+  hydrationError: {
+    severity: 'Medium', category: 'Mobile', title: 'React hydration error (page re-rendered on the phone)', expected: 'No hydration errors',
+    recommendation: 'Server and browser render different HTML (dates, countdowns, window size checks). It can blank the page on slow phones.',
+  },
+  contentHiddenWithoutJs: {
+    severity: 'Medium', category: 'Mobile', title: 'Main content invisible until JavaScript runs',
+    expected: 'Heading, price and Enroll link visible in the server HTML',
+    recommendation: 'Content that starts at opacity 0 stays blank when JS is slow or fails: render it visible and animate afterwards.',
+  },
+  mobileSlowFirstContent: {
+    severity: 'Medium', category: 'Mobile', title: 'Slow 4G: page or checkout shows nothing for too long', expected: 'Content within 8s, checkout form within 45s',
+  },
+  mobileHorizontalOverflow: {
+    severity: 'Low', category: 'Mobile', title: 'Page is wider than the phone screen (sideways scrolling)', expected: 'No horizontal scroll',
+  },
+  mobilePromoPopup: {
+    severity: 'Info', category: 'Mobile', title: 'Promo popup (Popupsmart) covers the page on mobile',
+    expected: 'Popup can be closed and does not hide the page for long',
+    recommendation: 'Tests close it with ✕. If visitors call the page "blank", check whether this popup was what they saw.',
+  },
+  webkitFrameNoise: {
+    severity: 'Info', category: 'JavaScript error', title: 'Cross-origin frame warning in WebKit (YouTube / ThriveCart / Stripe)',
+    expected: 'No uncaught exceptions', recommendation: 'Raised by Safari\'s engine for third-party iframes; does not break the page by itself.',
+  },
+
   /* ---------------- Content (hand-written scenarios, see docs/ADDING-TESTS.md) ---------------- */
   contentMissing: {
     severity: 'Medium', category: 'Content', title: 'Expected content is missing or wrong on the page',

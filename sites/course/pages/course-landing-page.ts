@@ -8,6 +8,19 @@ export class CourseLandingPage extends SitePage {
    */
   readonly enrollButton = this.page.locator('a[href*="/checkout?product="]:visible, a[href$="/enroll"]:visible').first();
 
+  /**
+   * The first Enroll button in the page body. On a phone `enrollButton` can match the "Enroll Now" inside the
+   * closed hamburger menu (opacity 0, but "visible" to Playwright), which cannot be tapped.
+   */
+  readonly mainEnrollButton = this.page.locator('main a[href*="/checkout?product="]:visible, main a[href$="/enroll"]:visible').first();
+  readonly heroHeading = this.page.locator('main h1').first();
+
+  /**
+   * ✕ of the timed Popupsmart promo popup ("Gift yourself teaching yoga this Christmas"), shown ~10s after load on
+   * phones and covering the Enroll buttons. Tests only press ✕, never its "Claim … Enrol Now" button.
+   */
+  readonly promoPopupClose = this.page.locator('[id^="popupsmart"] button[data-element="close-button"]');
+
   /** Struck-through "was" prices (Tailwind `line-through`, or <del>/<s>). */
   readonly struckPrices = this.page.locator('.line-through, del, s');
 

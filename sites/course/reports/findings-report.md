@@ -1,8 +1,8 @@
 # Laporan Temuan QA — www.akashayogaacademy.com (Next.js, migrated from Wix)
-- **Tanggal run:** 2026-12-18 07:41 UTC
+- **Tanggal run:** 2026-12-22 10:51 UTC
 - **Cakupan:** www.akashayogaacademy.com (Next.js, migrated from Wix) (semua halaman sitemap, flow checkout, navigasi)
 - **Test:** 402 total · 382 lulus · 20 gagal · 0 skip
-- **Temuan:** Critical: 0 · High: 1 · Medium: 4 · Low: 3 · Info: 6
+- **Temuan:** Critical: 0 · High: 1 · Medium: 4 · Low: 3 · Info: 7
 | ID | Severity | Kategori | Temuan | Halaman terdampak |
 |---|---|---|---|---|
 | AKS-C-001 | High | Pricing | Payment plan chosen on the sales page is not offered at checkout | 2 |
@@ -13,12 +13,13 @@
 | AKS-C-006 | Low | Migration | Page still loads images/videos from the old Wix CDN | 23 |
 | AKS-C-007 | Low | Pricing | Struck-through price equals the current price | 3 |
 | AKS-C-008 | Low | Pricing | Sales page does not show the struck-through regular price | 3 |
-| AKS-C-009 | Info | Console error | Console error: [Report Only] Refused to load the script 'https://editor-cdn.thrivecart.com/…' because it violates the following Content Security Policy directive: "script-src  | 3 |
-| AKS-C-010 | Info | Console error | Console error: [Report Only] Refused to load the font 'https://cdn.convertri.com/…' because it violates the following Content Security Policy directive: "font-src 'self' https | 3 |
-| AKS-C-011 | Info | Console error | Console error: [Report Only] Refused to load the script 'https://cdn.convertri.com/…' because it violates the following Content Security Policy directive: "script-src 'self' ' | 3 |
-| AKS-C-012 | Info | Console error | Console error: [Report Only] Refused to load the stylesheet 'https://fonts.googleapis.com/…' because it violates the following Content Security Policy directive: "style-src 's | 3 |
-| AKS-C-013 | Info | Console error | Console error: [Report Only] Refused to evaluate a string as JavaScript because 'unsafe-eval' is not an allowed source of script in the following Content Security Policy direc | 3 |
-| AKS-C-014 | Info | Console error | Console error: [Report Only] Refused to connect to 'https://pagead2.googlesyndication.com/…' because it violates the following Content Security Policy directive: "connect-src  | 1 |
+| AKS-C-009 | Info | JavaScript error | Cross-origin frame warning in WebKit (YouTube / ThriveCart / Stripe) | 22 |
+| AKS-C-010 | Info | Console error | Console error: [Report Only] Refused to load the script 'https://editor-cdn.thrivecart.com/…' because it violates the following Content Security Policy directive: "script-src  | 3 |
+| AKS-C-011 | Info | Console error | Console error: [Report Only] Refused to load the font 'https://cdn.convertri.com/…' because it violates the following Content Security Policy directive: "font-src 'self' https | 3 |
+| AKS-C-012 | Info | Console error | Console error: [Report Only] Refused to load the script 'https://cdn.convertri.com/…' because it violates the following Content Security Policy directive: "script-src 'self' ' | 3 |
+| AKS-C-013 | Info | Console error | Console error: [Report Only] Refused to load the stylesheet 'https://fonts.googleapis.com/…' because it violates the following Content Security Policy directive: "style-src 's | 3 |
+| AKS-C-014 | Info | Console error | Console error: [Report Only] Refused to evaluate a string as JavaScript because 'unsafe-eval' is not an allowed source of script in the following Content Security Policy direc | 3 |
+| AKS-C-015 | Info | Console error | Console error: [Report Only] Refused to connect to 'https://pagead2.googlesyndication.com/…' because it violates the following Content Security Policy directive: "connect-src  | 1 |
 
 ## AKS-C-001 · [High] Payment plan chosen on the sales page is not offered at checkout
 - **Kategori:** Pricing
@@ -149,8 +150,8 @@
 - https://www.akashayogaacademy.com/courses — `US$1490 (struck) US$1490`
 - https://www.akashayogaacademy.com/courses — `US$229 (struck) US$229`
 - https://www.akashayogaacademy.com/courses — `US$1999 (struck) US$1999`
-- https://www.akashayogaacademy.com/kundalini-india — `US$1999 (struck) US$1999`
 - https://www.akashayogaacademy.com/feminine-wisdom — `US$229 (struck) US$229`
+- https://www.akashayogaacademy.com/kundalini-india — `US$1999 (struck) US$1999`
 
 ## AKS-C-008 · [Low] Sales page does not show the struck-through regular price
 - **Kategori:** Pricing

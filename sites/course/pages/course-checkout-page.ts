@@ -65,6 +65,17 @@ export class CourseCheckoutPage extends SitePage {
     return flat.match(/Payment information.*?(?=Pay with|Complete Order|$)/i)?.[0] ?? flat.slice(0, 300);
   }
 
+  /**
+   * Where the ThriveCart iframe sits after scrolling to it: on a phone it must be tall enough to show the form
+   * and fit the screen width. null when there is no iframe or it has no box (display:none).
+   */
+  async iframeBox() {
+    await this.iframe.scrollIntoViewIfNeeded({ timeout: 5_000 }).catch(() => {});
+    const box = await this.iframe.boundingBox().catch(() => null);
+    const viewportWidth = this.page.viewportSize()?.width ?? 0;
+    return box && { ...box, fitsWidth: box.x >= -1 && box.x + box.width <= viewportWidth + 1 };
+  }
+
   /** Stripe Elements renders the card fields in its own iframe. */
   stripeFieldsLoaded() {
     return this.page.frames().some((f) => /js\.stripe\.com\/v3\/elements-inner/.test(f.url()));
