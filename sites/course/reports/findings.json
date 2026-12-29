@@ -2,10 +2,10 @@
   "meta": {
     "site": "course",
     "siteLabel": "www.akashayogaacademy.com (Next.js, migrated from Wix)",
-    "generatedAt": "2026-12-22T10:51:48.392Z",
+    "generatedAt": "2026-12-29T02:01:08.117Z",
     "startedAt": "2026-12-17T12:56:23.778Z",
-    "status": "passed",
-    "durationMin": 7075.41,
+    "status": "failed",
+    "durationMin": 16624.74,
     "tests": {
       "total": 402,
       "passed": 382,
@@ -129,20 +129,6 @@
           "category": "Migration",
           "title": "Old Wix URL no longer lands on its agreed page",
           "site": "course",
-          "pageUrl": "https://www.akashayogaacademy.com/design-your-schedule",
-          "expected": "/courses",
-          "actual": "/design-your-schedule",
-          "steps": [
-            "Open /design-your-schedule"
-          ],
-          "recommendation": "Restore the 301 redirect, or update sites/course/data/legacy-wix-redirects.json if the change is intended.",
-          "testTitle": "course › Migration: old Wix URLs still land on the right page › /design-your-schedule → /courses"
-        },
-        {
-          "severity": "Medium",
-          "category": "Migration",
-          "title": "Old Wix URL no longer lands on its agreed page",
-          "site": "course",
           "pageUrl": "https://www.akashayogaacademy.com/design-your-schedule-download",
           "expected": "/",
           "actual": "/design-your-schedule-download",
@@ -151,6 +137,20 @@
           ],
           "recommendation": "Restore the 301 redirect, or update sites/course/data/legacy-wix-redirects.json if the change is intended.",
           "testTitle": "course › Migration: old Wix URLs still land on the right page › /design-your-schedule-download → /"
+        },
+        {
+          "severity": "Medium",
+          "category": "Migration",
+          "title": "Old Wix URL no longer lands on its agreed page",
+          "site": "course",
+          "pageUrl": "https://www.akashayogaacademy.com/design-your-schedule",
+          "expected": "/courses",
+          "actual": "/design-your-schedule",
+          "steps": [
+            "Open /design-your-schedule"
+          ],
+          "recommendation": "Restore the 301 redirect, or update sites/course/data/legacy-wix-redirects.json if the change is intended.",
+          "testTitle": "course › Migration: old Wix URLs still land on the right page › /design-your-schedule → /courses"
         },
         {
           "severity": "Medium",
@@ -185,20 +185,6 @@
           "category": "Migration",
           "title": "Old Wix URL no longer lands on its agreed page",
           "site": "course",
-          "pageUrl": "https://www.akashayogaacademy.com/ytt-dowload-brochure",
-          "expected": "/200h-essential",
-          "actual": "/brochure-200hr-ttc.pdf",
-          "steps": [
-            "Open /ytt-dowload-brochure"
-          ],
-          "recommendation": "Restore the 301 redirect, or update sites/course/data/legacy-wix-redirects.json if the change is intended.",
-          "testTitle": "course › Migration: old Wix URLs still land on the right page › /ytt-dowload-brochure → /200h-essential"
-        },
-        {
-          "severity": "Medium",
-          "category": "Migration",
-          "title": "Old Wix URL no longer lands on its agreed page",
-          "site": "course",
           "pageUrl": "https://www.akashayogaacademy.com/ytt-meet-the-teachers",
           "expected": "/200h-essential",
           "actual": "/team",
@@ -207,6 +193,20 @@
           ],
           "recommendation": "Restore the 301 redirect, or update sites/course/data/legacy-wix-redirects.json if the change is intended.",
           "testTitle": "course › Migration: old Wix URLs still land on the right page › /ytt-meet-the-teachers → /200h-essential"
+        },
+        {
+          "severity": "Medium",
+          "category": "Migration",
+          "title": "Old Wix URL no longer lands on its agreed page",
+          "site": "course",
+          "pageUrl": "https://www.akashayogaacademy.com/ytt-dowload-brochure",
+          "expected": "/200h-essential",
+          "actual": "/brochure-200hr-ttc.pdf",
+          "steps": [
+            "Open /ytt-dowload-brochure"
+          ],
+          "recommendation": "Restore the 301 redirect, or update sites/course/data/legacy-wix-redirects.json if the change is intended.",
+          "testTitle": "course › Migration: old Wix URLs still land on the right page › /ytt-dowload-brochure → /200h-essential"
         },
         {
           "severity": "Medium",
@@ -747,24 +747,24 @@
           "category": "Pricing",
           "title": "Struck-through price equals the current price",
           "site": "course",
-          "pageUrl": "https://www.akashayogaacademy.com/feminine-wisdom",
-          "element": "US$229 (struck) US$229",
-          "expected": "No struck-through price when there is no discount",
-          "actual": "\"US$229\" struck through, then \"US$229\"",
-          "recommendation": "Hide the struck-through price when regular = promo price.",
-          "testTitle": "course › Pricing: December Phase 2 (New Year, New Calling) › /feminine-wisdom: no struck-through price equal to the current price"
-        },
-        {
-          "severity": "Low",
-          "category": "Pricing",
-          "title": "Struck-through price equals the current price",
-          "site": "course",
           "pageUrl": "https://www.akashayogaacademy.com/kundalini-india",
           "element": "US$1999 (struck) US$1999",
           "expected": "No struck-through price when there is no discount",
           "actual": "\"US$1999\" struck through, then \"US$1999\"",
           "recommendation": "Hide the struck-through price when regular = promo price.",
           "testTitle": "course › Pricing: December Phase 2 (New Year, New Calling) › /kundalini-india: no struck-through price equal to the current price"
+        },
+        {
+          "severity": "Low",
+          "category": "Pricing",
+          "title": "Struck-through price equals the current price",
+          "site": "course",
+          "pageUrl": "https://www.akashayogaacademy.com/feminine-wisdom",
+          "element": "US$229 (struck) US$229",
+          "expected": "No struck-through price when there is no discount",
+          "actual": "\"US$229\" struck through, then \"US$229\"",
+          "recommendation": "Hide the struck-through price when regular = promo price.",
+          "testTitle": "course › Pricing: December Phase 2 (New Year, New Calling) › /feminine-wisdom: no struck-through price equal to the current price"
         }
       ]
     },
