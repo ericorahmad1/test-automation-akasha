@@ -1,5 +1,5 @@
 # Laporan Temuan QA — www.akashayogaacademy.com (Next.js, migrated from Wix)
-- **Tanggal run:** 2026-12-22 10:51 UTC
+- **Tanggal run:** 2026-12-29 02:01 UTC
 - **Cakupan:** www.akashayogaacademy.com (Next.js, migrated from Wix) (semua halaman sitemap, flow checkout, navigasi)
 - **Test:** 402 total · 382 lulus · 20 gagal · 0 skip
 - **Temuan:** Critical: 0 · High: 1 · Medium: 4 · Low: 3 · Info: 7
@@ -54,12 +54,12 @@
 - https://www.akashayogaacademy.com/80-hour-meditation-sample-classes
 - https://www.akashayogaacademy.com/80-hr-online-ytt-hatha-pranayama-experience-classes
 - https://www.akashayogaacademy.com/80-yin-ytt-sample-classes
-- https://www.akashayogaacademy.com/design-your-schedule
 - https://www.akashayogaacademy.com/design-your-schedule-download
+- https://www.akashayogaacademy.com/design-your-schedule
 - https://www.akashayogaacademy.com/design-your-schedule-ytt
 - https://www.akashayogaacademy.com/download-your-schedule
-- https://www.akashayogaacademy.com/ytt-dowload-brochure
 - https://www.akashayogaacademy.com/ytt-meet-the-teachers
+- https://www.akashayogaacademy.com/ytt-dowload-brochure
 - https://www.akashayogaacademy.com/ytt-testimonials
 
 ## AKS-C-003 · [Medium] Announced payment plan is not offered on the site
@@ -150,8 +150,8 @@
 - https://www.akashayogaacademy.com/courses — `US$1490 (struck) US$1490`
 - https://www.akashayogaacademy.com/courses — `US$229 (struck) US$229`
 - https://www.akashayogaacademy.com/courses — `US$1999 (struck) US$1999`
-- https://www.akashayogaacademy.com/feminine-wisdom — `US$229 (struck) US$229`
 - https://www.akashayogaacademy.com/kundalini-india — `US$1999 (struck) US$1999`
+- https://www.akashayogaacademy.com/feminine-wisdom — `US$229 (struck) US$229`
 
 ## AKS-C-008 · [Low] Sales page does not show the struck-through regular price
 - **Kategori:** Pricing
